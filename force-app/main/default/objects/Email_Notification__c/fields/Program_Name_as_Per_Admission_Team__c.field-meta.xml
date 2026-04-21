@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Program_Name_as_Per_Admission_Team__c</fullName>
+    <description>Field to capture the program name as specified by the admissions team</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Field to capture the program name as specified by the admissions team</inlineHelpText>
+    <label>Program Name as Per Admission Team</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

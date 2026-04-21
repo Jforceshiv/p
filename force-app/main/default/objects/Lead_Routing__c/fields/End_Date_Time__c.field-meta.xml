@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>End_Date_Time__c</fullName>
+    <description>Specifies the end date and time associated with this routing rule or lead action. This can be used for scheduling or determining the validity period of the rule.</description>
+    <inlineHelpText>Enter the end date and time associated with this routing rule. This can be used for scheduling or determining the validity period of the rule.</inlineHelpText>
+    <label>End Date / Time</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

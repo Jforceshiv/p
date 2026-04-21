@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Error_Code__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>A short alphanumeric string or number used to programmatically identify the error (e.g., ERR_401, E1005). Useful for debugging and reference in logs.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Unique identifier for the error.</inlineHelpText>
+    <label>Error Code</label>
+    <length>10</length>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

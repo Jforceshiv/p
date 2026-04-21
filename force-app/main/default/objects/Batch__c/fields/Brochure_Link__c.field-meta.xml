@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Brochure_Link__c</fullName>
+    <description>Stores the relative path to the brochure PDF in the static resources directory. The full URL will be generated dynamically by appending this path to the base static resource URL.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the relative path to the brochure (e.g., files/brochure.pdf) within the static resources</inlineHelpText>
+    <label>Brochure Link</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

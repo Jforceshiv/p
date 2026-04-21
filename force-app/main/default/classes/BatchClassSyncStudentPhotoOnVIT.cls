@@ -2,14 +2,17 @@
  * @description       : 
  * @author            : @BK
  * @group             : 
- * @last modified on  : 24-11-2025
- * @last modified by  : @BK
+ * @test class        : BatchClassSyncStudentPhotoOnVITTest
+ * @last modified on  : 04-21-2026
+ * @last modified by  : Hrithik Gupta
 **/
 public without sharing class BatchClassSyncStudentPhotoOnVIT implements Database.Batchable<SObject>, Database.AllowsCallouts, Database.Stateful, Schedulable {
     
     public List<String> lstFailedRecords;
     public List<API_Request__c> lstAPIRequest = new List<API_Request__c>();
     public List<Account> lstAccountToUpdate = new List<Account>();
+    public List<Document__c> lstOfDocumentToUpdate = new List<Document__c>();
+
 
     public Database.QueryLocator start(Database.BatchableContext bc) {
         List<API_Request__c> lstAPIRequests = [SELECT Id,Account__c FROM API_Request__c WHERE Type_Of_Request__c='VIT' AND API_Name__c = 'VIT Photo Sync' AND Success__c = FALSE AND Account__r.Photo_Synced_on_VIT__c = FALSE];
@@ -31,6 +34,9 @@ public without sharing class BatchClassSyncStudentPhotoOnVIT implements Database
                 API_Request__c apiReq = callExternalAPI(acc);
                 if(apiReq.Success__c) { 
                     lstAccountToUpdate.add(new Account(Id = acc.Id, Photo_Synced_on_VIT__c = true));
+                    for (Document__c objDoc : acc.Documents__r){
+                        lstOfDocumentToUpdate.add(new Document__c(Id = objDoc.Id, Document_Sync_to_VIT__c = true));
+                    }
                 }
                 lstAPIRequest.add(apiReq);
             }
@@ -132,10 +138,32 @@ public without sharing class BatchClassSyncStudentPhotoOnVIT implements Database
                 }
             }
 
+            if(!lstOfDocumentToUpdate.isEmpty()) {
+                // Update the Document records
+                Database.SaveResult[] results = Database.update(lstOfDocumentToUpdate, false);
+                // iterate over the list of returned results
+                for(Database.SaveResult result : results) {
+                    if(result.isSuccess()) {
+                        System.debug('Successfully updated Document : ' + result.getId());
+                    } else {
+                    // iterate over the failed ones
+                        for(Database.Error error : result.getErrors()) {
+                            System.debug('Error Status : ' + error.getStatusCode() + ' : ' + 'Error Fields : ' + error.getFields());
+                            lstFailedRecords.add('Failed to update Document Id: ' + result.getId() + ' - ' + error.getMessage());
+                        }
+                    }
+                }
+            }
+
             if(!lstFailedRecords.isEmpty()){
                 String subject = 'Errors in BatchClassSyncStudentPhotoOnVIT while updating Accounts';
                 String body = String.join(lstFailedRecords, '\n\n');
                 SendEmailHandler.sendErrorEmailToSFDCDeveloper(subject, body);
+            }
+
+            if(!Test.isRunningTest() && System.Label.Environment == 'Production') {
+                // Trigger the BatchClassSyncStudentDocumentOnVIT to sync student document
+                Database.executeBatch(new BatchClassSyncStudentDocumentOnVIT(), 75);
             }
         }
 

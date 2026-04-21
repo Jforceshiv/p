@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Program__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Identifies the program associated with this routing rule. Leads are evaluated against routing rules based on the selected program.</description>
+    <inlineHelpText>Specifies the program to which this routing rule applies.</inlineHelpText>
+    <label>Program</label>
+    <referenceTo>Program__c</referenceTo>
+    <relationshipLabel>Lead Routings</relationshipLabel>
+    <relationshipName>Lead_Routings</relationshipName>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

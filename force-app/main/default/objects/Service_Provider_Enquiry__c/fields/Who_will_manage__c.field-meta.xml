@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Who_will_manage__c</fullName>
+    <description>Name of the responsible person.</description>
+    <inlineHelpText>Mention who will be managing the business or engagement if approved.</inlineHelpText>
+    <label>Who will manage?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Self</fullName>
+                <default>false</default>
+                <label>Self</label>
+            </value>
+            <value>
+                <fullName>To be recruited</fullName>
+                <default>false</default>
+                <label>To be recruited</label>
+            </value>
+            <value>
+                <fullName>Family member</fullName>
+                <default>false</default>
+                <label>Family member</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

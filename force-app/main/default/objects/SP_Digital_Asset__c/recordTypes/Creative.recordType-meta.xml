@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Creative</fullName>
+    <active>true</active>
+    <description>Use for requests related to marketing creatives such as banners, posters, or videos.</description>
+    <label>Creative</label>
+    <picklistValues>
+        <picklist>Assest_Status__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Blocked</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inactive</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Under Review</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Offense_Level__c</picklist>
+        <values>
+            <fullName>High</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Low</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mid</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Unacceptable</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Owner_Type__c</picklist>
+        <values>
+            <fullName>Program</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Provider</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>University</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Platform__c</picklist>
+        <values>
+            <fullName>Facebook</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Google</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Instagram</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>LinkedIn</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>NA</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Review_Status__c</picklist>
+        <values>
+            <fullName>Marketing Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Review Pending</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Review Pending</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Closed</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Draft</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Marketing Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Marketing Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sales Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Submitted</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

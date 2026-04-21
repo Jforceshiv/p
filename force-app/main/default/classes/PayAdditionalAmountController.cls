@@ -2,7 +2,7 @@
  * @description       :
  * @author            : SHIV GUPTA
  * @group             :
- * @last modified on  : 04-21-2026
+ * @last modified on  : 04-20-2026
  * @last modified by  : SHIV GUPTA
  **/
 @SuppressWarnings('PMD.ApexCRUDViolation ')
@@ -52,12 +52,12 @@ public without sharing class PayAdditionalAmountController {
      **/
     public void getPatmentDetails(String recordId) {
         lstPaymentOptions.add(new SelectOption('', '--None--'));
-        for (Payment__c objPay : [SELECT Id, Additional_Payment_Name__c, Additional_Payment_Status__c, Is_Additional_Payment__c, Amount__c, Opportunity__c, Account__c,Product__c FROM Payment__c 
+        for (Payment__c objPay : [SELECT Id, Additional_Payment_Name__c, Additional_Payment_Status__c, Is_Additional_Payment__c, Amount__c, Opportunity__c, Account__c,product__c FROM Payment__c 
                 WHERE Account__c = :recordId AND Additional_Payment_Status__c = 'Payment Due']) {
             ProductDetailsWrapper productDetailsWrapper = new ProductDetailsWrapper();
             productDetailsWrapper.productAmount = objPay.Amount__c;
             productDetailsWrapper.productName = objPay.Additional_Payment_Name__c;
-            productDetailsWrapper.productId = objPay.Product__c;
+            productDetailsWrapper.productId = objPay.product__c;
             productDetailsWrapper.productCartLabel = objPay.Additional_Payment_Name__c;
             productDetailsWrapper.accountId = objPay.Account__c;
             productDetailsWrapper.oppId = objPay.Opportunity__c;

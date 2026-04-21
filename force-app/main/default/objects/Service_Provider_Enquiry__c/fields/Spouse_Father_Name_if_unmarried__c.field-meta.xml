@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Spouse_Father_Name_if_unmarried__c</fullName>
+    <description>Name of spouse or father based on marital status.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the name of the spouse or father depending on whether applicant is married.</inlineHelpText>
+    <label>Spouse/Father Name (if unmarried)</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

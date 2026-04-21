@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Emeritus_Salesforce_Batch_ID__c</fullName>
+    <description>This field stores the batch ID associated with the program&apos;s batch object. The batch object can contain different types of batches (e.g., weekend or weekday). The value entered here should reflect the corresponding batch ID based on the batch type (weekend or weekday) for the specific program.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the Batch ID for the specific batch type (weekend or weekday) of the program. This helps track and identify batches according to their schedule.</inlineHelpText>
+    <label>Emeritus Salesforce Batch ID</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

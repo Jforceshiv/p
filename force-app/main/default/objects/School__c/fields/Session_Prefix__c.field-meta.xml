@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Session_Prefix__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>A unique identifier added to all session cookies for this school’s website.
+This ensures each school instance keeps its sessions separate when using the shared login/session manager.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter a short, unique prefix (e.g., ‘SCH1’, ‘BU’, ‘VIT’) that will be attached to the session cookie name for this school.
+This helps the system distinguish sessions when multiple schools or domains use the same Salesforce backend.
+If left blank, the system will default to using the standard ‘JSESSIONID’ cookie.</inlineHelpText>
+    <label>Session Prefix</label>
+    <length>5</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

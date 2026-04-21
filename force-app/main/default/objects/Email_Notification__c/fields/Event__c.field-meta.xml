@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Event__c</fullName>
+    <description>This field tracks the status of an event pickup process. It allows users to indicate whether the event pickup has been Approved or Rejected.</description>
+    <label>Event</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Document Approved</fullName>
+                <default>false</default>
+                <label>Document Approved</label>
+            </value>
+            <value>
+                <fullName>Document Rejected</fullName>
+                <default>false</default>
+                <label>Document Rejected</label>
+            </value>
+            <value>
+                <fullName>None</fullName>
+                <default>true</default>
+                <label>None</label>
+            </value>
+            <value>
+                <fullName>Payment Made</fullName>
+                <default>false</default>
+                <label>Payment Made</label>
+            </value>
+            <value>
+                <fullName>Payment Approved</fullName>
+                <default>false</default>
+                <label>Payment Approved</label>
+            </value>
+            <value>
+                <fullName>Payment Disapproved</fullName>
+                <default>false</default>
+                <label>Payment Disapproved</label>
+            </value>
+            <value>
+                <fullName>Notify Lead Activity</fullName>
+                <default>false</default>
+                <label>Notify Lead Activity</label>
+            </value>
+            <value>
+                <fullName>Application Submit</fullName>
+                <default>false</default>
+                <label>Application Submit</label>
+            </value>
+            <value>
+                <fullName>Document Re-Submitted</fullName>
+                <default>false</default>
+                <label>Document Re-Submitted</label>
+            </value>
+            <value>
+                <fullName>Scholarship Approved</fullName>
+                <default>false</default>
+                <label>Scholarship Approved</label>
+            </value>
+            <value>
+                <fullName>Scholarship Rejected</fullName>
+                <default>false</default>
+                <label>Scholarship Rejected</label>
+            </value>
+            <value>
+                <fullName>Lead Assigned</fullName>
+                <default>false</default>
+                <label>Lead Assigned</label>
+            </value>
+            <value>
+                <fullName>SDN Blocked</fullName>
+                <default>false</default>
+                <label>SDN Blocked</label>
+            </value>
+            <value>
+                <fullName>DEB Rejection</fullName>
+                <default>false</default>
+                <label>DEB Rejection</label>
+            </value>
+            <value>
+                <fullName>SDN Cleared</fullName>
+                <default>false</default>
+                <label>SDN Cleared</label>
+            </value>
+            <value>
+                <fullName>Webinar</fullName>
+                <default>false</default>
+                <label>Webinar</label>
+            </value>
+            <value>
+                <fullName>VVC Remainder</fullName>
+                <default>false</default>
+                <label>VVC Remainder</label>
+            </value>
+            <value>
+                <fullName>Payment Approved	Before Submission</fullName>
+                <default>false</default>
+                <label>Payment Approved	Before Submission</label>
+            </value>
+            <value>
+                <fullName>Document Submitted</fullName>
+                <default>false</default>
+                <label>Document Submitted</label>
+            </value>
+            <value>
+                <fullName>VIT Academic Track</fullName>
+                <default>false</default>
+                <label>VIT Academic Track</label>
+            </value>
+            <value>
+                <fullName>Registration Open</fullName>
+                <default>false</default>
+                <label>Registration Open</label>
+            </value>
+            <value>
+                <fullName>On Hold</fullName>
+                <default>false</default>
+                <label>On Hold</label>
+            </value>
+            <value>
+                <fullName>Career Service Video Access</fullName>
+                <default>false</default>
+                <label>Career Service Video Access</label>
+            </value>
+            <value>
+                <fullName>IIM Subscription</fullName>
+                <default>false</default>
+                <label>IIM Subscription</label>
+            </value>
+            <value>
+                <fullName>Support</fullName>
+                <default>false</default>
+                <label>Support</label>
+            </value>
+            <value>
+                <fullName>Self_Attested_Document_Submitted</fullName>
+                <default>false</default>
+                <label>Self Attested Document Submitted</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OnDocApprovedstatuscheckboxnotmodify</fullName>
+    <active>true</active>
+    <description>Once the Documents are Approved and the Document status updates to Approved the Service Provider Type cannot be Modified.</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Service_Provider_Type__c),
+    ISPICKVAL(Document_Status__c, &quot;Approved&quot;)
+)</errorConditionFormula>
+    <errorMessage>Once Document Status is &apos;Approved&apos; you cannot modify Service Provider Type.</errorMessage>
+</ValidationRule>

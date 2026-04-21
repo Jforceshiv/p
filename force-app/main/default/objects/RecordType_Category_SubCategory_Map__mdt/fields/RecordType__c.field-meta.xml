@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>RecordType__c</fullName>
+    <description>Record Type name</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Select Record Type.</inlineHelpText>
+    <label>RecordType</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>VIT Case</fullName>
+                <default>true</default>
+                <label>VIT Case</label>
+            </value>
+            <value>
+                <fullName>UMass Case</fullName>
+                <default>false</default>
+                <label>UMass Case</label>
+            </value>
+            <value>
+                <fullName>BU Case</fullName>
+                <default>false</default>
+                <label>BU Case</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

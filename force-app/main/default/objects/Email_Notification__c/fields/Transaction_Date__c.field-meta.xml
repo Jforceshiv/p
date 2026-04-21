@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Transaction_Date__c</fullName>
+    <description>Field to capture the payment transaction date for tracking and record-keeping</description>
+    <inlineHelpText>Field to capture the payment transaction date for tracking and record-keeping</inlineHelpText>
+    <label>Transaction Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Capture_Photo_URL_with_Client_Id__c</fullName>
+    <description>This field stores the photo capture URL with the client ID required to start the photo verification process.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the photo capture URL that includes the client ID, used to initiate the photo verification process.</inlineHelpText>
+    <label>Capture Photo URL with Client Id</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -32,7 +32,7 @@ public without sharing class OpportunityAndLineItemHelper {
         Map<Id, Id> maoOfOppIdVsAccId = new Map<Id, Id>();
         List<Opportunity> lstOppToUpdate = new List<Opportunity>();
         Map<Id, Account> mapOfAccountToUpdate = new Map<Id, Account>();
-        Set<Id> setOfAccIdToChangeSpecialisation = new Set<Id>();
+        ChangeRequestWrapper objChangeRequestWrapper = new ChangeRequestWrapper();
         for (OpportunityLineItem objOppLineItem : [SELECT Id, UnitPrice, OpportunityId, Opportunity.Semester__c, Opportunity.StageName, Opportunity.Account.Admission_Status__c, Opportunity.AccountId  FROM OpportunityLineItem WHERE OpportunityId IN :setOfOppIds]) {
             Decimal lineItemsAmount = mapOfOppIdVsLineItemsAmount.containsKey(objOppLineItem.OpportunityId) ? mapOfOppIdVsLineItemsAmount.get(objOppLineItem.OpportunityId) : 0;
             lineItemsAmount += objOppLineItem.UnitPrice;
@@ -66,8 +66,9 @@ public without sharing class OpportunityAndLineItemHelper {
                     }
                     if (objPay != null && objPay.Opportunity__r.Semester__c != null && objPay.Opportunity__r.Semester__c != '1' && objOpp.StageName == 'Payment Made' && (objPay.Opportunity__r.Installment_Due_Date__c != null || objPay.Opportunity__r.Re_Registration_Status__c == 'Completed')) {
                         if (objPay.Opportunity__r.Semester__c == '3' && objPay.Opportunity__r.School__r.Name == 'VIT') {
-                            setOfAccIdToChangeSpecialisation.add(objPay.Opportunity__r.AccountId);
+                            objChangeRequestWrapper.setOfAccIdToChangeSpecialisation.add(objPay.Opportunity__r.AccountId);
                         }
+                        objChangeRequestWrapper.setOfOppIdToChangeBatchOption.add(oppId);
                         objOpp.StageName = 'Closed Won';
                         objOpp.CloseDate = system.today();
                     }
@@ -91,7 +92,7 @@ public without sharing class OpportunityAndLineItemHelper {
             lstOppToUpdate.add(objOpp);
         }
 
-        checkAndApproveSpecalisation(setOfAccIdToChangeSpecialisation);
+        checkAndApproveChangeRequest(objChangeRequestWrapper);
 
         if (!lstOppToUpdate.isEmpty()) {
             update lstOppToUpdate;
@@ -102,25 +103,23 @@ public without sharing class OpportunityAndLineItemHelper {
 
     }
 
-    public static void checkAndApproveSpecalisation(Set<Id> setOfAccIdToChangeSpecialisation) {
+    public static void checkAndApproveChangeRequest(ChangeRequestWrapper objChangeRequestWrapper) {
         List<Change_Request__c> lstChangeRequestToUpdate = new List<Change_Request__c>();
+        String query = 'SELECT Id FROM Change_Request__c Where Status__c = \'New\'';
         
-        if (!setOfAccIdToChangeSpecialisation.isEmpty()) {
-            List<Change_Request__c> lstChangeRequest = [
-                SELECT Id 
-                FROM Change_Request__c 
-                WHERE Account__c IN :setOfAccIdToChangeSpecialisation 
-                AND Type_of_Request__c = 'Specialisation Change - VIT'
-                AND Status__c = 'New'
-                AND New_Program_Specialisation__c != null
-            ];
-            
+        if (!objChangeRequestWrapper.setOfAccIdToChangeSpecialisation.isEmpty()) {
+            query += ' AND Account__c IN :objChangeRequestWrapper.setOfAccIdToChangeSpecialisation AND Type_of_Request__c = \'Specialisation Change - VIT\' AND New_Program_Specialisation__c != null';            
+        }
+        if (!objChangeRequestWrapper.setOfOppIdToChangeBatchOption.isEmpty()) {
+            query += ' AND Opportunity__c IN :objChangeRequestWrapper.setOfOppIdToChangeBatchOption AND Type_of_Request__c = \'Batch Option Change - VIT\' AND New_Batch_Option__c != null';            
+        }
+        if (!objChangeRequestWrapper.setOfAccIdToChangeSpecialisation.isEmpty() || !objChangeRequestWrapper.setOfOppIdToChangeBatchOption.isEmpty()) {
+            List<Change_Request__c> lstChangeRequest = Database.query(query);
             for (Change_Request__c objChangeRequest : lstChangeRequest) {
                 objChangeRequest.Status__c = 'Approved';
                 lstChangeRequestToUpdate.add(objChangeRequest);
             }
-        }
-
+        } 
         if (!lstChangeRequestToUpdate.isEmpty()) {
             update lstChangeRequestToUpdate;
         }
@@ -374,5 +373,15 @@ public without sharing class OpportunityAndLineItemHelper {
 
     public static String getMonthNameFromMonthKey(Integer monthKey) {
         return getMapOfMonthKeyVsMonth().containsKey(monthKey) ? getMapOfMonthKeyVsMonth().get(monthKey) : null;
+    }
+
+    public class ChangeRequestWrapper {
+        public Set<Id> setOfAccIdToChangeSpecialisation {get; set;}
+        public Set<Id> setOfOppIdToChangeBatchOption {get; set;}
+
+        public ChangeRequestWrapper() {
+            this.setOfAccIdToChangeSpecialisation = new Set<Id>();
+            this.setOfOppIdToChangeBatchOption = new Set<Id>();
+        }
     }
 }

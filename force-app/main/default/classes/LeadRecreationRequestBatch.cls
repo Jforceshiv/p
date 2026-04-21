@@ -2,7 +2,7 @@
  * @description       : Batch class to recreate Lead records from CSV file, delete the old Lead and related records, and archive Lead history
  * @author            : Hrithik Gupta
  * @group             : Lead Management
- * @last modified on  : 03-17-2026
+ * @last modified on  : 04-20-2026
  * @last modified by  : Hrithik Gupta
 */
 public class LeadRecreationRequestBatch implements Database.Batchable<List<String>>, Database.Stateful {
@@ -326,13 +326,12 @@ public class LeadRecreationRequestBatch implements Database.Batchable<List<Strin
                     List<API_Request__c> listOfAPIRequestToDelete = new List<API_Request__c>();
                     List<Email_Notification__c> listOfEmailNotificationToDelete = new List<Email_Notification__c>();
 
-                    
                     Map<Id,Lead> mapOfIdVsLead = new Map<Id, Lead>([SELECT Id,FirstName,LastName,I_Don_t_have_Surname_Last_Name__c,Email,Country_Dialing_Code__c,Work_Experience__c,Reference_Number__c,City,Graduation_Year_Expected_Graduation_Year__c,MobilePhone,
                                     Program__c,School__c,LeadSource,Lead_Subsource__c,Utm_Campaign__c,Utm_Content__c,Utm_Medium__c,Utm_Placement__c,Utm_Source__c,Utm_Term__c,Utm_Ad_Id__c,Utm_Campaign_Id__c,Utm_Adset_Id__c,
                                     Utm_Exp__c,Utm_Intent__c,Utm_Medium_Insead__c,UTM_Agency__c,GCLID__c,is_Referral_Lead__c,Is_Mobile_Verified__c,Is_Email_Verified__c,Created_Date_Time__c,Status,Description,Program__r.Name,
                                     Service_Provider__r.Name,Number_of_Follow_ups__c,Total_Calls_Attempted__c,Service_Provider_History_Log__c,Reborn_History_UTM_Details__c,Consent_Status__c,Consent_Time__c,School__r.Name,
                                     Lead_Stage_1__c,Lead_Stage_1_Date_Time__c,Lead_Stage_2__c,Lead_Stage_2_Date_Time__c,Lead_Stage_3__c,Lead_Stage_3_Date_Time__c,Lead_Stage_4__c,Lead_Stage_4_Date_Time__c,Lead_Stage_5__c,
-                                    Lead_Stage_5_Date_Time__c,Lead_Stage_6__c,Lead_Stage_6_Date_Time__c,Lead_Stage_7__c,Lead_Stage_7_Date_Time__c FROM Lead WHERE Id IN :leadIdsToDelete AND IsConverted = false AND LeadSource = 'Emeritus - Web']);
+                                    Lead_Stage_5_Date_Time__c,Lead_Stage_6__c,Lead_Stage_6_Date_Time__c,Lead_Stage_7__c,Lead_Stage_7_Date_Time__c FROM Lead WHERE Id IN :leadIdsToDelete AND IsConverted = false AND LeadSource LIKE '%Emeritus%']);
 
                     // Check if any reference numbers from CSV don't have corresponding leads in query result
                     for(Id leadId : leadIdVsReferenceNumberMap.keySet()) {

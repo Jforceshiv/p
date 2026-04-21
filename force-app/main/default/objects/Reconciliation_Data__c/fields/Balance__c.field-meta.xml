@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Balance__c</fullName>
+    <description>Remaining amount payable by the student after all collections, discounts, and adjustments.</description>
+    <formula>IF(OR( ISPICKVAL(Account__r.Admission_Status__c , &apos;Confirmed&apos;),
+						ISPICKVAL(Account__r.Admission_Status__c , &apos;Application in Progress&apos;)), 
+ IF(OR(School__c == &apos;UMass&apos;, School__c == &apos;UMASS&apos;), Gross_Payable__c - Gross_Collections__c + Gross_Subvention_Amount__c  , Gross_Payable__c - Gross_Collections__c  ) 
+			, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Remaining amount payable by the student after all collections, discounts, and adjustments.</inlineHelpText>
+    <label>Balance</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

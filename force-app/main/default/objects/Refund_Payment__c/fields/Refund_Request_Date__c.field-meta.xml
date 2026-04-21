@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Refund_Request_Date__c</fullName>
+    <description>The Refund Request Date is the date on which the refund request was officially submitted. This date is essential as it determines the percentage of the refundable amount based on the applicable policy.</description>
+    <inlineHelpText>Please enter the exact date when the refund request was submitted. The refundable amount is calculated based on this date, so ensure accuracy to avoid discrepancies.</inlineHelpText>
+    <label>Refund Request Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

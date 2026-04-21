@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Refund_Percentage__c</fullName>
+    <description>Indicates the percentage of the total amount refunded, typically based on the original payment amount.</description>
+    <inlineHelpText>Enter the percentage of the total amount being refunded. This helps in tracking partial and full refunds.</inlineHelpText>
+    <label>Refund Percentage</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

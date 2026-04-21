@@ -72,23 +72,44 @@
                         <span class="col-sm-6 col-12 fw-bold">Program Name</span>
                         <span class="col-sm-6 col-12">{!objReRegistration.programName}</span>
                     </li>
-                    
-                    <li class="list-group-item d-flex justify-content-between row align-items-center">
-                        <span class="col-sm-6 col-12 fw-bold">Specialisation</span>
-                        <span class="col-sm-6 col-12">
-                            <apex:outputPanel rendered="{!objReRegistration.isSpecalisationChangedAvailable}">
-                                <apex:selectList value="{!objReRegistration.newSlectedSpecalisation}" size="1" styleClass="form-select spec-select-element">
-                                    <apex:selectOptions value="{!lstSpecalisation}"/>
-                                </apex:selectList>
-                            </apex:outputPanel>
-                            
-                            <apex:outputPanel rendered="{!NOT(objReRegistration.isSpecalisationChangedAvailable)}">
-                                <span class="spec-text-element">
-                                    <apex:outputText value="{!IF(ISBLANK(objReRegistration.currentlySelectedSpecalisation), 'None', objReRegistration.currentlySelectedSpecalisation)}" />
-                                </span>
-                            </apex:outputPanel>
-                        </span>
-                    </li>
+
+                    <apex:outputPanel rendered="{!objReRegistration.isSpecalicationAvailable}">
+                        <li class="list-group-item d-flex justify-content-between row align-items-center">
+                            <span class="col-sm-6 col-12 fw-bold">Specialisation</span>
+                            <span class="col-sm-6 col-12">
+                                <apex:outputPanel rendered="{!objReRegistration.isSpecalisationChangedAvailable}">
+                                    <apex:selectList value="{!objReRegistration.newSlectedSpecalisation}" size="1" styleClass="form-select spec-select-element">
+                                        <apex:selectOptions value="{!lstSpecalisation}"/>
+                                    </apex:selectList>
+                                </apex:outputPanel>
+                                
+                                <apex:outputPanel rendered="{!NOT(objReRegistration.isSpecalisationChangedAvailable)}">
+                                    <span class="spec-text-element">
+                                        <apex:outputText value="{!IF(ISBLANK(objReRegistration.currentlySelectedSpecalisation), 'None', objReRegistration.currentlySelectedSpecalisation)}" />
+                                    </span>
+                                </apex:outputPanel>
+                            </span>
+                        </li>
+                    </apex:outputPanel>
+
+                    <apex:outputPanel rendered="{!objReRegistration.isBatchOptionAvailable}">
+                        <li class="list-group-item d-flex justify-content-between row align-items-center">
+                            <span class="col-sm-6 col-12 fw-bold">Batch Option</span>
+                            <span class="col-sm-6 col-12">
+                                <apex:outputPanel rendered="{!objReRegistration.batchChangeRequestOptionAvailable}">
+                                    <apex:selectList value="{!objReRegistration.newSelectedBatchOption}" size="1" styleClass="form-select batch-select-element">
+                                        <apex:selectOptions value="{!lstBatchOption}"/>
+                                    </apex:selectList>
+                                </apex:outputPanel>
+                                
+                                <apex:outputPanel rendered="{!NOT(objReRegistration.batchChangeRequestOptionAvailable)}">
+                                    <span class="spec-text-element">
+                                        <apex:outputText value="{!IF(ISBLANK(objReRegistration.currentlySelectedBatchOption), 'None', objReRegistration.currentlySelectedBatchOption)}" />
+                                    </span>
+                                </apex:outputPanel>
+                            </span>
+                        </li>
+                    </apex:outputPanel>
                 </ul>
                 <div class="mt-3">
                     <apex:outputPanel rendered="{!objReRegistration.showReRegistrationPaymentButton}">
@@ -118,10 +139,11 @@
                     <apex:outputPanel rendered="{!objReRegistration.showButtonForClosedWonReRegistrationPending}">
                         <p>Your tuition fee for Semester {!objReRegistration.currentSemester} has already been received. As the next important step, please complete your registration for Semester {!objReRegistration.currentSemester} in the upcoming academic cycle {!objReRegistration.currentSessionMonth}{!objReRegistration.currentSessionYear}.</p>
                     </apex:outputPanel>
-                    
-                    <div class="alert alert-info mt-3 mb-0" role="alert">
-                        <strong>Selected Specialisation:</strong> <span id="modalSpecDisplay"></span>
-                    </div>
+                    <apex:outputPanel rendered="{!objReRegistration.isSpecalicationAvailable}">
+                        <div class="alert alert-info mt-3 mb-0" role="alert">
+                            <strong>Selected Specialisation:</strong> <span id="modalSpecDisplay"></span>
+                        </div>
+                    </apex:outputPanel>
                 </div>
                 <div class="modal-footer">
                   <button type="button" class="btn btn-secondary closedWonPreviewModalClose" data-bs-dismiss="modal">Close</button>

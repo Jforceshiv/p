@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Detailed_expectations_setting_meeting</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Sub_status__c, &quot;Detailed expectations setting meeting with the Head of Channel Expansion&quot;),
+    OR(
+        ISBLANK( Detailed_Expectations_Meeting_Date_Time__c ),
+        ISBLANK( Detailed_Expectations_Meet_Link__c )
+    )
+)</errorConditionFormula>
+    <errorMessage>Please fill in both the Detailed_Expectations_Meeting_Date_Time and Detailed_Expectations_Meet_Link when Substatus is &quot;Detailed expectations setting meeting with the Head of Channel Expansion&quot;</errorMessage>
+</ValidationRule>

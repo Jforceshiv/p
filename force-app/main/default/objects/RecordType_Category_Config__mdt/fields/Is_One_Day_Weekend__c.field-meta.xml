@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_One_Day_Weekend__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Only one day as weekend?</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Check if only one weekend day applies.</inlineHelpText>
+    <label>Is One Day Weekend</label>
+    <type>Checkbox</type>
+</CustomField>

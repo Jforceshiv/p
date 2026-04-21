@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Social_Media_Link__c</fullName>
+    <description>Stores the link to the service provider’s social media profile. Link to applicant’s social media profile.</description>
+    <inlineHelpText>Enter the full URL to the service provider’s social media page (e.g., Facebook, LinkedIn, Instagram, or other platforms). Provide a valid URL to the applicant&apos;s social media page.</inlineHelpText>
+    <label>Social Media Link</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Url</type>
+</CustomField>

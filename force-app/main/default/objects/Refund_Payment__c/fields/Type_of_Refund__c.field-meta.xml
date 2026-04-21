@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_of_Refund__c</fullName>
+    <description>Specifies the reason for the refund request. This helps categorize refunds based on the nature of the transaction, such as cancellations, rejections, or excess payments.</description>
+    <inlineHelpText>Select the appropriate refund type to indicate the reason for processing the refund.</inlineHelpText>
+    <label>Type of Refund</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Admission Cancelled</fullName>
+                <default>false</default>
+                <label>Admission Cancelled</label>
+            </value>
+            <value>
+                <fullName>Registration Cancelled</fullName>
+                <default>false</default>
+                <label>Registration Cancelled</label>
+            </value>
+            <value>
+                <fullName>Excess Refund</fullName>
+                <default>false</default>
+                <label>Excess Refund</label>
+            </value>
+            <value>
+                <fullName>Admission Rejected</fullName>
+                <default>false</default>
+                <label>Admission Rejected</label>
+            </value>
+            <value>
+                <fullName>Re-registration Cancelled</fullName>
+                <default>false</default>
+                <label>Re-registration Cancelled</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

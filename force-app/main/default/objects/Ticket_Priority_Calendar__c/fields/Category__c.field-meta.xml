@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <description>Categorizes the student associated with the case based on their academic or enrollment status.</description>
+    <inlineHelpText>Select the appropriate student category for this case (e.g., New Applicant, Current Student, Alumni, Dropped Out). This helps in classifying the type of student involved and tailoring the case resolution accordingly.</inlineHelpText>
+    <label>Category</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Examination</fullName>
+                <default>false</default>
+                <label>Examination</label>
+            </value>
+            <value>
+                <fullName>Quiz</fullName>
+                <default>false</default>
+                <label>Quiz</label>
+            </value>
+            <value>
+                <fullName>Issue with Portal</fullName>
+                <default>false</default>
+                <label>Issue with Portal</label>
+            </value>
+            <value>
+                <fullName>Attendance Related Query</fullName>
+                <default>false</default>
+                <label>Attendance Related Query</label>
+            </value>
+            <value>
+                <fullName>Live Classes Schedule Related Query</fullName>
+                <default>false</default>
+                <label>Live Classes Schedule Related Query</label>
+            </value>
+            <value>
+                <fullName>Payment Related Query</fullName>
+                <default>false</default>
+                <label>Payment Related Query</label>
+            </value>
+            <value>
+                <fullName>Recorded Video Related Query</fullName>
+                <default>false</default>
+                <label>Recorded Video Related Query</label>
+            </value>
+            <value>
+                <fullName>Certificate Request</fullName>
+                <default>false</default>
+                <label>Certificate Request</label>
+            </value>
+            <value>
+                <fullName>Request to update information on VTOP</fullName>
+                <default>false</default>
+                <label>Request to update information on VTOP</label>
+            </value>
+            <value>
+                <fullName>Track Change Request</fullName>
+                <default>false</default>
+                <label>Track Change Request</label>
+            </value>
+            <value>
+                <fullName>Next Semester Registration</fullName>
+                <default>false</default>
+                <label>Next Semester Registration</label>
+            </value>
+            <value>
+                <fullName>Admissions</fullName>
+                <default>false</default>
+                <label>Admissions</label>
+            </value>
+            <value>
+                <fullName>Assignments</fullName>
+                <default>false</default>
+                <label>Assignments</label>
+            </value>
+            <value>
+                <fullName>Academics</fullName>
+                <default>false</default>
+                <label>Academics</label>
+            </value>
+            <value>
+                <fullName>Service Request</fullName>
+                <default>false</default>
+                <label>Service Request</label>
+            </value>
+            <value>
+                <fullName>Tech Issues</fullName>
+                <default>false</default>
+                <label>Tech Issues</label>
+            </value>
+            <value>
+                <fullName>Payments</fullName>
+                <default>false</default>
+                <label>Payments</label>
+            </value>
+            <value>
+                <fullName>Internal Assessment/Assignments</fullName>
+                <default>false</default>
+                <label>Internal Assessment/Assignments</label>
+            </value>
+            <value>
+                <fullName>End Term Exam Assessment</fullName>
+                <default>false</default>
+                <label>End Term Exam Assessment</label>
+            </value>
+            <value>
+                <fullName>Logistics</fullName>
+                <default>false</default>
+                <label>Logistics</label>
+            </value>
+            <value>
+                <fullName>LMS and Technical Issues</fullName>
+                <default>false</default>
+                <label>LMS and Technical Issues</label>
+            </value>
+            <value>
+                <fullName>Live Sessions</fullName>
+                <default>false</default>
+                <label>Live Sessions</label>
+            </value>
+            <value>
+                <fullName>Request to update Profile</fullName>
+                <default>false</default>
+                <label>Request to update Profile</label>
+            </value>
+            <value>
+                <fullName>Withdrawal and Refund Request</fullName>
+                <default>false</default>
+                <label>Withdrawal and Refund Request</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

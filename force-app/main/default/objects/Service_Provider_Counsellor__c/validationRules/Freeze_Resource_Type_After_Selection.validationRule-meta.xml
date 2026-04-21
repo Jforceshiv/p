@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Freeze_Resource_Type_After_Selection</fullName>
+    <active>true</active>
+    <description>The rule’s purpose: once the &quot;Resource Type&quot; is set, it gets locked from further edits.</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Resource_Type__c),
+    $Profile.Name = &quot;Service Provider Community User&quot;
+)</errorConditionFormula>
+    <errorMessage>You do not have access to change the Resource Type.</errorMessage>
+</ValidationRule>

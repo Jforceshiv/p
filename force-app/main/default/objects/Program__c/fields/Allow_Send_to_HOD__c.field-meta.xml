@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Allow_Send_to_HOD__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Controls whether the &quot;Send to HOD&quot; action should be enabled for this School/Program. 
+If checked, users will be allowed to send cases or communication to the HOD for this School.</description>
+    <inlineHelpText>Select this option to enable the &quot;Send to HOD&quot; feature for this School/Program. 
+When enabled, users can forward cases or requests to the HOD.</inlineHelpText>
+    <label>Allow Send to HOD</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Login_Options__c</fullName>
+    <description>This stores all the authentication methods the student is allowed to use while logging into the application.</description>
+    <inlineHelpText>Login methods are available for students to access the application.</inlineHelpText>
+    <label>Login Options</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Email OTP</fullName>
+                <default>false</default>
+                <label>Email OTP</label>
+            </value>
+            <value>
+                <fullName>Mobile OTP</fullName>
+                <default>false</default>
+                <label>Mobile OTP</label>
+            </value>
+            <value>
+                <fullName>WhatsApp OTP</fullName>
+                <default>false</default>
+                <label>WhatsApp OTP</label>
+            </value>
+            <value>
+                <fullName>Password Login</fullName>
+                <default>false</default>
+                <label>Password Login</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Business_Address__c</fullName>
+    <description>Used to capture the official location of the Service Provider’s business or office, helping identify where operations, communications, or services are managed.</description>
+    <inlineHelpText>Used to capture the official location of the Service Provider’s business or office, helping identify where operations, communications, or services are managed.</inlineHelpText>
+    <label>Business Address</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Address</type>
+</CustomField>

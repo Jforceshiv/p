@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prospect_Comments__c</fullName>
+    <description>Additional remarks from the applicant.</description>
+    <inlineHelpText>Why Should I be onboarded as Service Provider of Emeritus ? Include any relevant comments shared by the applicant or prospect.</inlineHelpText>
+    <label>Prospect Comments</label>
+    <length>32768</length>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>25</visibleLines>
+</CustomField>

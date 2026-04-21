@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loan_Disbursement_Approval__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This field indicates whether the loan has been approved for disbursement</description>
+    <inlineHelpText>This field indicates whether the loan has been approved for disbursement</inlineHelpText>
+    <label>Loan Disbursement Approval</label>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

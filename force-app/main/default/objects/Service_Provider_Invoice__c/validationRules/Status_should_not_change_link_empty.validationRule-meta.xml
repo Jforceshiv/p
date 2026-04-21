@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_should_not_change_link_empty</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF( AND(OR(ISPICKVAL(Status__c, &quot;Rejected by Regional Office&quot;),ISPICKVAL(Status__c, &quot;Verified by Regional Office&quot;),ISPICKVAL(Status__c, &quot;Rejected by Finance Team&quot;),ISPICKVAL(Status__c, &quot;Approved by Finance Team&quot;)),ISBLANK(Invoice_Link__c) ,ISCHANGED(Status__c)) , true,false)</errorConditionFormula>
+    <errorMessage>Status can only be changed to &apos;Approved&apos; or &apos;Rejected&apos; when the invoice is not available</errorMessage>
+</ValidationRule>

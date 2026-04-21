@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Student_Confirmation_Requirements__c</fullName>
+    <description>Defines the set of verification parameters that are mandatory for confirming a student’s admission under this batch.</description>
+    <inlineHelpText>Defines the verification steps that must be completed to confirm a student for this batch.</inlineHelpText>
+    <label>Student Confirmation Requirements</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Email Verification</fullName>
+                <default>false</default>
+                <label>Email Verification</label>
+            </value>
+            <value>
+                <fullName>Mobile Verification</fullName>
+                <default>false</default>
+                <label>Mobile Verification</label>
+            </value>
+            <value>
+                <fullName>DEB Verification</fullName>
+                <default>false</default>
+                <label>DEB Verification</label>
+            </value>
+            <value>
+                <fullName>Video Call Verification</fullName>
+                <default>false</default>
+                <label>Video Call Verification</label>
+            </value>
+            <value>
+                <fullName>Program Awareness Verification</fullName>
+                <default>false</default>
+                <label>Program Awareness Verification</label>
+            </value>
+            <value>
+                <fullName>Payment Verification</fullName>
+                <default>false</default>
+                <label>Payment Verification</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>4</visibleLines>
+</CustomField>

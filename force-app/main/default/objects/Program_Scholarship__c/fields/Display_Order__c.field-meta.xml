@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Display_Order__c</fullName>
+    <description>Used to control the display sequence of confirmation steps or checklist items. Records are sorted in ascending order based on this field.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Defines the order in which steps are displayed to the learner. Lower numbers appear first.</inlineHelpText>
+    <label>Display Order</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

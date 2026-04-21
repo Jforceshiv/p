@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Duplicate_Program_Selection</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        NOT(ISBLANK(TEXT(Primary_Program__c))),
+        TEXT(Primary_Program__c) = TEXT(Secondary_Program__c)
+    ),
+    AND(
+        NOT(ISBLANK(TEXT(Primary_Program__c))),
+        TEXT(Primary_Program__c) = TEXT(Tertiary_Program__c)
+    ),
+    AND(
+        NOT(ISBLANK(TEXT(Secondary_Program__c))),
+        TEXT(Secondary_Program__c) = TEXT(Tertiary_Program__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Each program field (Primary, Secondary, and Tertiary) must have a unique value. Duplicate program selections are not allowed.</errorMessage>
+</ValidationRule>

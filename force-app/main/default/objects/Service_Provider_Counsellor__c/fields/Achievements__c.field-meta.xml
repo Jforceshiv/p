@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Achievements__c</fullName>
+    <description>A list of significant accomplishments or milestones achieved by the individual, either professionally or personally.</description>
+    <inlineHelpText>Enter any notable achievements, awards, or recognitions the has received</inlineHelpText>
+    <label>Achievements</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

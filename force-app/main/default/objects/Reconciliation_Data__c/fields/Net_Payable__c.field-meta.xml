@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Net_Payable__c</fullName>
+    <description>Net amount payable after deducting discount and manual adjustments from the list price.</description>
+    <formula>List_Price_Full_Fee__c -  Manual_Adjustments__c  +  Discount_Amount__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Net amount payable after deducting discount and manual adjustments from the list price.</inlineHelpText>
+    <label>Net Payable</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

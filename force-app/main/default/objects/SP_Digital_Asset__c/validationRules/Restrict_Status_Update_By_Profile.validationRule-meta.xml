@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Status_Update_By_Profile</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        ISCHANGED(Status__c),
+        OR(
+            ISPICKVAL(Status__c, &quot;Marketing Approved&quot;),
+            ISPICKVAL(Status__c, &quot;Marketing Rejected&quot;),
+            ISPICKVAL(Status__c, &quot;Closed&quot;)
+        ),
+        CONTAINS($Profile.Name, &quot;Regional Office&quot;)
+    ),
+    AND(
+        ISCHANGED(Status__c),
+        OR(
+            ISPICKVAL(Status__c, &quot;Sales Approved&quot;),
+            ISPICKVAL(Status__c, &quot;Sales Rejected&quot;)
+        ),
+        CONTAINS($Profile.Name, &quot;Marketing&quot;)
+    )
+)</errorConditionFormula>
+    <errorMessage>You are not authorized to change the status to this value.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>User_Error_Message__c</fullName>
+    <description>This field stores the message that will be displayed to the end user when this error occurs.</description>
+    <inlineHelpText>This message is shown to the user when the related error is triggered.</inlineHelpText>
+    <label>User Error Message</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

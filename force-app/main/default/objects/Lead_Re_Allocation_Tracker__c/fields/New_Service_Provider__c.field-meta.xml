@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>New_Service_Provider__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>New Service Provider</label>
+    <referenceTo>Service_Provider__c</referenceTo>
+    <relationshipLabel>Lead Re-Allocation Trackers (New Service Provider)</relationshipLabel>
+    <relationshipName>Lead_Re_Allocation_Trackers2</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

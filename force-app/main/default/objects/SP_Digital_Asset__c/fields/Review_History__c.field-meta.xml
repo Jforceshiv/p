@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Review_History__c</fullName>
+    <description>Stores a chronological log of review statuses and comments with timestamps.</description>
+    <inlineHelpText>Captures review status changes and reviewer comments along with the date and time of update.</inlineHelpText>
+    <label>Review History</label>
+    <length>131072</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>10</visibleLines>
+</CustomField>

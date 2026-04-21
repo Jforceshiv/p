@@ -2,17 +2,17 @@
  * @description       : 
  * @author            : @BK
  * @group             : 
- * @last modified on  : 24-11-2025
- * @last modified by  : @BK
+ * @last modified on  : 04-21-2026
+ * @last modified by  : Hrithik Gupta
 **/
 @isTest(SeeAllData=false)
 private with sharing class BatchClassSyncStudentPhotoOnVITTest {
 
     @TestSetup
     static void makeData(){
-        Pricebook2 customPB = GenericMethodTest.createCustomPriceBook(Label.Default_Pricebook_Name);
-        PricebookEntry pbEntry = GenericMethodTest.createProductPricebookEntry('Tuition Fee', customPB.Id, 1200, 'Tuition Fee');
-        PricebookEntry pbEntry2 = GenericMethodTest.createProductPricebookEntry('Application Fee', customPB.Id, 1200, 'Tuition Fee');
+        // Pricebook2 customPB = GenericMethodTest.createCustomPriceBook(Label.Default_Pricebook_Name);
+        // PricebookEntry pbEntry = GenericMethodTest.createProductPricebookEntry('Tuition Fee', customPB.Id, 1200, 'Tuition Fee');
+        // PricebookEntry pbEntry2 = GenericMethodTest.createProductPricebookEntry('Application Fee', customPB.Id, 1200, 'Tuition Fee');
         Account objAccount = GenericMethodTest.createAccountByProgramNameAndSchoolName('test@test.com', '9854120124', 'Web', 'MBA', 'VIT');
         objAccount.Application_Confirmation_Number__c = '0000000001'; 
         objAccount.VIT_Registration_Number__c = 'VIT1234567';

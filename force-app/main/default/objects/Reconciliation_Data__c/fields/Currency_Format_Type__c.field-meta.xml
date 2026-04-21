@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Currency_Format_Type__c</fullName>
+    <description>Currency type used to display payment details for this student record (for example, INR or USD).</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Currency type used to display payment details for this student record (for example, INR or USD).</inlineHelpText>
+    <label>Currency Format Type</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

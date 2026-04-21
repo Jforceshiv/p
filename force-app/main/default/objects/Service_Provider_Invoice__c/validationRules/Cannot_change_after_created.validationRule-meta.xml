@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_change_after_created</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF( (ISCHANGED( Payment_Month__c )  ||  ISCHANGED( Payment_Year__c )  ||  ISCHANGED( SP_Payment_Share__c ) ||  ISCHANGED( Service_Provider__c ))  &amp;&amp;  NOT(ISNEW())  , true, false)</errorConditionFormula>
+    <errorMessage>You are not allowed to change record after it is created</errorMessage>
+</ValidationRule>

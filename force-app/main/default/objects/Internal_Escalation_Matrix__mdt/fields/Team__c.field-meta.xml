@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Team__c</fullName>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Team</label>
+    <required>true</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Marketing</fullName>
+                <default>true</default>
+                <label>Marketing</label>
+            </value>
+            <value>
+                <fullName>Admissions</fullName>
+                <default>false</default>
+                <label>Admissions</label>
+            </value>
+            <value>
+                <fullName>Student Support</fullName>
+                <default>false</default>
+                <label>Student Support</label>
+            </value>
+            <value>
+                <fullName>Academics and Assessments</fullName>
+                <default>false</default>
+                <label>Academics and Assessments</label>
+            </value>
+            <value>
+                <fullName>Product</fullName>
+                <default>false</default>
+                <label>Product</label>
+            </value>
+            <value>
+                <fullName>RO Mumbai</fullName>
+                <default>false</default>
+                <label>RO Mumbai</label>
+            </value>
+            <value>
+                <fullName>RO Delhi</fullName>
+                <default>false</default>
+                <label>RO Delhi</label>
+            </value>
+            <value>
+                <fullName>RO Bengaluru</fullName>
+                <default>false</default>
+                <label>RO Bengaluru</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

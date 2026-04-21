@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SP_Payment_Share__c</fullName>
+    <label>SP Payment Share</label>
+    <referenceTo>SP_Payment_Share__c</referenceTo>
+    <relationshipLabel>SP Payment Transactions</relationshipLabel>
+    <relationshipName>SP_Payment_Transactions</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

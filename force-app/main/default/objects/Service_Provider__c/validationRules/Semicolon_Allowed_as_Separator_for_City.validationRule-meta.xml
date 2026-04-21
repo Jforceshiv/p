@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Semicolon_Allowed_as_Separator_for_City</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+				 ISCHANGED(Cities__c),
+				NOT(
+      REGEX(
+         Cities__c,
+        &quot;^[A-Za-z0-9 ]+(;[A-Za-z0-9 ]+)*$&quot;
+										)
+  )
+)</errorConditionFormula>
+    <errorMessage>Please enter city names separated only by semicolons (;). Any other separators are not allowed.</errorMessage>
+</ValidationRule>

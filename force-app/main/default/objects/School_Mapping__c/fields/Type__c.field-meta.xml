@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type__c</fullName>
+    <label>Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Citizenship Status</fullName>
+                <default>false</default>
+                <label>Citizenship Status</label>
+            </value>
+            <value>
+                <fullName>Sex</fullName>
+                <default>false</default>
+                <label>Sex</label>
+            </value>
+            <value>
+                <fullName>Gender</fullName>
+                <default>false</default>
+                <label>Gender</label>
+            </value>
+            <value>
+                <fullName>Race</fullName>
+                <default>false</default>
+                <label>Race</label>
+            </value>
+            <value>
+                <fullName>Ethnicity</fullName>
+                <default>false</default>
+                <label>Ethnicity</label>
+            </value>
+            <value>
+                <fullName>Undergraduate Major</fullName>
+                <default>false</default>
+                <label>Undergraduate Major</label>
+            </value>
+            <value>
+                <fullName>Institute</fullName>
+                <default>false</default>
+                <label>Institute</label>
+            </value>
+            <value>
+                <fullName>Nation</fullName>
+                <default>false</default>
+                <label>Nation</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Establishment_Type_Freelancer_Occupation__c</fullName>
+    <description>Specifies the type of establishment or professional category when the service provider is a freelancer. Type of freelance or business setup.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Store this field only if the occupation is marked as &quot;Freelancer.&quot;. Specify if the applicant operates as a freelancer or has a specific business model.</inlineHelpText>
+    <label>Establishment Type Freelancer Occupation</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

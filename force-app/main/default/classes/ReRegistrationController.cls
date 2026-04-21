@@ -12,6 +12,7 @@ public without sharing class ReRegistrationController {
     public Boolean isDataFetched;
     public String schoolName;
     public List<SelectOption> lstSpecalisation {get;set;}
+    public List<SelectOption> lstBatchOption {get;set;}
     
     public ReRegistrationController() {
         objReRegistration = new ReRegistration();
@@ -19,6 +20,7 @@ public without sharing class ReRegistrationController {
         isDataFetched =false;
         schoolName = '';
         lstSpecalisation = new List<SelectOption>();
+        lstBatchOption = new List<SelectOption>();
     }
 
     public Id getRecordId() {
@@ -44,7 +46,8 @@ public without sharing class ReRegistrationController {
                    Scholarship_Discount__c, Account.Program__r.Program_Name__c,
                    Account.Program__c, Account.Batch__c, Re_Registration_Status__c,
                    Account.Batch__r.Admission_Session_Month__c, Account.Batch__r.Admission_Session_Year__c,
-                   Account.BatchOption__c, Account.Specialization__c
+                   Account.BatchOption__c, Account.Specialization__c, Batch_Option__c,
+                   Account.BatchOption__r.Name, Batch_Option__r.Name
             FROM Opportunity 
             WHERE AccountId = :recordId AND StageName != 'Closed Lost' 
             ORDER BY Semester__c DESC
@@ -73,6 +76,8 @@ public without sharing class ReRegistrationController {
 
         configureSpecalisationOption();
 
+        configureBatchOptionChange();
+
         // 5. Check for closed won pending for payment already paid
         if(objReRegistration.isReRegistrationAvailable && objReRegistration.currentOpportunityId != null && objReRegistration.currentOpportunity != null) {
             checkClosedWonPending();
@@ -90,6 +95,7 @@ public without sharing class ReRegistrationController {
 
     public void configureSpecalisationOption() {
         Boolean checkIfVITBatchIsGreaterThan4 = checkForVITBatch(objReRegistration.batchSessionYear, objReRegistration.batchSessionMonth);
+        
         if(objReRegistration.lastClosedWonOpportunity != null && schoolName == 'VIT' && objReRegistration.currentSemester == 3 && checkIfVITBatchIsGreaterThan4) {
             lstSpecalisation = getProgramSpecialization(objReRegistration.programId);
             if (!lstSpecalisation.isEmpty()) {
@@ -110,19 +116,51 @@ public without sharing class ReRegistrationController {
         String programSpecialization = lstProgram[0].Program_Speclization__c;
         System.debug('programSpecialization-->'+programSpecialization);
         List<SelectOption> options = new List<SelectOption>();
-        options.add(new SelectOption('','None'));
         if(programSpecialization == null || programSpecialization == ''){
             objReRegistration.isSpecalisationChangedAvailable = true;
+            objReRegistration.isSpecalicationAvailable = false;
             return options;
         }
-        
-        
+        objReRegistration.isSpecalicationAvailable = true;
         List<String> specializationList = programSpecialization.split(';');
         objReRegistration.isSpecalisationChangedAvailable = true;
         
         for( String option : specializationList) {
             options.add(new SelectOption(option,option));
         }
+        return options;
+    }
+
+    public void configureBatchOptionChange() {
+        Boolean checkIfVITBatchIsGreaterThan4 = checkForVITBatch(objReRegistration.batchSessionYear, objReRegistration.batchSessionMonth);
+        if(schoolName == 'VIT' && checkIfVITBatchIsGreaterThan4) {
+            objReRegistration.isBatchOptionAvailable = true;
+            objReRegistration.currentlySelectedBatchOption = getCurrentlySelectedBatchOption();
+            objReRegistration.newSelectedBatchOption = objReRegistration.currentlySelectedBatchOption;
+            lstBatchOption = getBatchOptionsForVIT(objReRegistration.batchId);
+            List<Change_Request__c> lstChangeRequest = [SELECT Id, New_Program_Specialisation__c FROM Change_Request__c WHERE 
+                Opportunity__c = :objReRegistration.currentOpportunityId AND Status__c = 'New' AND Account__c = :recordId 
+                AND Opportunity__c != null AND Type_of_Request__c = 'Batch Option Change - VIT' LIMIT 1];
+            objReRegistration.batchOptionChangeRequestId = lstChangeRequest.isEmpty() ? null : lstChangeRequest[0].Id;
+        }
+    }
+
+    public String getCurrentlySelectedBatchOption() {
+        return String.isNotBlank(objReRegistration.currentlySelectedBatchOption) ? 
+            objReRegistration.currentlySelectedBatchOption : 
+            String.isNotBlank(objReRegistration.lastClosedWonOpportunity.Batch_Option__c) ? 
+                objReRegistration.lastClosedWonOpportunity.Batch_Option__c : 
+                objReRegistration.lastClosedWonOpportunity.Account.BatchOption__c;
+    }
+
+    public List<SelectOption> getBatchOptionsForVIT(Id batchId) {
+        List<Batch_Option__c> lstBatchOptions = [SELECT Id, Name FROM Batch_Option__c WHERE Batch__c = :batchId];
+        List<SelectOption> options = new List<SelectOption>();
+        for (Batch_Option__c batchOption : lstBatchOptions) {
+            options.add(new SelectOption(batchOption.Id, batchOption.Name));
+        }
+        objReRegistration.batchChangeRequestOptionAvailable = !options.isEmpty();
+        objReRegistration.isBatchOptionAvailable = !options.isEmpty();
         return options;
     }
     
@@ -208,6 +246,8 @@ public without sharing class ReRegistrationController {
             if (matchesCurrentSession(opp)) {
                 objReRegistration.currentOpportunityId = opp.Id;
                 objReRegistration.currentOpportunity = opp;
+                objReRegistration.currentlySelectedBatchOption = opp.Batch_Option__c;
+                objReRegistration.currentSemBatchOption = opp.Batch_Option__c;
             }
         }
     }
@@ -263,7 +303,24 @@ public without sharing class ReRegistrationController {
                         update new Change_Request__c(Id = objChangeReq.Id, Status__c = 'Approved');
                         
                     }
-                    update new Opportunity(Id = objReRegistration.currentOpportunityId, StageName = 'Closed Won', Re_Registration_Status__c = 'Completed');
+                    if (objReRegistration.batchChangeRequestOptionAvailable && objReRegistration.currentlySelectedBatchOption != objReRegistration.newSelectedBatchOption && String.isNotBlank(objReRegistration.newSelectedBatchOption)) {
+                        Change_Request__c objBatchChangeReq = new Change_Request__c(Id = objReRegistration.batchOptionChangeRequestId,
+                            Status__c = 'New', 
+                            Old_Batch_Option__c = objReRegistration.currentlySelectedBatchOption,
+                            New_Batch_Option__c = objReRegistration.newSelectedBatchOption,
+                            Type_of_Request__c = 'Batch Option Change - VIT',
+                            Reason_For_Change_Request__c = 'Requested by student from Next Sem Page',
+                            Account__c = recordId,
+                            Opportunity__c = objReRegistration.currentOpportunityId
+                        );
+                        upsert objBatchChangeReq;
+                        update new Change_Request__c(Id = objBatchChangeReq.Id, Status__c = 'Approved');
+                    }
+                    Opportunity objOppToUpdate = new Opportunity(Id = objReRegistration.currentOpportunityId, StageName = 'Closed Won', Re_Registration_Status__c = 'Completed'); 
+                    if (objReRegistration.batchChangeRequestOptionAvailable && String.isBlank(objReRegistration.currentSemBatchOption) && String.isNotBlank(objReRegistration.currentlySelectedBatchOption)) {
+                        objOppToUpdate.Batch_Option__c = objReRegistration.currentlySelectedBatchOption;
+                    }
+                    update objOppToUpdate;
                     errorMessageWrapper.setErrorMessage('success', 'Re-Registration Completed', 'Re-Registration Completed, Successfully.', 'redirectToCanvas');
                 } else {
                     errorMessageWrapper.setErrorMessage('error', 'Error', 'Something Went wrong, kindly try again.', 'redirectToCanvas');
@@ -331,21 +388,38 @@ public without sharing class ReRegistrationController {
                 insert lineItem;
             }
 
-            if (objReRegistration.currentOpportunity != null && objReRegistration.currentOpportunity.Id != null && objReRegistration.currentOpportunity.Re_Registration_Status__c != 'Completed') {
-                update new Opportunity(Id= objReRegistration.currentOpportunity.Id, Re_Registration_Status__c = 'Completed');
-            }
-
+            
             if (objReRegistration.isSpecalisationChangedAvailable && objReRegistration.currentlySelectedSpecalisation != objReRegistration.newSlectedSpecalisation && String.isNotBlank(objReRegistration.newSlectedSpecalisation)) {
                 upsert new Change_Request__c(Id = objReRegistration.specialisationChangeRequestId, Status__c = 'New', 
-                    Old_Program_Specialisation__c = objReRegistration.currentlySelectedSpecalisation, 
-                    New_Program_Specialisation__c = objReRegistration.newSlectedSpecalisation,
-                    Type_of_Request__c = 'Specialisation Change - VIT',
-                    Reason_For_Change_Request__c = 'Requested by student from Next Sem Page',
-                    Account__c = recordId,
-                    Opportunity__c = objReRegistration.currentOpportunityId
+                Old_Program_Specialisation__c = objReRegistration.currentlySelectedSpecalisation, 
+                New_Program_Specialisation__c = objReRegistration.newSlectedSpecalisation,
+                Type_of_Request__c = 'Specialisation Change - VIT',
+                Reason_For_Change_Request__c = 'Requested by student from Next Sem Page',
+                Account__c = recordId,
+                Opportunity__c = objReRegistration.currentOpportunityId
                 );
             }
             
+            if (objReRegistration.batchChangeRequestOptionAvailable && objReRegistration.currentlySelectedBatchOption != objReRegistration.newSelectedBatchOption && String.isNotBlank(objReRegistration.newSelectedBatchOption)) {
+                upsert new Change_Request__c(Id = objReRegistration.batchOptionChangeRequestId,
+                Status__c = 'New', 
+                Old_Batch_Option__c = objReRegistration.currentlySelectedBatchOption,
+                New_Batch_Option__c = objReRegistration.newSelectedBatchOption,
+                Type_of_Request__c = 'Batch Option Change - VIT',
+                Reason_For_Change_Request__c = 'Requested by student from Next Sem Page',
+                Account__c = recordId,
+                Opportunity__c = objReRegistration.currentOpportunityId
+                );
+            }
+            
+            if (objReRegistration.currentOpportunity != null && objReRegistration.currentOpportunity.Id != null && objReRegistration.currentOpportunity.Re_Registration_Status__c != 'Completed') {
+                Opportunity objOppToUpdate = new Opportunity(Id= objReRegistration.currentOpportunity.Id, Re_Registration_Status__c = 'Completed');
+                if (objReRegistration.batchChangeRequestOptionAvailable && String.isBlank(objReRegistration.currentSemBatchOption) && String.isNotBlank(objReRegistration.currentlySelectedBatchOption)) {
+                    objOppToUpdate.Batch_Option__c = objReRegistration.currentlySelectedBatchOption;
+                }
+                update objOppToUpdate;
+            }
+
             // Return payment page reference (same for both cases)
             // PageReference pgURL = new PageReference('/ApplicationPayment?Id=' + recordId + 
             //                                       '&oppId=' + objReRegistration.currentOpportunityId + 
@@ -401,9 +475,17 @@ public without sharing class ReRegistrationController {
         public String currentlySelectedSpecalisation {get;set;}
         public String newSlectedSpecalisation {get;set;}
         public Boolean isSpecalisationChangedAvailable {get;set;}
+        public Boolean isSpecalicationAvailable {get;set;}
         public Id specialisationChangeRequestId {get;set;}
         public String batchSessionMonth {get;set;}
         public String batchSessionYear {get;set;}
+        public String currentSemBatchOption {get;set;}
+        public String currentlySelectedBatchOption {get;set;}
+        public String currentlySelectedBatchOptionName {get;set;}
+        public String newSelectedBatchOption {get;set;}
+        public Boolean batchChangeRequestOptionAvailable {get;set;}
+        public Boolean isBatchOptionAvailable {get;set;}
+        public Id batchOptionChangeRequestId {get;set;}
 
         public ReRegistration() {
             this.showReRegistrationSection = true;
@@ -420,7 +502,11 @@ public without sharing class ReRegistrationController {
             this.currentlySelectedSpecalisation = null;
             this.newSlectedSpecalisation = null;
             this.isSpecalisationChangedAvailable = false;
+            this.isSpecalicationAvailable = false;
             this.specialisationChangeRequestId = null;
+            this.batchChangeRequestOptionAvailable = false;
+            this.isBatchOptionAvailable = false;
+            this.batchOptionChangeRequestId = null;
         }
     }
 

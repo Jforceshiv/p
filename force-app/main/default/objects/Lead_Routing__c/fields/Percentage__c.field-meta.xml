@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Percentage__c</fullName>
+    <description>If multiple routing rules qualify after all validations, leads will be distributed according to the percentage defined for each active rule. The total percentage across all active rules should ideally be 100% for balanced distribution.</description>
+    <inlineHelpText>When more than one routing rule matches, the lead assignment is calculated based on the percentage of matching rules. Ensure the sum of percentages for all active rules equals 100%.</inlineHelpText>
+    <label>Percentage</label>
+    <precision>3</precision>
+    <required>true</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

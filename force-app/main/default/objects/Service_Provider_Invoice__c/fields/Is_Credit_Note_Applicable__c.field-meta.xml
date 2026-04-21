@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Credit_Note_Applicable__c</fullName>
+    <description>Determines whether Credit Note is applicable based on the Debit Amount value.</description>
+    <formula>IF(AND(NOT(ISBLANK(Debit_Base_Amount__c )), Debit_Base_Amount__c &lt;&gt; 0), TRUE, FALSE)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>If the checkbox is true, SP needs to mandatorily upload a credit note against the applicable recovery amount on student registration or admission cancellation(s).</inlineHelpText>
+    <label>Is Credit Note Applicable</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
