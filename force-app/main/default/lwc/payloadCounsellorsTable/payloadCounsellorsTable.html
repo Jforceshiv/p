@@ -1,0 +1,88 @@
+<!--
+  @description       : 
+  @author            : @BK
+  @group             : 
+  @last modified on  : 10-04-2026
+  @last modified by  : @BK
+-->
+<template>
+    <lightning-card title="Assigned Counsellors" icon-name="standard:contact">
+
+        <!-- Loading state -->
+        <template if:true={isLoading}>
+            <div class="slds-align_absolute-center slds-p-around_medium">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error state -->
+        <template if:true={error}>
+            <div class="slds-p-around_medium">
+                <p class="slds-text-color_error">{error}</p>
+            </div>
+        </template>
+
+        <!-- Empty state -->
+        <template if:true={isEmpty}>
+            <div class="slds-p-around_medium slds-align_absolute-center">
+                <p class="slds-text-color_weak slds-text-align_center">
+                    No counsellor records found in payload.
+                </p>
+            </div>
+        </template>
+
+        <template if:true={hasData}>
+
+            <!-- Desktop: datatable (hidden on mobile via CSS) -->
+            <div class="desktop-table">
+                <lightning-datatable
+                    key-field="recordId"
+                    data={data}
+                    columns={columns}
+                    sorted-by={sortedBy}
+                    sorted-direction={sortedDirection}
+                    onsort={handleSort}
+                    hide-checkbox-column
+                    resize-column-disabled>
+                </lightning-datatable>
+            </div>
+
+            <!-- Mobile: card tiles (hidden on desktop via CSS) -->
+            <div class="mobile-cards slds-p-horizontal_small slds-p-bottom_small">
+                <template for:each={data} for:item="rec">
+                    <div key={rec.recordId} class="counsellor-card slds-box slds-m-bottom_small">
+
+                        <!-- Name as link -->
+                        <div class="slds-m-bottom_x-small">
+                            <span class="field-label">Name</span>
+                            <a href={rec.recordUrl} class="record-link slds-truncate">
+                                {rec.name}
+                            </a>
+                        </div>
+
+                        <!-- Full Name -->
+                        <div class="slds-m-bottom_x-small">
+                            <span class="field-label">Full Name</span>
+                            <span class="field-value">{rec.fullName}</span>
+                        </div>
+
+                        <!-- Service Provider -->
+                        <div>
+                            <span class="field-label">Service Provider</span>
+                            <span class="field-value">{rec.serviceProviderName}</span>
+                        </div>
+
+                        <!-- Role -->
+                        <div>
+                            <span class="field-label">Role</span>
+                            <span class="field-value">{rec.role}</span>
+                        </div>
+
+                    </div>
+                </template>
+            </div>
+
+        </template>
+
+    </lightning-card>
+</template>

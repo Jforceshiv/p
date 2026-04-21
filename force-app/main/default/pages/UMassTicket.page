@@ -1,0 +1,926 @@
+<!--
+  @description       : 
+  @author            : Hrithik Gupta
+  @group             : 
+  @last modified on  : 03-30-2026
+  @last modified by  : Hrithik Gupta
+-->
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" cache="false" controller="UMassTicketController" docType="html-5.0" applyBodyTag="false" applyHtmlTag="false">
+
+    <head>
+        <meta charset="utf-8"></meta>
+        <meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+        <title>UMass Raise Ticket</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></link>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <link rel="icon" href="{!URLFOR($Resource.School_Images, objSchool.Favicon_Name__c)}" type="image/x-icon"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+        <apex:stylesheet value="{!$Resource.FormCustomCss}"/>
+        <style>
+                .bodycss {
+                    color: #333 !important;
+                    font-family: roboto, arial, sans-serif !important;
+                }
+                .brand-color{
+                    background-color: {!objSchool.Brand_Color__c} !important;
+                    border-color: {!objSchool.Brand_Color__c} !important;
+                    box-shadow: none !important;
+                    color: #fff !important;
+                    --bs-btn-hover-color: black !important;
+                    --bs-btn-hover-bg: white !important;
+                }
+                .brand-color:hover {
+                    background-color: transparent !important;
+                    color: {!objSchool.Brand_Color__c} !important;
+                    border-color: {!objSchool.Brand_Color__c} !important;
+                }
+                .brand-color {
+                    transition: background-color 0.2s, border-color 0.2s, color 0.2s !important;
+                }
+                .brand-color:active {
+                    background-color: {!objSchool.Brand_Color__c} !important; 
+                    border-color: {!objSchool.Brand_Color__c} !important;
+                    box-shadow: none !important;
+                    color: #fff !important;
+                }
+                    /* .temp {
+
+                    } */
+                
+                .spinner-color-brand {
+                    color: {!objSchool.Brand_Color__c} !important;
+                }
+                .steps__label-toggle {
+                    background-color: {!objSchool.Brand_Color__c} !important;
+                }
+                
+                .sidebar {
+                    margin-top: -2.4rem;
+                    max-height: 100%;
+                    padding: 0;
+                    position: fixed;
+                    top: auto;
+                    z-index: 1;
+                }
+
+                .steps__collapsible-content {
+                    max-height: 0;
+                    overflow: hidden;
+                }
+                .sidebar .steps {
+                    background: #f7f7f7;
+                    list-style-type: none;
+                    margin: 0;
+                    max-height: 100%;
+                    padding: 0;
+                }
+                .steps__hidden-toggler {
+                    opacity: 0;
+                    pointer-events: none;
+                    visibility: hidden;
+                    display: none;
+                }
+                .stepbar-button {
+                    background: 0 0;
+                    border: none;
+                    padding: 0;
+                    text-align: inherit;
+                    text-shadow: inherit;
+                }
+                
+                @media (min-width: 768px) {
+                    .sidebar {
+                        align-self: flex-start;
+                        margin-top: 0;
+                        position: sticky;
+                        top: 3rem;
+                        z-index: 0;
+                    }
+                    
+                }
+                .step {
+                    padding: 0.5rem 1rem;
+                }
+                /* .steps__collapsible-content {
+                    max-height: 100% ;
+                    padding: 1.4rem 0 ;
+                } */
+                
+                
+                .enrollment-forms {
+                    margin: 0 0 0 auto;
+                }
+                .step--active {
+                    border-left: .4rem solid #373f6e;
+                    text-shadow: .1px 0 0, -.1px 0 0 !important;
+                
+                }
+                .step--inactive {
+                    border-left: .4rem solid transparent;
+                }
+                .header-program {
+                    font-weight: 600;
+                    line-height: 1.1;
+                    margin-bottom: 0.6rem;
+                }
+                .section-header {
+                    font-weight: 600;
+                    line-height: 1.1;
+                    margin-bottom: 0.6rem;
+                    margin-top: 3.5rem;
+
+                }
+                .title-header {
+                    font-size: 1.5rem;
+                    font-weight: 400;
+                    line-height: 1.4;
+                }
+                .link--text {
+                    color: inherit;
+                    font-size: inherit;
+                    font-weight: inherit;
+                    line-height: inherit;
+                    text-decoration: none;
+                }
+                .missing-information__container {
+                    background: #f7f7f7;
+                    padding: 1.3rem;
+                }
+                .section-heading {
+                    color: #333;
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    letter-spacing: .5px;
+                    font-size: inherit;
+                    margin-bottom: 0;
+                    text-transform: capitalize;
+                }
+                .review-section-header {
+                    font-size: 0.9rem;
+                    margin: 2rem auto 0 1rem;
+                }
+                .review-section-value {
+                    margin: 2.4rem auto 0 1rem;
+                }
+                .link {
+                    color: #0030c2 !important;
+                    display: inline !important;
+                    text-decoration: underline;
+                    font-size: 0.95rem;
+                    line-height: 1.1;
+                    cursor: pointer;
+                }
+                .review-section-div {
+                    border-bottom: 1px solid #e5e5e5;
+                    margin-bottom: 0;
+                    text-align: left;
+                    padding: 2px;
+                }
+                @media print {
+                    
+                    .noprint {
+                        display: none;
+                    }
+                    .container {
+                        min-width: 100% !important;
+                    }
+                    @page {
+                        margin: 0;
+                    }
+                }
+                .accordion-button:not(.collapsed) {
+                    color: var(--bs-accordion-active-color) !important;
+                    background-color: #f7f7f7 !important;
+                }
+                .btn-group {
+                    position: relative;
+                    display: inline-block;
+                }
+
+                #dropdown {
+                    display: none;
+                    position: absolute;
+                    top: 100%;
+                    right: 0;
+                    z-index: 1000;
+                }
+
+                #dropdown.show {
+                    display: block;
+                }
+
+                .btn-color {
+                    background-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-border-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-hover-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-hover-bg: #fff;
+                    --bs-btn-hover-border-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-active-bg: {!objSchool.Brand_Color__c};
+                    --bs-btn-active-border-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-disabled-bg: {!objSchool.Brand_Color__c};
+                    --bs-btn-disabled-border-color: {!objSchool.Brand_Color__c};
+                }
+
+                .btn-outline-color {
+                    --bs-btn-color: #212529;
+                    --bs-btn-border-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-hover-color: #fff;
+                    --bs-btn-hover-bg: {!objSchool.Brand_Color__c};
+                    --bs-btn-hover-border-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-focus-shadow-rgb: 13, 110, 253;
+                    --bs-btn-active-color: #fff;
+                    --bs-btn-active-bg: {!objSchool.Brand_Color__c};
+                    --bs-btn-active-border-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+                    --bs-btn-disabled-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-disabled-bg: transparent;
+                    --bs-btn-disabled-border-color: {!objSchool.Brand_Color__c};
+                    --bs-gradient: none;
+                }
+
+                .toast-container-top-center {
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    z-index: 1080;
+                }
+
+                .OTPSection {
+                    padding-left: 20rem;
+                    padding-right: 20rem;
+                }
+
+                /* For tablets (iPad width range: 768px–1024px) */
+                @media (max-width: 1024px) and (min-width: 768px) {
+                    .OTPSection {
+                        padding-left: 10rem;
+                        padding-right: 10rem;
+                    }
+                }
+
+                /* For mobile devices (less than 768px) */
+                @media (max-width: 767px) {
+                    .OTPSection {
+                        padding-left: 12px;
+                        padding-right: 12px;
+                    }
+                }
+        </style>
+        <script>
+            function hideLoader() {
+                $('.spinner').hide();
+            }
+            window.hideLoader = hideLoader;
+            // expose to nested components (e.g., CaseDetailPage)
+            
+
+            function showLoader() {
+                $('.spinner').show();
+            }
+            
+
+            function openCaseCreateSection() {
+                $('.sections').addClass('visually-hidden');
+                $('.create-case').removeClass('visually-hidden');
+            }
+           
+            function openCaseListSection() {
+                window.location.reload();
+                $('.sections').addClass('visually-hidden');
+                $('.list-view').removeClass('visually-hidden');
+            }
+
+            function openCaseDetailSection() {
+                $('.sections').addClass('visually-hidden');
+                $('.view-case').removeClass('visually-hidden');
+            }
+           
+
+            function resetOtherCategoryField() {
+                $('.otherCategory').val('');
+                $('.showOtherCategory').addClass('visually-hidden');
+                $('.otherCategory').removeClass('notnull').removeAttr('required');
+            }
+            
+        </script>
+    </head>
+    <body>
+        <div class="spinner" style="display:none">
+            <div class="d-flex justify-content-center spinner-center spinner-color-brand">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="w-100 ">
+            <header class="main-header">
+                <div class="container main-header__inner d-flex align-items-center">
+                    <a class="h-100 d-flex flex-column justify-content-center" href="/">
+                        <img draggable="false" class="main-header__logo university-logo vellore-institute-of-technology" loading="lazy" src="{!objSchool.Logo__c}" />
+                    </a>
+                    <div class="d-flex align-items-center">
+                    </div>
+                </div>
+            </header>
+        </section>
+
+         <!-- Toast Container -->
+        <div id="toastContainer" class="toast-container-top-center"></div>
+        <div class="container mb-5" style="padding: 0">
+            <apex:form >
+                <apex:actionFunction name="openCaseDetails" action="{!setSelectedCase}" rerender="hiddenFieldSection,caseDetails" oncomplete="showCaseDetail();">
+                    <apex:param name="caseId" value="" assignTo="{!selectedCaseId}" />
+                </apex:actionFunction>
+                <apex:actionFunction name="reLoadResponse" reRender="hiddenFieldSection" oncomplete="triggerSubmitResponse();" />
+                <apex:actionFunction name="submitOTP" reRender="hiddenFieldSection,otpPage,caseRecords,submitButtonPanel,verifySection" oncomplete="handleResponse('submitOTP');" />
+                <apex:actionFunction name="reSendOTP" reRender="hiddenFieldSection,otpPage" oncomplete="handleResponse('sendOTP');" />
+                <apex:actionFunction name="reRenderCaseSection" reRender="hiddenFieldSection,caseRecords,caseDetails" id="reRenderCaseSection" oncomplete="triggerSubmitResponse();" />
+                <apex:actionFunction action="{!queryRecordData}" name="refreshTableData" reRender="CaseTable" oncomplete="hideLoader()">
+                    <apex:param name="param" value="" assignTo="{!caseFilterType}" />  
+                </apex:actionFunction>
+                <apex:actionFunction name="jsActionFunction" action="{!doActionFunction}" reRender="CaseTable" oncomplete="refreshTableData('Open')">
+                    <apex:param name="vfParam" value="" assignTo="{!vfParam}" />
+                </apex:actionFunction>
+                <apex:actionFunction name="ReRenderCaseRecordSection" reRender="caseRecords" oncomplete="openCaseDetailSection();"/>
+
+                <apex:outputPanel styleClass="hiddenFieldSection" id="hiddenFieldSection">
+                    <input type="hidden" value="{!errorMsg}" id="errorMsg" class="errorMsg"/>
+                    <input type="hidden" value="{!caseWrapper.caseId}" id="insertedCaseId" class="insertedCaseId" />
+                    <input type="hidden" value="{!caseNo}" id="insertedCaseNo" class="insertedCaseNo" />
+                    <input type="hidden" value="{!objOTP.otpStatus}" id="otpStatus" class="otpStatus" />
+                </apex:outputPanel>
+                <div class="row pt-3">
+                    <div class="col-12 sections list-view">
+                        <div class="card shadow-sm">
+                            <div class="card-header">
+                                <h5 class="card-title">My Tickets</h5>
+                            </div>
+                            <div class="card-body">
+                                <apex:actionRegion >
+                                    <div class="row justify-content-md-center">
+                                        <apex:outputPanel id="verifySection" >
+                                            <apex:outputPanel rendered="{!IF(objOTP.otpStatus != 'OTP Verified', true, false)}" layout="none">
+                                                <div class="col-md-6 col-sm-12">
+                                                    <div class="mb-3 formGroup">
+                                                        <apex:outputLabel styleClass="form-label" value="Enter your Student UID, registered email address, or mobile number.*" />
+                                                        <apex:inputText id="studentDetail" value="{!caseWrapper.studentDetail}" styleClass="form-control notnull formField" html-placeholder="Enter ..." />
+                                                    </div>
+                                                </div>
+                                                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                                                    <apex:commandLink styleClass="btn btn-primary btn-color" id="sendOTP" action="{!verifyStudent}" value="Verify" 
+                                                    onclick="if(validatestudentDetail()) return false;" oncomplete="reSendOTP();" />
+                                                </div>
+                                            </apex:outputPanel>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel id="otpPage" styleClass="OTPSection pt-2">
+                                            <apex:outputPanel rendered="{!IF(objOTP.otpStatus == 'OTP Sent' || objOTP.otpStatus == '903', true, false)}" layout="none">
+                                                <apex:actionFunction name="ReSendOTP" action="{!reSendOTP}" oncomplete="reSendOTP();" />
+                                                <div class="mb-3">
+                                                    <label for="otpInput" class="form-label">Enter the code sent to your {!objOTP.emailAlertMessage} to complete the authorization process</label>
+                                                    <apex:inputText id="otpInput" styleClass="form-control notnull numonly" value="{!objOTP.enterEmailOtp}" html-placeholder="Enter OTP.." html-autofocus="autofocus"/>
+                                                </div>
+                                                <div class="d-grid gap-2 mt-4">
+                                                    <apex:commandLink value="Verify OTP" styleClass="btn btn-primary btn-color" id="verifyBtn" action="{!verifyOTP}" onclick="if(validateOTPInput()) return false;" oncomplete="submitOTP();"/>
+                                                </div>
+                                                <div class="d-grid gap-2 mt-4">
+                                                    <a href="javascript:void(0);" onclick="ReSendOTP();" id="reSendBtn" disabled="disabled" class="btn-disabled btn-outline-color btn btn-outline-primary">
+                                                        Resend OTP <span class="timerSection">(<span class="showTimer"></span><span class="timer d-none"></span>)</span>
+                                                    </a>
+                                                </div>
+                                                <script>
+                                                    setTimer();
+                                                </script>
+                                            </apex:outputPanel>
+                                        </apex:outputPanel>
+                                        <apex:outputPanel id="caseRecords">
+                                            <apex:outputPanel rendered="{!IF(objOTP.otpStatus == 'OTP Verified', true, false)}" layout="none">
+                                                <div class="col-12">
+                                                    <div class="card shadow-sm">
+                                                        <div class="card-header">
+                                                            <div class="row">
+                                                                <div class="col-md-4 col-sm-3">
+                                                                    <apex:selectList value="{!caseFilterType}" styleClass="form-select show-tick caseType" multiselect="false" size="1" id="SearchList">
+                                                                        <apex:selectOptions value="{!searchList}" />
+                                                                    </apex:selectList>
+                                                                </div>
+                                                                <div class="col-md-5 col-sm-3">
+
+                                                                </div>
+                                                                <div class="col-md-3 col-sm-3">
+                                                                    <a class="btn btn-dark btn-color" href="javascript:void(0);" onclick="openCaseCreateSection();">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">
+                                                                            <path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/>
+                                                                        </svg>
+                                                                        New Ticket
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <apex:outputPanel styleClass="card-body" id="CaseTable" layout="block">
+                                                            <div class="table-responsive">
+                                                                <table class="table table-bordered">
+                                                                    <apex:outputPanel layout="none" rendered="{!IF(caseFilterType!='Close',true,false)}">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th scope="col">Id.</th>
+                                                                                <th scope="col">Subject</th>
+                                                                                <th scope="col">Open Date</th>
+                                                                                <th scope="col">Status</th>
+                                                                                <th scope="col">Expected Close Date</th>
+                                                                                <th scope="col">Escalate?</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <apex:repeat value="{!caseList}" var="case">
+                                                                                <tr>
+                                                                                    <td><a href="javascript:void(0);" class="" onclick="handleClick('{!JSENCODE(case.caseId)}');"><apex:outputText value="{!case.caseNumber}" escape="true" /></a></td>
+                                                                                    <td><apex:outputText value="{!case.subject}" escape="true"/></td>
+                                                                                    <td><c:FormattedDateTime datetimeValue="{!case.createdDate}" datetimeFormat="MMM dd, yyyy" /></td>
+                                                                                    <td><span class="badge rounded-pill text-bg-light"><apex:outputText value="{!case.status}" escape="true"/></span></td>
+                                                                                    <td><c:FormattedDateTime datetimeValue="{!case.expectedCloseDate}" datetimeFormat="MMM dd, yyyy" /></td>
+                                                                                    <td>
+                                                                                        <div>
+                                                                                            <a class="btn btn-dark btn-color btn-sm" style="display: {!case.escalateButtonVisibility};"  onclick="javascript: doEscalate('{!case.caseId}');" href="javascript:void(0);">Yes</a>
+                                                                                        </div>
+                                                                                        <div>
+                                                                                            <span style ="display : {! IF(case.escalateButtonVisibility ='none',IF(case.escalationLevel !='null','block','none'),'none')}" class="badge rounded-pill text-bg-light">Escalated - L{! IF(case.escalationLevel ='null','0',case.escalationLevel)}</span>
+                                                                                            <button class="btn btn-dark btn-color btn-sm" style ="display : {! IF(case.escalationLevel ='null',IF(case.escalateButtonVisibility ='none','block','none'),'none')};" href="javascript:void(0);" disabled="true">Yes</button>
+                                                                                        </div>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </apex:repeat>
+                                                                        </tbody>
+                                                                    </apex:outputPanel>
+                                                                    <apex:outputPanel layout="none" rendered="{!IF(caseFilterType='Close',true,false)}">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>Id.</th>
+                                                                                <th>Subject</th>
+                                                                                <th>Status</th>
+                                                                                <th>Open Date</th>
+                                                                                <th>Close Date</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <apex:repeat value="{!caseList}" var="case">
+                                                                                <tr>
+                                                                                    <td><a href="javascript:void(0);" class="" onclick="handleClick('{!case.caseId}');">{!case.caseNumber}</a></td>
+                                                                                    <td><apex:outputText value="{!case.subject}" escape="true"/></td>
+                                                                                    <td><span class="badge rounded-pill text-bg-light"><apex:outputText value="{!case.status}" escape="true"/></span></td>
+                                                                                    <td><c:FormattedDateTime datetimeValue="{!case.createdDate}" datetimeFormat="dd-MM-yyyy" /></td>
+                                                                                    <td><c:FormattedDateTime datetimeValue="{!case.ClosedDate}" datetimeFormat="dd-MM-yyyy" /></td>
+                                                                                </tr>
+                                                                            </apex:repeat>
+                                                                        </tbody>
+                                                                    </apex:outputPanel>
+                                                                </table>
+                                                            </div>
+                                                        </apex:outputPanel>
+                                                    </div>
+                                                </div>
+                                            </apex:outputPanel>
+                                        </apex:outputPanel>
+                                    </div>
+                                </apex:actionRegion>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row create-case sections visually-hidden">
+                        <div class="col-12 raiseTicketPage" id="raiseTicketPage">
+                            <div class="card shadow-sm">
+                                <div class="card-header">
+                                    <h5 class="card-title">Raise a Ticket</h5>
+                                    <h6 class="card-subtitle text-muted">Please fill in the details below to raise a case.</h6>
+                                </div>
+                                <div class="card-body">
+                                    <apex:outputPanel >
+                                        <div class="col-md-6 col-sm-12">
+                                            <div class="mb-3 formGroup">
+                                                <apex:outputLabel styleClass="form-label" value="Category*"/>
+                                                <apex:selectList value="{!caseWrapper.category}" styleClass="form-select Category notnull formField" multiselect="false" size="1" id="category" html-aria-label="Select Category">
+                                                    <apex:selectOptions value="{!Categories}" />
+                                                </apex:selectList>
+                                            </div>
+                                        </div>
+                                        <apex:actionFunction name="reRenderSubCategory" rerender="subCategoryPanel" oncomplete="addRequired();">
+                                            <apex:param name="categoryValue" value="" assignTo="{!categoryValue}" />
+                                        </apex:actionFunction>
+                                        <apex:outputPanel styleClass="col-md-6 col-sm-12 showsubCategory" layout="block" id="subCategoryPanel">
+                                            <div class="mb-3 formGroup">
+                                                <apex:outputLabel styleClass="form-label" value="Sub-Category*"/>
+                                                <apex:selectList value="{!caseWrapper.subCategory}" styleClass="form-select subCategory formField" multiselect="false" size="1" id="subcategory" html-aria-label="Select Sub-category">
+                                                    <apex:selectOptions value="{!subCategories}" />
+                                                </apex:selectList>
+                                            </div>
+                                            <apex:inputHidden value="{!isSubCategoryExist}" id="isSubCategoryExist" html-class="isSubCategoryExist"/>
+                                        </apex:outputPanel>
+                                        <div class="col-md-6 col-sm-12 showOtherCategory visually-hidden">
+                                            <div class="mb-3 formGroup">
+                                                <apex:outputLabel styleClass="form-label" value="Other Category*" />
+                                                <apex:inputText id="otherCategory" value="{!caseWrapper.otherCategory}" styleClass="form-control otherCategory formField" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12">
+                                            <div class="mb-3 formGroup">
+                                                <apex:outputLabel styleClass="form-label" value="Subject*" />
+                                                <apex:input id="subject" value="{!caseWrapper.subject}" styleClass="form-control subject notnull formField" html-placeholder="Enter subject" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12">
+                                            <div class="mb-3 formGroup">
+                                                <apex:outputLabel styleClass="form-label" value="Description*" />
+                                                <apex:inputTextarea styleClass="form-control notnull formField" value="{!caseWrapper.description}" id="caseDescription" rows="3" />
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12 col-sm-12">
+                                            <div class="mb-3 formGroup form-check">
+                                                <input type="checkbox" class="form-check-input attcheckbox formField" id="attcheckbox" />
+                                                <label class="form-check-label" for="attcheckbox">Do you want to attach related files/screenshots?</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-12 visually-hidden attachmentblock">
+                                            <div class="mb-3 formGroup">
+                                                <label for="formFileMultiple" class="form-label fw-bold">File size should be less than 3 MB</label>
+                                                <input class="form-control formField" type="file" id="fileInput" multiple="multiple" />
+                                            </div>
+                                        </div>
+                                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                            <a class="btn btn-outline-secondary me-md-2" href="javascript:void(0);" onclick="openCaseListSection();">Cancel</a>
+                                            <apex:commandLink styleClass="btn btn-primary btn-color" id="saveCaseDetails" action="{!insertCase}" value="Submit"
+                                            onclick="if(validateCaseForm('raiseTicketPage')) return false;" oncomplete="reRenderCaseSection();" />
+                                        </div>
+                                    </apex:outputPanel>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <apex:outputPanel styleClass="row view-case sections visually-hidden" id="caseDetails" layout="block">
+                        <c:CaseDetailPage recordId="{!selectedCaseId}" />
+                    </apex:outputPanel>
+                </div>
+            </apex:form>
+        </div>
+
+        <script src="../../soap/ajax/61.0/connection.js" type="text/javascript"></script>
+        <script src="../../soap/ajax/61.0/apex.js" type="text/javascript"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+
+        <script>
+        $(document).ready(function() {
+            onLoadCheck();
+            // Add required attribute to all elements with the class 'notnull'
+            $('.raiseTicketPage .notnull').attr('required', true);
+
+            // Initially hide subCategory field
+            $('body').find('.showsubCategory').addClass('visually-hidden');
+            // Initially hide otherCategory field
+            $('body').find('.subCategory').val('');
+
+                // Handle change event for Category
+            $('body').on('change', '.Category', function() {
+                let category = $(this).val();
+                // for Sub Category Field
+                $('body').find('.subCategory').val('');
+                $('body').find('.showsubCategory').addClass('visually-hidden');
+                $('body').find('.subCategory').removeClass('notnull').removeAttr('required'); // Remove required class when hidden
+
+                // For Other Category Field
+                resetOtherCategoryField();
+                if(category !== '' && category !== null) {
+                    reRenderSubCategory(category);
+                }
+                $('body').find('.subject').val(category); // Auto-populate subject based on category
+            });
+
+            // Handle change event for subCategory
+            $('body').on('change', '.subCategory', function() {
+                let subCategory = $(this).val();
+                let category = $('.Category').val();
+
+                // For Other Category Field
+                resetOtherCategoryField();
+
+                if(subCategory === 'Reasons other than the above') {
+                    $('.showOtherCategory').removeClass('visually-hidden');
+                    $('.otherCategory').addClass('notnull').attr('required', 'true'); 
+                }
+                $('.subject').val(`${category} - ${subCategory}`); // Set the subject field
+            });
+
+            $('body').on('change', '.otherCategory', function() {
+                let otherCategory = $(this).val();
+                let category = $('body').find('.Category').val();
+
+                if(category === 'Others' && otherCategory !== '' && otherCategory !== null) {
+                    $('body').find('.subject').val(`${category} - ${otherCategory}`); // Set the subject field
+                }
+            });
+
+            $('body').on('change', '.attcheckbox', function() {
+                if ($(this).is(':checked')) {
+                    $('body').find('.attachmentblock').removeClass('visually-hidden'); // Show the attachment block
+                } else {
+                    $('body').find('.attachmentblock').addClass('visually-hidden'); // Hide the attachment block
+                }
+            });
+
+            // General field change handler
+            $('body').on('input change', '.formField', function() {
+                const $field = $(this);
+                const $formGroup = $field.closest('div.formGroup');
+                // Clean up old errors when user changes field
+                $formGroup.find('div.invalid-feedback').remove();
+                $field.removeClass('is-invalid');
+                // console.log('Input changed, removing error message for:', $field.attr('id'));
+            });
+
+
+            $('body').on('change', '#fileInput', function() {
+                let files = $(this).get(0).files;
+                $.each(files, function (index, file) {
+                    // Check file size (limit to 3MB)
+                    if (file.size > 3 * 1024 * 1024) {
+                        showToast(`File ${file.name} is too large. Maximum size is 3MB.`, 'error');
+                        $('#fileInput').val('');
+                    }
+                });
+            });
+
+            $('body').off('change', '.caseType'); // Remove previous binding
+            $('body').on('change', '.caseType', function () {
+                // console.log($(this).val());
+                if($(this).val()) {
+                    showLoader();
+                    refreshTableData($(this).val());
+                }
+            });
+        });
+        
+        function onLoadCheck() {
+            let errorResponse = $('.errorMsg').val();
+            if(errorResponse !== '' && errorResponse !== null) {
+                showToast(errorResponse, 'error');
+                showLoader();
+            }
+        }
+
+        function validateCaseForm(section) {
+            showLoader();
+            if (validateForm(`[id$=${section}]`) === 0) {
+                // console.log("Form is valid. Proceeding to the next step.");
+                return false; // Stop actual form submission
+            } else {
+                hideLoader();
+                showToast('Kindly Fill the Form', 'error');
+                // console.log("Form validation failed.");
+                return true; // Prevent form submission if validation fails
+            }
+        }
+
+        function validateForm(id) {
+            let isValid = 0;
+            // console.log('Validating form in section: ' + id);
+
+            $(id).find('.notnull').each(function() {
+                if (!$(this).prop('disabled') && $(this).hasClass('formField')) {
+                    // console.log('Form validation element'+$(this).val());
+                    if ($(this).val() == null || $(this).val().trim().length == 0 || $(this).val() == "None") {
+                        isValid = 1;
+                        // console.log('Field is required: ' + $(this).attr('id'));
+                        $(this).focus();
+                        $(this).addClass('is-invalid'); // Add invalid class
+                        $(this).closest('div.formGroup').children('div.invalid-feedback').remove(); // Remove existing error
+                        $(this).closest('div.formGroup').append('<div class="invalid-feedback">Please enter value.</div>'); // Add error
+                    } else {
+                        $(this).removeClass('is-invalid'); // Remove invalid class
+                        $(this).closest('div.formGroup').children('div.invalid-feedback').remove(); // Remove error if value is valid
+                    }
+                }
+            });
+
+            return isValid;
+        }
+
+        function addRequired() {
+            $('body').find('.showsubCategory').removeClass('visually-hidden');
+            $('body').find('.subCategory').addClass('notnull').attr('required', 'true'); 
+        }
+
+        function handleClick(caseId) {
+            showLoader();
+            // console.log('caseId ==>'+caseId);
+            openCaseDetails(caseId);
+        }
+
+        function handleCaseCreationReload() {
+            let errorResposne = $('.errorMsg').val();
+            let caseId = $('.insertedCaseId').val();
+            if(errorResposne !== '' || caseId === '' || caseId === null) {
+                hideLoader();
+                showToast(errorResposne, 'error');
+                openCaseCreateSection();
+                return;
+            }
+            $('.formField').val(''); // clear all the fields on the Form
+            showToast('Your case has been raised successfully.', 'success');
+            handleClick(caseId);
+            hideLoader();
+        }
+
+        function triggerSubmitResponse() {
+            // console.log('triggerSubmitResponse called');
+            openCaseCreateSection();
+            showLoader();
+            let fileInput = $('#fileInput');
+            if (fileInput.get(0).files.length > 0) {
+                // console.log('File selected: ', fileInput.get(0).files[0].name);
+                let files = $('#fileInput').get(0).files;
+                let caseId = $('.insertedCaseId').val();
+                uploadFiles(files,caseId).then(() => {
+                    handleCaseCreationReload();
+                });
+            } else {
+                // No files selected, call handleCaseCreationReload directly
+                handleCaseCreationReload();
+            }
+        }
+
+        function showCaseDetail() {
+            openCaseDetailSection();
+            hideLoader();
+        }
+
+        function uploadFiles(files, caseId) {
+            return new Promise((resolve) => {
+                try {
+                    if (files.length === 0) {
+                    resolve();
+                    return;
+                    }
+
+                    let totalFiles = files.length;
+                    let uploadedFiles = 0;
+                    let errorOccurred = false;
+
+                    $.each(files, function (index, file) {
+                    let reader = new FileReader();
+                    reader.onload = function (event) {
+                        try {
+                        let fileData = event.target.result.split(',')[1];
+                        sforce.apex.execute("FileUploadCaseController", "uploadFile", {
+                            "fileName": file.name,
+                            "fileBody": fileData,
+                            "recordId": caseId
+                        }, function (result, event) {
+                            try {
+                            let response = result[0];
+                            if (response !== 'File uploaded successfully!') {
+                                showToast(`Error uploading ${file.name}: ${response}`, 'error');
+                                errorOccurred = true;
+                            } else {
+                                uploadedFiles++;
+                            }
+
+                            if (uploadedFiles + (errorOccurred ? 1 : 0) === totalFiles) {
+                                if (!errorOccurred) {
+                                showToast('All files uploaded successfully.', 'success');
+                                }
+                                resolve();
+                            }
+                            } catch (err) {
+                            showToast(`Unexpected error uploading ${file.name}: ${err.message}`, 'error');
+                            resolve();
+                            }
+                        });
+                        } catch (err) {
+                        showToast(`Error reading file ${file.name}: ${err.message}`, 'error');
+                        resolve();
+                        }
+                    };
+
+                    reader.onerror = function (err) {
+                        showToast(`File read error: ${file.name}`, 'error');
+                        resolve();
+                    };
+
+                    reader.readAsDataURL(file);
+                    });
+                } catch (err) {
+                    showToast(`Unexpected error: ${err.message}`, 'error');
+                    resolve();
+                }
+            });
+        }
+
+        function doEscalate(casedata) {
+            // console.log('casedata',casedata);
+            showLoader();
+            jsActionFunction(casedata);
+        }
+
+        function validatestudentDetail() {
+            let studentDetail = $('body').find(`[id$=studentDetail]`).val();
+            if(studentDetail == '' || studentDetail.length == 0 || studentDetail == null) {
+                showToast(`Please enter the value`, 'error');
+                return true;
+            } else  {
+                showLoader();
+                $('body').find('[id$=sendOTP]').removeAttr('href').css({'pointer-events': 'none', 'color': 'gray'});
+                $('body').find('[id$="studentDetail"]').prop('disabled', true);
+                return false;
+            } 
+        }
+
+        function validateOTPInput() {
+            let otpInput = $('body').find('[id$=otpInput]').val();
+            if(otpInput == '' || otpInput.length == 0 || otpInput == null) {
+                showToast(`Please enter the value`, 'error');
+                return true;
+            } else  {
+                showLoader();
+                return false;
+            } 
+        }
+
+        function handleResponse(type) {
+            hideLoader();
+            let errorResponse = $('.errorMsg').val();
+            // console.log('errorResponse-->', errorResponse);
+            if(errorResponse !== '' && errorResponse !== null) {
+                showToast(errorResponse, 'error');
+                if(type === 'sendOTP') {
+                    $('body').find('[id$=sendOTP]').css({'pointer-events': 'auto', 'color': ''});
+                    $('body').find('[id$="studentDetail"]').prop('disabled', false);
+                }
+            }
+        }
+
+        function showToast(message, type) {
+            const toastId = 'toast-' + Date.now();
+            const bgClass = type === 'success' ? 'text-bg-success' : 'text-bg-danger';
+
+            const toastHTML = '<div id="'+toastId+'" class="toast align-items-center '+bgClass+' border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true"><div class="d-flex"><div class="toast-body">'+message+'</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div></div>';
+
+            const container = document.getElementById('toastContainer');
+            container.insertAdjacentHTML('beforeend', toastHTML);
+
+            const toastEl = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastEl, { delay: 3000 });
+            // console.log('toast-->',toast);
+            
+            toast.show();
+
+            // Optional: remove toast element after it's hidden
+            toastEl.addEventListener('hidden.bs.toast', () => {
+                toastEl.remove();
+            });
+        }
+        var loadTimer;
+        
+        function setTimer() {
+            
+            if (loadTimer) {
+                clearInterval(loadTimer);
+            }
+                
+            // Timer 
+            let timeVal = 60;
+            $('body').find('.timer').html(timeVal);
+            $('body').find('.showTimer').html(fmtMSS(timeVal));
+            refreshTimer();
+
+            // Interval
+            let timerInterval = 1000;
+            loadTimer = setInterval(refreshTimer, timerInterval);
+        }
+        
+        function fmtMSS(s){return(s-(s%=60))/60+(9<s?':':':0')+s}
+        
+        // Refresh Timer
+        function refreshTimer() {
+            setTimeout(function () {
+                var myTime = parseInt($('body').find('.timer').html()) - 1;
+                if (myTime > 0) {
+                    $('body').find('.timer').html(myTime);
+                    $('body').find('.showTimer').html(fmtMSS(myTime));
+                    $('body').find('#reSendBtn').css({'pointer-events': 'none', 'color': 'grey'});                       
+                } else {
+                    $('body').find('.timer').html('');
+                    $('body').find('.showTimer').html('');
+                    $('body').find('.timerSection').hide();
+                    $('body').find('#reSendBtn').prop("disabled", false);
+                    $('body').find('#reSendBtn').removeClass('btn-disabled');
+                    $('body').find('#reSendBtn').css({'pointer-events': 'auto', 'color': ''});
+                }
+            }, 1);
+        }
+        </script>
+    </body>
+</apex:page>

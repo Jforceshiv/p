@@ -1,0 +1,155 @@
+<!--
+  @description       : 
+  @author            : Hrithik Gupta
+  @group             : 
+  @last modified on  : 05-12-2025
+  @last modified by  : Hrithik Gupta
+-->
+<template>
+
+    <div class="slds-page-header slds-page-header_record-home">
+        <div class="slds-page-header__row">
+            <div class="slds-page-header__col-title">
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <span class="slds-icon_container slds-icon-standard-report">
+                            <svg class="slds-icon slds-page-header__icon" aria-hidden="true">
+                                <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#report"></use>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <div class="slds-page-header__name">
+                            <div class="slds-page-header__name-title">
+                                <h1>
+                                    <span class="slds-page-header__title slds-truncate"
+                                        title="UMass Billing Report">UMass Billing Report</span>
+                                </h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-page-header__col-actions">
+                <div class="slds-page-header__controls">
+                    <div class="slds-page-header__control">
+                        <ul class="slds-button-group-list">
+                            <li>
+                                <button class="slds-button slds-button_neutral" data-event="filters" onclick={handleClick}>Change Filters</button>
+                            </li>
+                            <!-- <li>
+                                <button class="slds-button slds-button_neutral" data-event="referesh" onclick={handleClick}>Refersh</button>
+                            </li> -->
+                            <li>
+                                <button class="slds-button slds-button_neutral" onclick={handleExport}>Export CSV</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="slds-page-header__row slds-page-header__row_gutters">
+            <div class="slds-page-header__col-details">
+                <ul class="slds-page-header__detail-row">
+                    <li class="slds-page-header__detail-block">
+                        <div class="slds-text-title slds-truncate" title="Field 1">Total Count</div>
+                        <div class="slds-truncate" title={summary.totalRecords}>{summary.totalRecords}</div>
+                    </li>
+                    <template if:true={hasData}>
+                        <li class="slds-page-header__detail-block">
+                            <div class="slds-text-title slds-truncate" title="Gross Collections">Gross Collections</div>
+                            <div class="slds-truncate" title={summary.grossCollections}>{summary.grossCollections}</div>
+                        </li>
+                        <li class="slds-page-header__detail-block">
+                            <div class="slds-text-title slds-truncate" title="SP share on New Collection">SP share on New Collection</div>
+                            <div class="slds-truncate" title={summary.spShareProcessed}>{summary.spShareProcessed}</div>
+                        </li>
+                        <li class="slds-page-header__detail-block">
+                            <div class="slds-text-title slds-truncate" title="Balance">Balance</div>
+                            <div class="slds-truncate" title={summary.balance}>{summary.balance}</div>
+                        </li>
+                        <li class="slds-page-header__detail-block">
+                            <div class="slds-text-title slds-truncate" title="Net SP Share">Net SP Share</div>
+                            <div class="slds-truncate" title={summary.spSharePending}>{summary.spSharePending}</div>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </div> -->
+    </div>
+
+    <article class="slds-card" title="Filters" if:true={showFilter}>
+        <div class="slds-grid slds-wrap slds-p-bottom_small">
+            <div class="slds-col slds-size_1-of-1 ">
+                <fieldset class="slds-form-element slds-form-element_compound">
+                    <div class="slds-form-element__control slds-m-top_large slds-m-left_large">
+                        <!-- <div class="slds-form-element__row slds-wrap">
+                            <div class="slds-size_1-of-1 slds-large-size_1-of-4 slds-medium-size_1-of-3">
+                                <lightning-combobox name="school" label="School" data-name="schoolId" placeholder="Select School" options={schoolOptions} onchange={handleChange} required></lightning-combobox>
+                            </div>
+                            <div class="slds-size_1-of-1 slds-large-size_1-of-4 slds-medium-size_1-of-3">
+                                <lightning-combobox name="program" label="Program" data-name="programId" placeholder="Select Program" options={programOptions} onchange={handleChange} required></lightning-combobox>
+                            </div>
+                        </div> -->
+                        <div class="slds-form-element__row slds-wrap">
+                            <div class="slds-size_1-of-1 slds-large-size_1-of-4 slds-medium-size_1-of-3">
+                                <lightning-combobox name="program" label="Program" data-name="programId" placeholder="Select Program" options={programOptions} onchange={handleChange} required></lightning-combobox>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-large-size_1-of-4 slds-medium-size_1-of-3">
+                                <lightning-input type="date" label="From Date" name="from-month-year" date-style="short"
+                                    data-name="fromMonthYear" onchange={handleChange} required></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-large-size_1-of-4 slds-medium-size_1-of-3">
+                                <lightning-input type="date" label="To Date" name="to-month-year" date-style="short"
+                                    data-name="toMonthYear" onchange={handleChange} required></lightning-input>
+                            </div>
+                            <div class="slds-size_1-of-3 slds-large-size_1-of-4 slds-medium-size_1-of-3" style="align-self: end;">
+                                <div class="slds-form-element slds-form-element_horizontal">
+                                    <lightning-input type="checkbox" label="Filter on Created Date"
+                                        data-name="isCreatedDate" onchange={handleCheckChange} checked> 
+                                    </lightning-input>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slds-form-element__row slds-wrap slds-m-top_small">
+                            <div
+                                class="slds-size_1-of-1 slds-large-size_1-of-8 slds-medium-size_1-of-7 slds-m-top_x-medium align-center_medium">
+                                <lightning-button variant="brand" label="Generate Report" title="Generate Report" data-event="submit"
+                                    onclick={handleClick}></lightning-button>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </article>
+
+    <template if:true={hasData}>
+        <div style="height: 70vh;"> 
+            <lightning-datatable key-field="id" data={data} columns={columns} hide-checkbox-column="true"
+                sorted-direction="true">
+            </lightning-datatable>
+        </div>
+</template>
+
+    <template if:false={hasData}>
+        <article class="slds-card">
+            <div class="slds-card__body slds-card__body_inner">
+                <div class="slds-illustration slds-illustration_small" aria-hidden="true">
+                    <c-illustration-image image-name="no_data:desert"></c-illustration-image>
+                    <div class="slds-text-color_weak">
+                        <h3 class="slds-text-heading_medium">No Records Found</h3>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <div if:true={isLoading} class="slds-spinner_inline spinner-padding">
+        <lightning-spinner variant="brand" 
+                           alternative-text="Loading Data"     
+                           size="medium">
+        </lightning-spinner>
+    </div>
+    
+</template>

@@ -1,0 +1,59 @@
+<!--
+  @description       : 
+  @author            : Hrithik Gupta
+  @group             : 
+  @last modified on  : 02-18-2026
+  @last modified by  : Hrithik Gupta
+-->
+<template>
+    <article class="slds-card slds-card_boundary">
+        <div class="slds-card__header slds-grid">
+            <header class="slds-media slds-media_center slds-has-flexi-truncate">
+                <div class="slds-media__figure">
+                    <lightning-icon class="slds-align_absolute-center" icon-name="standard:lead" alternative-text="Lead Details" size="small"></lightning-icon>
+                </div>
+                <div class="slds-media__body">
+                    <h2 class="slds-card__header-title">
+                        <span>Lead Details</span>
+                    </h2>
+                </div>
+                <div class="slds-media__actions">
+                    <template if:true={showEditButton}>
+                        <lightning-button label="Edit" onclick={handleEdit} if:false={isEditing} if:true={showEditButton}></lightning-button>
+                    </template>
+                    <template if:true={showViewButton}>
+                        <lightning-button label="View" onclick={handleView} if:true={showViewButton}> </lightning-button>
+                    </template>
+                </div>
+            </header>
+        </div>
+        <div class="slds-card__body">
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_fixed-layout">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th scope="col">
+                            <div class="slds-truncate" title="Email">Email</div>
+                        </th>
+                        <th scope="col">
+                            <div class="slds-truncate" title="Mobile">Mobile</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>  
+                    <tr class="slds-hint-parent">
+                        <td data-label="Email">
+                            <lightning-input type="email" value={hiddenEmail} onchange={handleEmailChange} disabled={isDisabled} pattern="[A-Za-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,6}$" message-when-pattern-mismatch="Please enter a valid email" ></lightning-input>
+                        </td>
+                        <td data-label="Mobile">
+                            <lightning-input type="tel" class="validate" value={hiddenMobile} onchange={handleMobileChange} disabled={isDisabled} pattern="[0-9]{10}$" message-when-pattern-mismatch="Please enter a valid phone number"></lightning-input>
+                        </td>
+                    </tr>
+            </tbody>
+            </table>
+        </div>
+        <div class="slds-card__footer">
+            <lightning-button label="Save" variant="brand" onclick={handleSave} class="slds-m-right_small" if:true={showSaveButton}></lightning-button>
+            <lightning-button label="Cancel" variant="neutral" onclick={handleCancel} if:true={showSaveButton}></lightning-button>
+        </div>
+    </article>
+</template>

@@ -1,0 +1,152 @@
+<!--
+  @description       : 
+  @author            : SHIV GUPTA
+  @group             : 
+  @last modified on  : 11-19-2025
+  @last modified by  : SHIV GUPTA
+-->
+<template>
+    <lightning-card>
+        <lightning-combobox
+        label={dobLabel}
+        value={dob}
+        placeholder="Select an option" 
+        data-value="Question2"
+        options={dobOption}
+        onchange={handleChange}
+        >
+        </lightning-combobox> 
+
+
+        <template if:true={question2}>
+            <lightning-combobox
+                label={enrolledProgramLabel}
+                value={enrolledProgram}
+                placeholder="Select an option"
+                options={enrolledProgramOption}
+                data-value="Question3"
+                onchange={handleChange} required="true">
+            </lightning-combobox><br>
+        </template>
+
+
+        <template if:true={question3}>
+            <lightning-combobox
+                label={programmeDurationLabel}
+                value={programmeDuration}
+                placeholder="Select an option"
+                options={programmeDurationOption}
+                data-value="Question4"
+                onchange={handleChange} required="true">
+            </lightning-combobox><br>
+        </template>
+
+        <template if:true={question4}>
+            <lightning-combobox
+                label={programmeEndDateLabel}
+                value={programmeEndDate}
+                placeholder="Select an option"
+                options={programmeEndDateOption}
+                data-value="Question5"
+                onchange={handleChange} required="true">
+            </lightning-combobox><br>
+        </template>
+
+        <template if:true={question5}>
+            
+            <span style="color:red;font-style:bold"> * </span> <lightning-formatted-rich-text value={programmeExamsLabel}></lightning-formatted-rich-text>
+            <lightning-combobox
+                
+                value={programmeExams}
+                placeholder="Select an option"
+                options={programmeExamsOption}
+                data-value="Question6"
+                onchange={handleChange} >
+            </lightning-combobox><br>
+        </template>
+         
+        <template if:true={question6}>
+            <span style="color:red;font-style:bold"> * </span> <lightning-formatted-rich-text value={UGCGuideLineLabel}></lightning-formatted-rich-text>
+            <lightning-combobox
+                 
+             
+                value={UGCGuideLine}
+                placeholder="Select an option"
+                options={UGCGuideLineOption}
+                data-value="Question7"
+                
+                onchange={handleChange} >
+            </lightning-combobox><br>
+        </template>
+
+        <template if:true={question7}>
+            <lightning-combobox
+                label={passingCriteriaLabel}
+                value={passingCriteria}
+                placeholder="Select an option"
+                options={passingCriteriaOption}
+                data-value="Question8"
+                onchange={handleChange} required="true">
+            </lightning-combobox><br>
+        </template>
+
+        <template if:true={question8}>
+            
+            <span style="color:red;font-style:bold"> * </span> <lightning-formatted-rich-text value={failCriteriaLabel}></lightning-formatted-rich-text>
+            <lightning-combobox
+                
+                value={failCriteria}
+                placeholder="Select an option"
+                options={failCriteriaOption}
+                data-value="Question9"
+                onchange={handleChange} >
+            </lightning-combobox><br>
+        </template>
+
+        <template if:true={question9}>
+            <span style="color:red;font-style:bold"> * </span> <lightning-formatted-rich-text value={endTermExaminationLabel}></lightning-formatted-rich-text>
+            <lightning-combobox
+               
+                value={endTermExamination}
+                placeholder="Select an option"
+                options={endTermExaminationOption}
+                data-value="Question10"
+                onchange={handleChange} >
+            </lightning-combobox><br>
+        </template>
+  <!-- label={refundPolicyLabel} -->
+        <template if:true={question10} >
+            <span style="color:red;font-style:bold"> * </span><lightning-formatted-rich-text value={refundPolicyLabel}></lightning-formatted-rich-text>
+            <lightning-combobox 
+                
+                value={refundPolicy}
+                placeholder="Select an option"
+                options={refundPolicyOption}
+                data-value="Question11"
+                
+                onchange={handleChange}>
+            </lightning-combobox><br>
+        </template>
+        <template if:true={question11}>
+            <lightning-combobox
+                label={placementPromisesLabel}
+                value={placementPromises}
+                placeholder="Select an option"
+                options={placementPromisesOption}
+                data-value="Question12"
+                onchange={handleChange} required="true">
+            </lightning-combobox><br>
+        </template>
+       
+        <template if:true={question12}>
+            <lightning-combobox
+                label={loanInfoLabel}
+                value={loanInfo}
+                placeholder="Select an option"
+                options={loanInfoOption}
+                data-value="Question13"
+                onchange={handleChange} required="true">
+            </lightning-combobox><br>
+        </template>
+    </lightning-card>
+</template>

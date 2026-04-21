@@ -1,0 +1,850 @@
+<!--
+  @description       : 
+  @author            : Hrithik Gupta
+  @group             : 
+  @last modified on  : 04-10-2026
+  @last modified by  : Hrithik Gupta
+-->
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" controller="ApplicationFormforSPCRController" cache="false" applyHtmlTag="false"
+    applyBodyTag="false" docType="html-5.0">
+<html>
+    <head>
+        <meta charset="utf-8"></meta>
+        <meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+        <title>Application Form For Change Request</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></link>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <apex:stylesheet value="{!$Resource.FormCustomCss}"/>
+        <style>
+            :root {
+                --primary:    #1a3c6e;
+                --primary-lt: #e8eef7;
+                --accent:     #2563eb;
+                --success:    #16a34a;
+                --danger:     #dc2626;
+                --border:     #e2e8f0;
+                --text:       #1e293b;
+                --muted:      #64748b;
+                --bg:         #f8fafc;
+                --card:       #ffffff;
+                --radius:     10px;
+            }
+
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+
+            body {
+                font-family: 'Segoe UI', system-ui, sans-serif;
+                background: var(--bg);
+                color: var(--text);
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            /* ── Spinner ── */
+            .spinner {
+                position: fixed; inset: 0;
+                background: rgba(255,255,255,0.75);
+                display: flex; 
+                align-items: center; 
+                justify-content: center;
+                z-index: 9999;
+            }
+            .spinner-border { color: var(--accent); width: 2.5rem; height: 2.5rem; }
+
+            /* ── Header ── */
+            .main-header {
+                background: var(--card);
+                border-bottom: 1px solid var(--border);
+                padding: 0 1.5rem;
+                height: 64px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+            .main-header img { height: 50px; margin: 10px 0; }
+
+            /* ── Page shell ── */
+            .page-shell {
+                max-width: 780px;
+                margin: 2.5rem auto;
+                padding: 0 1.25rem 4rem;
+            }
+
+            /* ── Page title ── */
+            .page-title {
+                font-size: 1.5rem;
+                font-weight: 700;
+                color: var(--primary);
+                margin-bottom: 0.25rem;
+            }
+            .page-subtitle {
+                font-size: 13px;
+                color: var(--muted);
+                margin-bottom: 2rem;
+            }
+
+            /* ── Card ── */
+            .form-card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                overflow: hidden;
+                margin-bottom: 1.25rem;
+            }
+
+            .form-card-header {
+                background: var(--primary-lt);
+                border-bottom: 1px solid var(--border);
+                padding: 0.85rem 1.25rem;
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+            }
+            .form-card-header .card-icon {
+                width: 28px; height: 28px;
+                background: var(--primary);
+                border-radius: 6px;
+                display: flex; align-items: center; justify-content: center;
+                color: #fff;
+                font-size: 13px;
+                flex-shrink: 0;
+            }
+            .form-card-header h3 {
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--primary);
+                margin: 0;
+            }
+
+            .form-card-body { padding: 1.25rem; }
+
+            /* ── Two column grid ── */
+            .field-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem 1.25rem;
+            }
+            .field-grid.single { grid-template-columns: 1fr; }
+
+            @media (max-width: 560px) {
+                .field-grid { grid-template-columns: 1fr; }
+            }
+
+            /* ── Field ── */
+            .field-group { display: flex; flex-direction: column; gap: 4px; }
+            .field-group.full { grid-column: 1 / -1; }
+
+            .field-label {
+                font-size: 12.5px;
+                font-weight: 600;
+                color: var(--muted);
+                letter-spacing: 0.3px;
+                text-transform: uppercase;
+            }
+            .required-star { color: var(--danger); margin-left: 2px; }
+
+            .form-control {
+                border: 1px solid var(--border);
+                border-radius: 7px;
+                padding: 0.55rem 0.8rem;
+                font-size: 13.5px;
+                color: var(--text);
+                background: #fff;
+                transition: border-color 0.15s, box-shadow 0.15s;
+                width: 100%;
+            }
+            .form-control:focus {
+                border-color: var(--accent);
+                box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+                outline: none;
+            }
+            .form-control:disabled,
+            .form-control[disabled] {
+                background: #f1f5f9;
+                color: var(--muted);
+                cursor: not-allowed;
+            }
+            .form-control.is-invalid { border-color: var(--danger); }
+            .invalid-feedback { font-size: 11.5px; color: var(--danger); margin-top: 3px; }
+
+            /* ── Divider ── */
+            .section-divider {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin: 1.25rem 0 1rem;
+            }
+            .section-divider span {
+                font-size: 12px;
+                font-weight: 700;
+                color: var(--muted);
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                white-space: nowrap;
+            }
+            .section-divider::before,
+            .section-divider::after {
+                content: '';
+                flex: 1;
+                height: 1px;
+                background: var(--border);
+            }
+
+            /* ── Buttons ── */
+            .btn-primary-custom {
+                background: var(--accent);
+                color: #fff;
+                border: none;
+                border-radius: 8px;
+                padding: 0.6rem 1.6rem;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background 0.15s, transform 0.1s;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+            }
+            .btn-primary-custom:hover { background: #1d4ed8; }
+            .btn-primary-custom:active { transform: scale(0.98); }
+
+            .btn-action-row {
+                display: flex;
+                justify-content: flex-end;
+                padding: 1rem 1.25rem;
+                border-top: 1px solid var(--border);
+                background: #fafbfc;
+            }
+
+            /* ── Upload section ── */
+            .upload-card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 1.25rem;
+                margin-bottom: 1rem;
+            }
+            .upload-card-title {
+                font-size: 13.5px;
+                font-weight: 600;
+                color: var(--text);
+                margin-bottom: 0.5rem;
+            }
+            .upload-hint {
+                font-size: 11.5px;
+                color: var(--muted);
+                margin-bottom: 0.6rem;
+            }
+            .upload-actions {
+                display: flex;
+                gap: 8px;
+                margin-bottom: 0.5rem;
+            }
+            .btn-preview {
+                background: var(--primary-lt);
+                color: var(--primary);
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                padding: 0.35rem 0.9rem;
+                font-size: 12.5px;
+                font-weight: 600;
+                cursor: pointer;
+            }
+            .btn-reupload {
+                background: transparent;
+                color: var(--muted);
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                padding: 0.35rem 0.9rem;
+                font-size: 12.5px;
+                cursor: pointer;
+                font-style: italic;
+            }
+            .reupload-reason {
+                background: #fef2f2;
+                border: 1px solid #fecaca;
+                border-radius: 7px;
+                padding: 0.6rem 0.9rem;
+                font-size: 12.5px;
+                color: var(--danger);
+                margin-bottom: 0.6rem;
+            }
+
+            /* ── Upload section header ── */
+            .upload-page-header {
+                margin-bottom: 1.5rem;
+            }
+            .upload-page-header h2 {
+                font-size: 1.3rem;
+                font-weight: 700;
+                color: var(--primary);
+            }
+            .upload-page-header p {
+                font-size: 12.5px;
+                color: var(--muted);
+            }
+
+            /* ── Done section ── */
+            .done-section {
+                text-align: center;
+                padding: 4rem 2rem;
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+            }
+            .done-icon-wrap {
+                width: 64px; height: 64px;
+                background: #dcfce7;
+                border-radius: 50%;
+                display: flex; align-items: center; justify-content: center;
+                margin: 0 auto 1.25rem;
+            }
+            .done-icon-wrap i { font-size: 28px; color: var(--success); }
+            .done-section h4 {
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: var(--text);
+                margin-bottom: 0.4rem;
+            }
+            .done-section p { font-size: 13.5px; color: var(--muted); }
+
+            /* ── Modal ── */
+            .modal-content { border-radius: var(--radius); border: none; }
+            .modal-header {
+                background: var(--primary-lt);
+                border-bottom: 1px solid var(--border);
+                padding: 0.85rem 1.25rem;
+            }
+            .modal-title { font-size: 15px; font-weight: 600; color: var(--primary); }
+        </style>
+    </head>
+    <body>
+
+    <!-- Spinner -->
+    <div class="spinner" style="display:none;">
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <a href="/"> <img draggable="false" src="https://emeritus.org/wp-content/uploads/sites/3/2023/10/emeritus-logo.png" loading="lazy" />
+        </a>
+    </header>
+
+    <!-- Page Shell -->
+    <div class="page-shell">
+
+        <!-- ── Change Details Form ── -->
+        <section id="changeDetailsForm" style="display:none;">
+            <p class="page-title">Application for Change Request</p>
+            <p class="page-subtitle">Fill in the details below and submit your request for review.</p>
+
+            <apex:form >
+                <apex:inputField value="{!objSPCR.Type_of_Change__c}" styleClass="typeOfChange" html-hidden="true" />
+
+                <!-- Company Name Change -->
+                <apex:outputPanel rendered="{!objSPCR.Type_of_Change__c == 'Company Name Change'}">
+                    <div class="form-card">
+                        <div class="form-card-header">
+                            <span class="card-icon"><i class="fa fa-building"></i></span>
+                            <h3>Company Name Change</h3>
+                        </div>
+                        <div class="form-card-body">
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label">Current Company Name</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentCompanyName" id="currentCompanyName" html-disabled="true" value="{!objSPCR.Current_Company_Name__c}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">New Company Name<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newCompanyName" html-data-label="newCompanyName" id="newCompanyName" value="{!objSPCR.New_Company_Name__c}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">New GST Number<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newGSTNumber" html-data-label="newGSTNumber" id="newGSTNumber" value="{!objSPCR.New_GST_Number__c}"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </apex:outputPanel>
+
+                <!-- Service Provider Type Change -->
+                <apex:outputPanel rendered="{!objSPCR.Type_of_Change__c == 'Service Provider Type Change'}">
+                    <div class="form-card">
+                        <div class="form-card-header">
+                            <span class="card-icon"><i class="fa fa-users"></i></span>
+                            <h3>Service Provider Type Change</h3>
+                        </div>
+                        <div class="form-card-body">
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label">Current Service Provider Type / Entity</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentServiceProviderType" id="currentServiceProviderType" html-disabled="true" value="{!objSPCR.Current_Service_Provider_Type__c}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">New Service Provider Type / Entity<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull" html-data-label="newServiceProviderName" html-disabled="true" id="newServiceProviderName" value="{!objSPCR.New_Service_Provider_Type__c}"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </apex:outputPanel>
+
+                <!-- Address Change -->
+                <apex:outputPanel rendered="{!objSPCR.Type_of_Change__c == 'Address Change'}">
+                    <div class="form-card">
+                        <div class="form-card-header">
+                            <span class="card-icon"><i class="fa fa-location-dot"></i></span>
+                            <h3>Address Change</h3>
+                        </div>
+                        <div class="form-card-body">
+
+                            <div class="section-divider"><span>Current Address</span></div>
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label">Street</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentAddressStreet" id="currentAddressStreet" html-disabled="true" value="{!objSPCR.Current_Address__Street__s}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">City</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentAddressCity" id="currentAddressCity" html-disabled="true" value="{!objSPCR.Current_Address__City__s}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">State</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentAddressStateCode" id="currentAddressStateCode" html-disabled="true" value="{!objSPCR.Current_Address__StateCode__s}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">Country</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentAddressCountryCode" id="currentAddressCountryCode" html-disabled="true" value="{!objSPCR.Current_Address__CountryCode__s}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">Pincode</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentAddressPostalCode" id="currentAddressPostalCode" html-disabled="true" value="{!objSPCR.Current_Address__PostalCode__s}"/>
+                                </div>
+                            </div>
+
+                            <div class="section-divider"><span>New Address</span></div>
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label">Street<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newAddressStreet" html-data-label="newAddressStreet" id="newAddressStreet" value="{!objSPCR.New_Address__Street__s}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">City<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newAddressCity" html-data-label="newAddressCity" id="newAddressCity" value="{!objSPCR.New_Address__City__s}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">State<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newAddressStateCode" html-data-label="newAddressStateCode" id="newAddressStateCode" value="{!objSPCR.New_Address__StateCode__s}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">Country<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newAddressCountryCode" html-data-label="newAddressCountryCode" id="newAddressCountryCode" value="{!objSPCR.New_Address__CountryCode__s}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">Pincode<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newAddressPostalCode" html-data-label="newAddressPostalCode" id="newAddressPostalCode" value="{!objSPCR.New_Address__PostalCode__s}"/>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </apex:outputPanel>
+
+                <!-- Bank Details Change -->
+                <apex:outputPanel rendered="{!objSPCR.Type_of_Change__c == 'Bank Details Change' || objSPCR.Type_of_Change__c == 'Service Provider Type Change' || objSPCR.Type_of_Change__c == 'Company Name Change'}">
+                    <div class="form-card">
+                        <div class="form-card-header">
+                            <span class="card-icon"><i class="fa fa-landmark"></i></span>
+                            <h3>Bank Details Change</h3>
+                        </div>
+                        <div class="form-card-body">
+
+                            <div class="section-divider"><span>Current Bank Details</span></div>
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label">Account Type</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentAccountType" id="currentAccountType" html-disabled="true" value="{!objSPCR.Current_Account_Type__c}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">IFSC Code</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentIFSCCode" id="currentIFSCCode" html-disabled="true" value="{!objSPCR.Current_IFSC_Code__c}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">Bank Account Number</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentBankAccountNumber" id="currentBankAccountNumber" html-disabled="true" value="{!objSPCR.Current_Bank_Account_Number__c}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">Bank Name and Branch</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentBankNameandBranch" id="currentBankNameandBranch" html-disabled="true" value="{!objSPCR.Current_Bank_Name_and_Branch__c}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">MICR Code</label>
+                                    <apex:inputField styleClass="form-control" html-data-label="currentMICRCode" id="currentMICRCode" html-disabled="true" value="{!objSPCR.Current_MICR_Code__c}"/>
+                                </div>
+                            </div>
+
+                            <div class="section-divider"><span>New Bank Details</span></div>
+                            <div class="field-grid">
+                                <div class="field-group">
+                                    <label class="field-label">New Account Type<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newAccountType" html-data-label="newAccountType" id="newAccountType" value="{!objSPCR.New_Account_Type__c}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">New IFSC Code<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newIFSCCode" html-data-label="newIFSCCode" id="newIFSCCode" value="{!objSPCR.New_IFSC_Code__c}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">New Bank Account Number<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newBankAccountNumber" html-data-label="newBankAccountNumber" id="newBankAccountNumber" value="{!objSPCR.New_Bank_Account_Number__c}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">New Bank Name and Branch<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newBankNameandBranch" html-data-label="newBankNameandBranch" id="newBankNameandBranch" value="{!objSPCR.New_Bank_Name_and_Branch__c}"/>
+                                </div>
+                                <div class="field-group">
+                                    <label class="field-label">New MICR Code<span class="required-star">*</span></label>
+                                    <apex:inputField styleClass="form-control notnull newMICRCode" html-data-label="newMICRCode" id="newMICRCode" value="{!objSPCR.N_MICR_Code__c}"/>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </apex:outputPanel>
+
+                <!-- Reason for Change -->
+                <div class="form-card">
+                    <div class="form-card-header">
+                        <span class="card-icon"><i class="fa fa-pen"></i></span>
+                        <h3>Reason for Change</h3>
+                    </div>
+                    <div class="form-card-body">
+                        <div class="field-group">
+                            <label class="field-label">Reason<span class="required-star">*</span></label>
+                            <apex:inputField styleClass="form-control notnull" html-data-label="Reason for changes" id="reasonForChanges" value="{!objSPCR.Reason_for_Change__c}"/>
+                        </div>
+                    </div>
+                    <div class="btn-action-row">
+                        <apex:commandButton value="Submit Request" styleClass="btn-primary-custom" onclick="if(validateForm()) return false;" action="{!handleSubmit}" oncomplete="hideSpinner();"/>
+                    </div>
+                </div>
+
+            </apex:form>
+        </section>
+
+        <!-- ── Upload Documents Section ── -->
+        <section class="uploadDocumentSection" style="display:none;">
+            <div class="upload-page-header">
+                <h2>Upload Supporting Documents</h2>
+                <p>Accepted formats: PDF, PNG, JPG, JPEG &nbsp;·&nbsp; Maximum file size: 2 MB</p>
+            </div>
+
+            <apex:outputPanel id="uploadDocumentSection">
+                <apex:variable var="rowNum" value="{!0}"/>
+                <apex:repeat value="{!mapOfDocLinkIdVsDocRelated}" var="key">
+                    <apex:variable value="{!mapOfDocLinkIdVsDocRelated[key]}" var="documentDetails"/>
+                    <div class="upload-card">
+                        <p class="upload-card-title">
+                            {!documentDetails.documentTitle}<span class="required-star">*</span>
+                        </p>
+
+                        <!-- Already submitted -->
+                        <div style="{!IF(documentDetails.status == 'Document Submitted', 'display:block', 'display:none')}">
+                            <div class="upload-actions">
+                                <button type="button" class="btn-preview previewUploadedImage" data-doc-preview="{!documentDetails.docUrl}">
+                                    <i class="fa fa-eye"></i> Preview
+                                </button>
+                                <button type="button" class="btn-reupload" onclick="reuploadFile({!rowNum})">
+                                    Re-upload
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Not yet submitted -->
+                        <div style="{!IF(documentDetails.status != 'Document Submitted', 'display:block', 'display:none')}">
+                            <div style="{!IF(documentDetails.reason != null, 'display:block', 'display:none')}">
+                                <div class="reupload-reason">
+                                    <i class="fa fa-circle-exclamation"></i>
+                                    Kindly re-upload this document. &nbsp;Reason: <strong>{!documentDetails.reason}</strong>
+                                </div>
+                            </div>
+                            <input accept=".jpg,.jpeg,.pdf,.png"
+                                data-doc-url="{!documentDetails.docUrl}"
+                                data-label="{!documentDetails.documentTitle}"
+                                data-index="{!rowNum}"
+                                class="form-control fileUpload"
+                                data-docid="{!documentDetails.documentLinkId}"
+                                type="file" />
+                        </div>
+                    </div>
+                    <apex:variable var="rowNum" value="{!rowNum+1}"/>
+                </apex:repeat>
+            </apex:outputPanel>
+
+            <apex:form id="documentSubmitButtonSection">
+                <div style="display:flex; justify-content:flex-end; margin-top:1rem;">
+                    <apex:commandButton value="Submit Documents" styleClass="btn-primary-custom sumbitForm"
+                        onclick="validateFormForDocumentSection()"
+                        action="{!submitDocuments}"
+                        reRender="documentSubmitButtonSection" oncomplete="hideSpinner();"/>
+                </div>
+                <apex:outputLabel rendered="{!isAllDocumentSubmitted == 'true'}">
+                    <script>
+                        $('.uploadDocumentSection').hide();
+                        $('#done').show();
+                    </script>
+                </apex:outputLabel>
+            </apex:form>
+        </section>
+
+        <!-- ── Success Section ── -->
+        <section id="done" style="display:none;">
+            <div class="done-section">
+                <div class="done-icon-wrap">
+                    <i class="fa fa-check"></i>
+                </div>
+                <h4>Application Submitted Successfully!</h4>
+                <p>Thank you for your submission. Please wait while we review your application.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- File Preview Modal -->
+    <div class="modal fade" id="filePreviewModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="filePreviewModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="filePreviewModalLabel">File Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <apex:form >
+                        <apex:actionFunction name="callUploadImageToBackendForDocumentSection" action="{!uploadImageToBackend}" reRender="uploadDocumentSection" oncomplete="closeModal()"/>
+                        <apex:inputHidden value="{!uplodadedDocumentString}" id="hdnUplodadedDocumentString"/>
+                        <iframe id="blah" height="420px" style="width:100%; border:none; border-radius:8px;"></iframe>
+                    </apex:form>
+                </div>
+                <div class="modal-footer" style="border-top:1px solid var(--border);">
+                    <button type="button" class="btn btn-secondary filePreviewModalClose" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn-primary-custom" onclick="uploadImage()">
+                        <i class="fa fa-upload"></i> Save Document
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+
+    <script>
+        const filePreviewModal = new bootstrap.Modal('#filePreviewModal', { keyboard: false });
+        const acceptedFormats  = ['.jpeg', '.jpg', '.pdf', '.png'];
+
+        $(document).ready(function () {
+            let tab = getUrlParameter('tab');
+            if (tab === 'document') {
+                $('.uploadDocumentSection').show();
+                $('#changeDetailsForm').hide();
+            } else {
+                $('.uploadDocumentSection').hide();
+                $('#changeDetailsForm').show();
+            }
+
+            $('body').on('change', '.fileUpload', function () {
+                if ($(this)[0].files.length > 0) {
+                    let filesUploaded = {};
+                    const MAX_FILE_SIZE = 2 * 1024 * 1024;
+                    for (var i = 0; i < event.target.files.length; i++) {
+                        let file = $(this)[0].files[i];
+                        if (file.size > MAX_FILE_SIZE) {
+                            callSweetAlert('Error', 'File size exceeds the 2 MB limit.', 'error', true);
+                            $(this).val('');
+                        } else {
+                            let reader = new FileReader();
+                            let self = $(this);
+                            reader.onload = function (e) {
+                                let base64    = 'base64,';
+                                let content   = reader.result.indexOf(base64) + base64.length;
+                                let fileContents = reader.result.substring(content);
+                                let extension = file.name.split('.');
+                                if (!acceptedFormats.includes('.' + extension[extension.length - 1].toLowerCase())) {
+                                    callSweetAlert('Error', 'Invalid file type. Accepted: JPG, PNG, JPEG, PDF.', 'error', true);
+                                    self.val('');
+                                } else {
+                                    let fileData = { PathOnClient: file.name, Title: file.name, VersionData: fileContents };
+                                    filesUploaded[self.attr('data-docid')] = fileData;
+                                    $('[id$=hdnUplodadedDocumentString]').val(JSON.stringify(filesUploaded));
+                                    $('#blah').attr('data-id', self.attr('data-docid'));
+                                    $('#blah').attr('src', reader.result);
+                                    filePreviewModal.show();
+                                }
+                            };
+                            reader.readAsDataURL(file);
+                        }
+                    }
+                }
+            });
+
+            $('body').on('click', '.filePreviewModalClose', function () {
+                $('[id$=hdnUplodadedDocumentString]').val('');
+            });
+
+            $('body').on('click', '.previewUploadedImage', function () {
+                window.open($(this).attr('data-doc-preview'), '_blank');
+            });
+
+            // Inline validation clear
+            $('.notnull').on('blur', function () {
+                $(this).removeClass('is-invalid');
+                $(this).siblings('.invalid-feedback').remove();
+            });
+
+            // Pattern validators
+            $('.newGSTNumber').on('blur', function () {
+                if ($(this).val() && !validatePattern('GST', $(this).val())) {
+                    $(this).val('');
+                    callSweetAlert('Error', 'Please enter a valid GST Number.', 'warning', true);
+                }
+            });
+            $('.newAddressPostalCode').on('blur', function () {
+                if ($(this).val() && !validatePattern('pincode', $(this).val())) {
+                    $(this).val('');
+                    callSweetAlert('Error', 'Please enter a valid 6-digit Pincode.', 'warning', true);
+                }
+            });
+            $('.newMICRCode').on('blur', function () {
+                if ($(this).val() && !validatePattern('micrCode', $(this).val())) {
+                    $(this).val('');
+                    callSweetAlert('Error', 'Please enter a valid 9-digit MICR Code.', 'warning', true);
+                }
+            });
+            $('.newIFSCCode').on('blur', function () {
+                if ($(this).val() && !validatePattern('ifscCode', $(this).val())) {
+                    $(this).val('');
+                    callSweetAlert('Error', 'Please enter a valid IFSC Code.', 'warning', true);
+                }
+            });
+            $('.newBankAccountNumber').on('blur', function () {
+                if ($(this).val() && !validatePattern('accountNumber', $(this).val())) {
+                    $(this).val('');
+                    callSweetAlert('Error', 'Please enter a valid Bank Account Number (9–18 digits).', 'warning', true);
+                }
+            });
+        });
+
+        function uploadImage() {
+            $('.spinner').show();
+            callUploadImageToBackendForDocumentSection();
+        }
+
+        function closeModal() {
+            $('.spinner').hide();
+            filePreviewModal.hide();
+            $('[id$=hdnUplodadedDocumentString]').val('');
+        }
+
+        function callSweetAlert(title, text, icon, allowOutsideClick) {
+            Swal.fire({ title, text, icon, allowOutsideClick });
+        }
+
+        function reuploadFile(index) {
+            $(`[data-index="${index}"]`).trigger('click');
+            $('[id$=documentSelectedVal]').val('');
+        }
+
+        function validatePattern(pattern, value) {
+            switch (pattern) {
+                case 'GST':           return /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(value);
+                case 'pincode':       return /^\d{6}$/.test(value);
+                case 'ifscCode':      return /^[A-Z]{4}0[0-9A-Z]{6}$/.test(value);
+                case 'micrCode':      return /^[0-9]{9}$/.test(value);
+                case 'accountNumber': return /^[0-9]{9,18}$/.test(value);
+                default:              return true;
+            }
+        }
+
+    // Pattern rules: maps CSS class → { pattern key, error message }
+    var patternRules = [
+        { selector: '.newGSTNumber',        pattern: 'GST',           message: 'Please enter a valid GST Number.' },
+        { selector: '.newAddressPostalCode', pattern: 'pincode',       message: 'Please enter a valid 6-digit Pincode.' },
+        { selector: '.newMICRCode',          pattern: 'micrCode',      message: 'Please enter a valid 9-digit MICR Code.' },
+        { selector: '.newIFSCCode',          pattern: 'ifscCode',      message: 'Please enter a valid IFSC Code (e.g. SBIN0001234).' },
+        { selector: '.newBankAccountNumber', pattern: 'accountNumber', message: 'Please enter a valid Bank Account Number (9–18 digits).' }
+    ];
+
+        function validateForm() {
+            $('.spinner').show();
+            let flag = false;
+
+        // 1. Check all required fields are not empty
+            $('.notnull').each(function () {
+                if ($(this).val() != null && $(this).val().trim().length === 0) {
+                    flag = true;
+                    $(this).removeClass('is-invalid').siblings('.invalid-feedback').remove();
+                    $(this).addClass('is-invalid').after('<div class="invalid-feedback">This field is required.</div>');
+                } else {
+                    $(this).removeClass('is-invalid').siblings('.invalid-feedback').remove();
+                }
+            });
+
+        // 2. Check pattern rules on all visible pattern fields
+        patternRules.forEach(function (rule) {
+            var $field = $(rule.selector + ':visible');
+            if ($field.length && $field.val() && $field.val().trim().length > 0) {
+                if (!validatePattern(rule.pattern, $field.val().trim())) {
+                    flag = true;
+                    $field.removeClass('is-invalid').siblings('.invalid-feedback').remove();
+                    $field.addClass('is-invalid').after('<div class="invalid-feedback">' + rule.message + '</div>');
+                }
+            }
+        });
+
+        // Scroll to first error
+            if (flag) {
+                $('.spinner').hide();
+                $('html, body').animate({ scrollTop: $('.is-invalid').first().offset().top - 120 }, 400);
+            }
+            return flag;
+        }
+
+        function validateFormForDocumentSection() {
+            $('.spinner').show();
+            let isValid = true;
+            $('.fileUpload').each(function () {
+                $(this).removeClass('is-invalid').siblings('.invalid-feedback').remove();
+                if (!$(this).val() || $(this).val().trim().length === 0) {
+                    isValid = false;
+                    $(this).addClass('is-invalid').after('<div class="invalid-feedback">Please upload this document.</div>');
+                }
+            });
+            if (!isValid) {
+                $('html, body').animate({ scrollTop: $('.is-invalid').first().offset().top - 120 }, 400);
+            }
+            return isValid;
+        }
+
+        function getUrlParameter(sParam) {
+            var sPageURL = window.location.search.substring(1);
+            var sURLVariables = sPageURL.split('&');
+            for (var i = 0; i < sURLVariables.length; i++) {
+                var sParameterName = sURLVariables[i].split('=');
+                if (sParameterName[0] === sParam) return sParameterName[1];
+            }
+        }
+
+        function hideSpinner(){
+            $('.spinner').hide();
+        }
+    </script>
+    </body>
+</html>
+</apex:page>

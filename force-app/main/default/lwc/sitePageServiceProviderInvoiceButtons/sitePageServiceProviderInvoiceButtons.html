@@ -1,0 +1,48 @@
+<!--
+  @description       : 
+  @author            : Hrithik Gupta
+  @group             : 
+  @last modified on  : 03-20-2025
+  @last modified by  : Hrithik Gupta
+-->
+<template>
+    <lightning-button-group>
+        <template if:true={isCreditNoteApplicable}>
+            <lightning-button label="Download System Credit Note" onclick={getCreditNotePDF}></lightning-button>
+            <lightning-button label="Download SP Credit Note" onclick={downloadCreditNote}></lightning-button>
+        </template>
+        <lightning-button label="Download System Invoice" onclick={getInvoicePDF}></lightning-button>
+        <lightning-button label="Download SP Invoice" onclick={downloadInvoice}></lightning-button>
+        <lightning-button label="Upload Invoice/Credit Note" onclick={openUploadInvoiceModal}></lightning-button>
+    </lightning-button-group>
+
+
+    <template if:true={checkpassword}>
+        <div class="demo-only" style="height:24rem">
+            <section role="alertdialog" tabindex="0" aria-labelledby="prompt-heading-id"
+                aria-describedby="prompt-message-wrapper"
+                class="slds-modal slds-fade-in-open slds-modal_prompt" aria-modal="true">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header slds-theme_shade slds-theme_alert-texture">
+                        <h2 class="slds-text-heading_medium" id="prompt-heading-id">Enter Password</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="prompt-message-wrapper">
+                        <div class="slds-p-horizontal_xx-large lgc-bg">
+                            <lightning-input type="password" label="Password" name="password"
+                                value={password} onchange={handleCodeChange} required></lightning-input>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer slds-theme_default">
+                        <button class="slds-button slds-button_neutral"
+                            onclick={validatePassword}>Submit</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </template>
+    <template if:true={activeUploadInvoice}>
+        <c-upload-invoice record-id={recordId}></c-upload-invoice>
+    </template>
+
+</template>

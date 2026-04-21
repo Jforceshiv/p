@@ -1,0 +1,1192 @@
+<!--
+  @description       : 
+  @author            : Suyog Deshmukh
+  @group             : 
+  @last modified on  : 04-20-2026
+  @last modified by  : SHIV GUPTA
+-->
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" cache="false" controller="EnrollmentsUMassController" docType="html-5.0" action="{!redirectOnFailed}" applyBodyTag="false" applyHtmlTag="false"> 
+    <html>
+    <head>
+        <meta charset="utf-8"></meta>
+        <meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+        <title>Enrollments</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></link>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <link rel="icon" href="{!URLFOR($Resource.School_Images, objSchool.Favicon_Name__c)}" type="image/x-icon"/>
+        <apex:stylesheet value="{!$Resource.FormCustomCss}"/>
+        <style>
+            .bodycss {
+                color: #333 !important;
+                font-family: roboto, arial, sans-serif !important;
+            }
+            .brand-color{
+                background-color: {!objSchool.Brand_Color__c};
+                border-color: {!objSchool.Brand_Color__c};
+                box-shadow: none;
+                color: #fff;
+                --bs-btn-hover-color: black;
+                --bs-btn-hover-bg: white;
+            }
+            .brand-color:hover {
+                background-color: transparent;
+                color: {!objSchool.Brand_Color__c};
+                border-color: {!objSchool.Brand_Color__c};
+            }
+            .brand-color {
+                transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            }
+            .brand-color:active {
+                background-color: {!objSchool.Brand_Color__c} !important; 
+                border-color: {!objSchool.Brand_Color__c} !important;
+                box-shadow: none !important;
+                color: #fff !important;
+            }
+                /* .temp {
+
+                } */
+            
+            .spinner-color-brand {
+                color: {!objSchool.Brand_Color__c} !important;
+            }
+            .steps__label-toggle {
+                background-color: {!objSchool.Brand_Color__c} !important;
+            }
+            
+            .sidebar {
+                margin-top: -2.4rem;
+                max-height: 100%;
+                padding: 0;
+                position: fixed;
+                top: auto;
+                z-index: 1;
+            }
+
+            .steps__collapsible-content {
+                max-height: 0;
+                overflow: hidden;
+            }
+            .sidebar .steps {
+                background: #f7f7f7;
+                list-style-type: none;
+                margin: 0;
+                max-height: 100%;
+                padding: 0;
+            }
+            .steps__hidden-toggler {
+                opacity: 0;
+                pointer-events: none;
+                visibility: hidden;
+                display: none;
+            }
+            .stepbar-button {
+                background: 0 0;
+                border: none;
+                padding: 0;
+                text-align: inherit;
+                text-shadow: inherit;
+            }
+            
+            @media (min-width: 768px) {
+                .sidebar {
+                    align-self: flex-start;
+                    margin-top: 0;
+                    position: sticky;
+                    top: 3rem;
+                    z-index: 0;
+                }
+                
+            }
+            .step {
+                padding: 0.5rem 1rem;
+            }
+            /* .steps__collapsible-content {
+                max-height: 100% ;
+                padding: 1.4rem 0 ;
+            } */
+            
+            
+            .enrollment-forms {
+                margin: 0 0 0 auto;
+            }
+            .step--active {
+                border-left: .4rem solid #373f6e;
+                text-shadow: .1px 0 0, -.1px 0 0 !important;
+            
+            }
+            .step--inactive {
+                border-left: .4rem solid transparent;
+            }
+            .header-program {
+                font-weight: 600;
+                line-height: 1.1;
+                margin-bottom: 0.6rem;
+            }
+            .section-header {
+                font-weight: 600;
+                line-height: 1.1;
+                margin-bottom: 0.6rem;
+                margin-top: 3.5rem;
+
+            }
+            .title-header {
+                font-size: 1.5rem;
+                font-weight: 400;
+                line-height: 1.4;
+            }
+            .link--text {
+                color: inherit;
+                font-size: inherit;
+                font-weight: inherit;
+                line-height: inherit;
+                text-decoration: none;
+            }
+            .missing-information__container {
+                background: #f7f7f7;
+                padding: 1.3rem;
+            }
+            .section-heading {
+                color: #333;
+                font-size: 1.2rem;
+                font-weight: 700;
+                letter-spacing: .5px;
+                font-size: inherit;
+                margin-bottom: 0;
+                text-transform: capitalize;
+            }
+            .review-section-header {
+                font-size: 0.9rem;
+                margin: 2rem auto 0 1rem;
+            }
+            .review-section-value {
+                margin: 2.4rem auto 0 1rem;
+            }
+            .link {
+                color: #0030c2 !important;
+                display: inline !important;
+                text-decoration: underline;
+                font-size: 0.95rem;
+                line-height: 1.1;
+                cursor: pointer;
+            }
+            .review-section-div {
+                border-bottom: 1px solid #e5e5e5;
+                margin-bottom: 0;
+                text-align: left;
+                padding: 2px;
+            }
+            @media print {
+                
+                .noprint {
+                    display: none;
+                }
+                .container {
+                    min-width: 100% !important;
+                }
+                @page {
+                    margin: 0;
+                }
+            }
+            .accordion-button:not(.collapsed) {
+                color: var(--bs-accordion-active-color);
+                background-color: #f7f7f7;
+            }
+        </style>
+    </head>
+      <body class="signed-in enrollments-v2 bodycss">
+        <div class="spinner" style="display:none">
+            <div class="d-flex justify-content-center spinner-center spinner-color-brand">
+                <div class="spinner-border" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+        <section class="w-100 ">
+            <header class="main-header">
+                <div class="container main-header__inner d-flex align-items-center">
+                    <a class="h-100 d-flex flex-column justify-content-center" href="/">
+                        <img draggable="false" class="main-header__logo university-logo vellore-institute-of-technology" loading="lazy" src="{!objSchool.Logo__c}" />
+                    </a>
+                    <div class="d-flex align-items-center">
+                        <div class="main-header__username">
+                             {!objCandidateApplication.referenceNumber}
+                        </div>
+                        <div class="btn-group">
+                            <button type="button" class="main-header__menu__btn js-main-header__menu__btn " data-bs-toggle="dropdown" aria-expanded="false">
+                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="16" viewBox="0 0 24 16">
+                                 <g fill-rule="nonzero">
+                                     <path d="M22.497 2.521H1.261C.58 2.521 0 1.964 0 1.261S.558 0 1.26 0h21.261c.679 0 1.26.558 1.26 1.26 0 .704-.581 1.261-1.284 1.261zM22.358 9.57l-12.122-.073A1.247 1.247 0 0 1 9 8.237C9 7.556 9.558 7 10.26 7l12.122.073c.679 0 1.236.557 1.236 1.26 0 .68-.557 1.237-1.26 1.237zM22.285 15.521H2.26c-.68 0-1.261-.557-1.261-1.26S1.558 13 2.26 13h20c.68 0 1.261.558 1.261 1.26 0 .704-.557 1.261-1.236 1.261z"></path>
+                                 </g>
+                             </svg>
+                             </button>
+                             <ul class="dropdown-menu dropdown-menu-end dropdown-menu-lg-start">
+                                 <apex:form >
+                                    <apex:actionFunction action="{!logOut}" name="logout" />
+                                    <li><a class="dropdown-item" onclick="openMyTickets(this, true)" id="ticketBtn">My Tickets</a></li>
+                                    <li><a  class="dropdown-item" onclick="logout()">Close Application</a></li>
+                                 </apex:form>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+            </header>
+        </section>
+        <div class="container mb-5" style="padding: 0">
+            <div id="FormApplicationPanel">
+                <apex:outputPanel rendered="{!(objCandidateApplication.objectType == 'Lead' && (objCandidateApplication.accountStatus == 'Application In Progress' || objCandidateApplication.accountStatus == 'Application Form Filled'))}">
+                    <div class="card mb-3 mt-5 p-3 enrollment__item">
+                        <div class="row g-3">
+                        <div class="col-12 col-lg-2">
+                            <figure class="enrollment__img">
+                                <img src="https://international.umassglobal.edu/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBNkU3RHc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ==--4a314c69bf6de8a52bf2463b10c8d32bf57781f1/umass-350.jpg" class="img-fluid rounded-start" alt="..." />
+                            </figure>
+                        </div>
+                        <div class="col-12 col-lg-10 d-flex enrollment__info">
+                            <div class="col-12 d-flex enrollment__info">
+                                <div class="row">
+                                    <div class="col-12 col-lg-12">
+                                        <h2 class="heading-3">{!objCandidateApplication.programName}</h2>
+                                    </div>
+                                </div>
+                                <div class="row margin-top-xsmall margin-bottom-tiny">
+                                    <div class="col-12">
+                                        <span class="d-inline-flex align-items-center">Starts</span>
+                                        <span class="js-start-date date-change__date convert-date">
+                                            {!objCandidateApplication.batchStartDate}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="row margin-top-small margin-bottom-tiny enrollment__statuses">
+                                    <div class="col-12 ">
+                                        <label class="badge badge-online-degree--in-progress">Application in progress</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-12 d-flex multiple-btn-right enrollment__course-actions">
+                                        <apex:form >
+                                            <apex:actionFunction action="{!redirectToApplicationFormPagePage}" name="redirectToApplicationFormPagePage"/>
+                                        </apex:form>
+                                        <button class="btn btn-primary float-to-right brand-color {!IF(objCandidateApplication.accountStatus== 'Application Fee Paid', 'disabled', '')}" id="resumeApplication" onclick="redirectToApplication()" type="button">Resume Application</button>
+                                    </div>
+                                </div>
+                                </div>
+                        </div>
+                        </div>
+                    </div>
+                </apex:outputPanel>
+                <apex:outputPanel rendered="{!(objCandidateApplication.objectType == 'Account' || (objCandidateApplication.objectType == 'Lead' && objCandidateApplication.accountStatus== 'Application Fee Paid'))}">
+                    <div class="container mb-5" style="padding: 2.5rem 0 1.5rem;">
+                        <div class="container">
+                            <div class="row justify-content-between ">
+                                <aside class="sidebar col-12 col-md-3 col-lg-3 ">
+                                    <ol class="steps noprint">
+                                        <li>
+                                            <input id="collapsible_toggler" class="steps steps__hidden-toggler" type="checkbox" />
+                                            <label for="collapsible_toggler" class="steps steps__label-toggle">Dashboard</label>
+                                            <ol class="steps steps__collapsible-content">
+                                                <li class="step step-change step--inactive">
+                                                    <span class="step__title" title="Student Details">
+                                                        <button type="button" name="next_step_number" value="1" formnovalidate="formnovalidate" 
+                                                            form="new_online_degrees_enrollment_form" class="link--text stepbar-button" id="step_1_button">
+                                                            Student Details
+                                                        </button>
+                                                    </span>
+                                                </li>
+                                                <li class="step step-change step--inactive">
+                                                    <span class="step__title" title="Review Form">
+                                                        <button type="button" name="next_step_number" value="1" formnovalidate="formnovalidate" 
+                                                            form="new_online_degrees_enrollment_form" class="link--text stepbar-button" id="step_2_button">
+                                                            Review Form
+                                                        </button>
+                                                    </span>
+                                                </li>
+                                                <li class="step step-change step--inactive">
+                                                    <span class="step__title" title="Upload Documents">
+                                                        <button type="button" name="next_step_number" value="2" formnovalidate="formnovalidate"
+                                                            form="new_online_degrees_enrollment_form" class="link--text stepbar-button" id="step_3_button">
+                                                            Upload Documents
+                                                        </button>
+                                                    </span>
+                                                </li>
+                                                <li class="step step-change step--inactive">
+                                                    <span class="step__title" title="Payment Acknowledgement">
+                                                        <button type="button" name="next_step_number" value="3" formnovalidate="formnovalidate"
+                                                            form="new_online_degrees_enrollment_form" class="link--text stepbar-button" id="step_4_button">
+                                                            Payment Acknowledgement
+                                                        </button>
+                                                    </span>
+                                                </li>
+                                            </ol>
+                                        </li>
+                                    </ol>
+                                </aside>
+                                <div class="container enrollment-forms js-enrollment-forms col-md-8" id="form-details">
+
+                                    <!-- -------------------------- Student Details Start--------------------------------------- -->
+                                    <div class="setup-content step_1_button" data-section="Student Details" id="StudentDetailsPanel">
+                                        <div class="p-3 m-0 border-0  m-0 border-0">
+                                            <ul class="list-group">
+                                                <li class="list-group-item d-flex justify-content-between row">
+                                                    <span class="col-sm-6 col-12 fw-bold">Name</span>
+                                                    <span class="col-sm-6 col-12">{!objCandidateApplication.name}</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between row">
+                                                    <span class="col-sm-6 col-12 fw-bold">Date Of Birth</span>
+                                                    <span class="col-sm-6 col-12">{!objCandidateApplication.dateofBirth}</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between row">
+                                                    <span class="col-sm-6 col-12 fw-bold">Registration No.</span>
+                                                    <span class="col-sm-6 col-12">{!objCandidateApplication.referenceNumber}</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between row">
+                                                    <span class="col-sm-6 col-12 fw-bold">Application No.</span>
+                                                    <span class="col-sm-6 col-12">{!objCandidateApplication.applicationId}</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between row">
+                                                    <span class="col-sm-6 col-12 fw-bold">Email</span>
+                                                    <span class="col-sm-6 col-12">{!objCandidateApplication.email}</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between row">
+                                                    <span class="col-sm-6 col-12 fw-bold">Mobile</span>
+                                                    <span class="col-sm-6 col-12">{!objCandidateApplication.mobile}</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between row">
+                                                    <span class="col-sm-6 col-12 fw-bold">Email Verified</span>
+                                                    <span class="col-sm-6 col-12">{!objCandidateApplication.isEmailVerified}</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between row">
+                                                    <span class="col-sm-6 col-12 fw-bold">Mobile Verified</span>
+                                                    <span class="col-sm-6 col-12">{!objCandidateApplication.isMobileVerified}</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between row">
+                                                    <span class="col-sm-6 col-12 fw-bold">Document Status</span>
+                                                    <span class="col-sm-6 col-12">{!objCandidateApplication.documentStatus}</span>
+                                                </li>
+                                                <li class="list-group-item d-flex justify-content-between row">
+                                                    <span class="col-sm-6 col-12 fw-bold">Application Status</span>
+                                                    <span class="col-sm-6 col-12">{!objCandidateApplication.accountStatus}</span>
+                                                </li>
+                                                <apex:outputPanel rendered="{!objLoanWrapper.isDownPaymentMade}">
+                                                    <li class="list-group-item d-flex justify-content-between row">
+                                                        <span class="col-sm-6 col-12 fw-bold">Proceed To Loan Application</span>
+                                                        <span class="col-sm-6 col-12">
+                                                                <button type="button" onclick="showDisclaimer()" class="btn btn-primary brand-color">Click Here</button>
+                                                        </span>
+                                                    </li>
+                                                </apex:outputPanel>
+                                                <apex:outputPanel rendered="{!objLoanWrapper.isLoanCancellationAvailable}">
+                                                    <li class="list-group-item d-flex justify-content-between row">
+                                                        <span class="col-sm-6 col-12 fw-bold">Cancel Loan Application</span>
+                                                        <span class="col-sm-6 col-12">
+                                                                <button type="button" onclick="showLoanCancellation()" class="btn btn-primary brand-color">Click Here</button>
+                                                        </span>
+                                                    </li>
+                                                </apex:outputPanel>
+                                                <apex:outputPanel rendered="{!!applicationPayment.isApplicationPaymentDone}">
+                                                    <li class="list-group-item d-flex justify-content-between row">
+                                                        <span class="col-sm-6 col-12 fw-bold">Make Payment</span>
+                                                        <span class="col-sm-6 col-12">
+                                                            <apex:form >
+                                                                <apex:commandButton action="{!redirectToPaymentPage}" styleClass="btn btn-primary brand-color" value="Make Payment"/>
+                                                            </apex:form>
+                                                        </span>
+                                                    </li>
+                                                </apex:outputPanel>
+                                                <apex:outputPanel rendered="{!allowDueDatePayment}">
+                                                    <li class="list-group-item d-flex justify-content-between row">
+                                                        <span class="col-sm-6 col-12 fw-bold">Make Payment</span>
+                                                        <span class="col-sm-6 col-12">
+                                                            <apex:form >
+                                                                <apex:commandButton action="{!redirectToPaymentPageForInstalmentDue}" styleClass="btn btn-primary brand-color" value="Make Payment"/>
+                                                            </apex:form>
+                                                        </span>
+                                                    </li>
+                                                </apex:outputPanel>
+                                                <apex:outputPanel rendered="{!isAdditionalPaymentPending}">
+                                                    <li class="list-group-item d-flex justify-content-between row">
+                                                        <span class="col-sm-6 col-12 fw-bold">Pay Additional Payment</span>
+                                                        <span class="col-sm-6 col-12">
+                                                            <button class="btn btn-primary brand-color" onclick="location.href='/PayAdditionalAmount?id={!recordId}'">Pay Additional Payment</button>
+                                                        </span>
+                                                    </li>
+                                                </apex:outputPanel>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- -------------------------- Payments End --------------------------------------- -->
+            
+                                    <!-- -------------------------- Review Form Start --------------------------------------- -->
+                                    <div class="setup-content step_2_button" data-section="Review Form" id="reviewFormPanel">
+                                        <input type="button" value="Print Form" class="noprint btn btn-primary brand-color" onClick="openPreviewForm()" />
+                                        <br />
+                                        <br />
+                                        <div class="accordion" id="accordionExample">
+                                            <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#personalInformation" aria-expanded="true" aria-controls="personalInformation">
+                                                Personal Information
+                                                </button>
+                                            </h2>
+                                            <div id="personalInformation" class="accordion-collapse collapse show">
+                                                <div class="accordion-body" style="font-size:0.9rem">
+                                                    <div class="row justify-content-between">
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Legal First Name</span>
+                                                        <span  class="col-sm-6 col-md-12 col-12 ">{!objCandidateApplication.firstName} </span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Middle Name or Middle Initial</span>
+                                                        <span  class="col-sm-6 col-md-12 col-12 ">{!objCandidateApplication.middleName} </span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Legal Last Name</span>
+                                                        <span  class="col-sm-6 col-md-12 col-12 ">{!objCandidateApplication.lastName} </span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Preferred First Name</span>
+                                                        <span  class="col-sm-6 col-md-12 col-12 ">{!objCandidateApplication.preferredFirstName} </span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Former Last Name</span>
+                                                        <span  class="col-sm-6 col-md-12 col-12 ">{!objCandidateApplication.formerLastName} </span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Date Of Birth</span>
+                                                        <span class="col-sm-6 col-md-12 col-12 ">{!objCandidateApplication.dateofBirth} </span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Phone Number Country Code</span>
+                                                        <span class="col-sm-6 col-md-12 col-12 ">{!objCandidateApplication.phoneNumberCountryCode} </span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Is this a mobile phone?</span>
+                                                        <span class="col-sm-6 col-md-12 col-12 ">{!objCandidateApplication.isThisMobilePhone} </span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">Country/region of residence</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.country}</span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Street Address</span>
+                                                        <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.Street}</span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">City</span>
+                                                        <span  class="col-sm-6 col-md-12 col-12 ">{!objCandidateApplication.city}</span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">State</span>
+                                                        <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.state}</span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Zip Code</span>
+                                                        <span  class="col-sm-6 col-md-12 col-12 ">{!objCandidateApplication.zipcode}</span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Are you a citizen of India?</span>
+                                                        <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.areYouACitizenOfIndia}</span>
+                                                        </div>
+                                                        <div class="col-md-6 col-12 row review-section-div"> 
+                                                        <span class="col-sm-6 col-md-12 col-12  fw-bold">Nationality</span>
+                                                        <span  class="col-sm-6 col-md-12 col-12 ">{!IF(objCandidateApplication.areYouACitizenOfIndia == 'Yes' , objCandidateApplication.country , objCandidateApplication.nationality)}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            </div>
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header">
+                                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#workExperience" aria-expanded="false" aria-controls="workExperience">
+                                                    Work Experience
+                                                </button>
+                                                </h2>
+                                                <div id="workExperience" class="accordion-collapse collapse show">
+                                                <div class="accordion-body" >
+                                                    <div class="row justify-content-between">
+                                                        <apex:repeat value="{!lstWkWrapper}" var="wk">
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                                <span class="col-sm-6 col-md-12 col-12  fw-bold">{!wk.title}:</span>
+                                                                <span class="col-sm-6 col-md-12 col-12  ">{!wk.value}</span>
+                                                            </div>
+                                                        </apex:repeat>
+    
+                                                    </div>
+                                                </div>
+                                                </div>
+                                            </div>
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header">
+                                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#demographicInformation" aria-expanded="false" aria-controls="educationInformation">
+                                                    Demographic Information
+                                                </button>
+                                                </h2>
+                                                <div id="demographicInformation" class="accordion-collapse collapse show">
+                                                    <div class="accordion-body" style="font-size:0.9rem">
+                                                        <div class="row justify-content-between">
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">Gender</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.gender} </span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">Gender Identity</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.genderIdentity} </span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">Do you consider yourself to be Hispanic or Latino?</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.ethnicity}</span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">Race</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.race}</span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">Course Name Graduation</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.courseNameGraduation}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header">
+                                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#educationInformation" aria-expanded="false" aria-controls="educationInformation">
+                                                    Education History
+                                                </button>
+                                                </h2>
+                                                <div id="educationInformation" class="accordion-collapse collapse show">
+                                                    <div class="accordion-body" style="font-size:0.9rem">
+                                                        <div class="row justify-content-between">
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                                <span class="col-sm-6 col-md-12 col-12 fw-bold">DEB Id</span>
+                                                                <span class="col-sm-6 col-md-12 col-12 ">{!objCandidateApplication.debId}</span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">School Name</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.schoolNameGraduation}</span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">School Country</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.schoolCountryGraduation}</span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">School State</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.schoolStateGraduation}</span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">Degree Name</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.courseNameGraduation}</span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">Program of Study</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.programOfStudyGraduation}</span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                                <span class="col-sm-6 col-md-12 col-12  fw-bold">Cumulative Percentage</span>
+                                                                <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.marksGraduation} %</span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">Degree Completed Date (MM/DD/YYYY)</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.yearObtainedGraduation} </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="accordion-item">
+                                                <h2 class="accordion-header">
+                                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#additionalDetails" aria-expanded="false" aria-controls="educationInformation">
+                                                    Additional Details
+                                                </button>
+                                                </h2>
+                                                <div id="additionalDetails" class="accordion-collapse collapse show">
+                                                    <div class="accordion-body" style="font-size:0.9rem">
+                                                        <div class="row justify-content-between">
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">English Language Proficiency</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.englishLanguageProficiency}</span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                                <span class="col-sm-6 col-md-12 col-12  fw-bold">Terms Of Aggrement</span>
+                                                                <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.termsOfAggrement}</span>
+                                                            </div>
+                                                            <div class="col-md-6 col-12 row review-section-div"> 
+                                                            <span class="col-sm-6 col-md-12 col-12  fw-bold">Full Name On Terms And Condition</span>
+                                                            <span class="col-sm-6 col-md-12 col-12  ">{!objCandidateApplication.fullNameOnTermsOfAggrement}</span>
+                                                            </div>
+                                                            
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        
+                                        </div>
+                                        </div>
+
+                                        <br />
+                                        <br />
+                                        <!-- <input type="button" value="Print Form" class="noprint btn btn-primary brand-color" onClick="window.print()" /> -->
+                                        <input type="button" value="Print Form" class="noprint btn btn-primary brand-color" onClick="openPreviewForm()" />
+                                        <div style="font-size: 0.9rem">
+
+                                        </div>
+                                        <!-- Import the Design System style sheet -->
+                                        
+                                        
+                                    </div>
+                                    <!-- -------------------------- Review Form End --------------------------------------- -->
+
+                                    <!-- -------------------------- Upload Documents Start--------------------------------------- -->
+                                    <div class="setup-content step_3_button" data-section="Upload Documents" id="uploadDoumentsPanel">
+                                        <p class="title-header">Documents Upload</p>
+                                        <p class="header-program">Note</p>
+                                        <p>Each document must be colour scanned or photographed and should be under <span class="maxAllowedSize">2</span> MB</p>
+                                        <p><span style="color:red;font-style:bold;">* </span> mark are all mandatory document. once document submitted cannot be submitted again.</p>
+                                        <apex:form id="DocumentsUploadSection">
+                                            <div>
+                                                <apex:variable var="rowNum" value="{!0}" /> 
+                                                    <apex:repeat value="{!mapOfDocLinkIdVsDocRelated}" var="key" >
+                                                        <apex:variable value="{!mapOfDocLinkIdVsDocRelated[key]}" var="documentDetails" />
+                                                        <div class="mb-3">
+                                                        <p class="section-header">{!documentDetails.documentTitle} <span style="color:red;font-style:bold; {!IF(documentDetails.isMandatory,'display:inline-block', 'display:none' ) } "> *</span></p>
+                                                        <label class="form-label">{!documentDetails.documentDescription}</label>
+                                                        <p><label class="form-label accepted-format">(Accepted Format - {!documentDetails.acceptedFormat}) <span class="sizeConverter" data-size-index="{!rowNum}" data-size-max="{!documentDetails.maximumSizeAllowed}" data-size-min="{!documentDetails.minimumSizeAllowed}"></span> </label></p>
+                                                        <div class="d-flex">
+                                                        <div class="btn-group" role="group" aria-label="Basic example" style="{!IF(documentDetails.status == 'Document Submitted', 'display:block' , 'display:none')}">
+                                                            <button type="button" style="text-decoration: underline; {!IF(documentDetails.docUrl != null,'display:inline-block', 'display:none' ) }" data-doc-preview="{!documentDetails.docUrl}" class="btn previewUploadedImage">Preview</button>
+                                                        </div>
+                                                        <div class="btn-group" role="group" aria-label="Basic example" style="{!IF(OR(documentDetails.confirmStatus == 'Document Approved',documentDetails.confirmStatus == 'Document Initial Approval Granted',documentDetails.status != 'Document Submitted'), 'display:none' , 'display:block')}">
+                                                            <button type="button" style="font-style: italic" class="btn" onclick="reuploadFile({!rowNum})">Re-upload</button>
+                                                            </div>
+                                                            </div>
+                                                        <div style="{!IF(documentDetails.status != 'Document Submitted', 'display:block' , 'display:none')}">
+                                                            <div style="{!IF(documentDetails.status != 'On Hold' && documentDetails.reason != null, 'display: block', 'display:none')}">
+                                                                <p>Kindly re-upload document.</p>
+                                                                <p>Reason: <span style="color:red;">{!documentDetails.reason}</span></p>
+                                                            </div>
+                                                            <input accept=".jpg,.jpeg,.pdf,.png" data-maxsize="{!documentDetails.maximumSizeAllowed}" data-minsize="{!documentDetails.minimumSizeAllowed}" data-doc-url="{!documentDetails.docUrl}" data-label="{!documentDetails.documentDescription}" data-acceptedformat="{!documentDetails.acceptedFormat}"  data-index="{!rowNum}" class="form-control fileUpload {!IF(documentDetails.isMandatory,'notnull', '' )} {!IF(documentDetails.isMandatory ,'is-invalid', '' )}" data-docid="{!documentDetails.documentLinkId}" type="file" id="{!documentDetails.documentTitle  + '-' + Text(rowNum)}" />
+                                                        </div>
+                                                    </div>
+                                                    <apex:variable var="rowNum" value="{!rowNum+1}"/>
+                                                </apex:repeat>
+                                        </div>
+                                            <div>
+                                                <apex:variable var="rowNumForSch" value="{!10000}" /> 
+                                                    <apex:repeat value="{!mapOfScholrshipNameVsDocRelated}" var="key" >
+                                                        <apex:variable value="{!mapOfScholrshipNameVsDocRelated[key]}" var="documentDetails" />
+                                                        <div class="mb-3">
+                                                        <p class="section-header">{!documentDetails.documentTitle} <span style="color:red;font-style:bold; {!IF(documentDetails.isMandatory,'display:inline-block', 'display:none' ) } "> *</span></p>
+                                                        <label class="form-label">{!documentDetails.documentDescription}</label>
+                                                        <p><label class="form-label accepted-format">(Accepted Format - {!documentDetails.acceptedFormat})</label></p>
+                                                        <div class="btn-group" role="group" aria-label="Basic example" style="{!IF(documentDetails.status == 'Applied', 'display:block' , 'display:none')}">
+                                                            <button type="button" style="text-decoration: underline; {!IF(documentDetails.docUrl != null,'display:inline-block', 'display:none' ) }"  data-doc-preview="{!documentDetails.docUrl}" class="btn previewUploadedImage">Preview</button>
+                                                        </div>
+                                                        <div style="{!IF(documentDetails.status != 'Applied', 'display:block' , 'display:none')}">
+                                                            <div style="{!IF(documentDetails.reason != null, 'display: block', 'display:none')}">
+                                                                <p>Kindly re-upload document.</p>
+                                                                <p>Reason: <span style="color:red;">{!documentDetails.reason}</span></p>
+                                                            </div>
+                                                            <input accept=".jpg,.jpeg,.pdf,.png" data-maxsize="{!documentDetails.maximumSizeAllowed}" data-minsize="{!documentDetails.minimumSizeAllowed}" data-doc-url="{!documentDetails.docUrl}" data-label="{!documentDetails.documentDescription}" data-acceptedformat="{!documentDetails.acceptedFormat}"  data-index="{!rowNumForSch}" class="form-control fileUpload {!IF(documentDetails.isMandatory,'notnull', '' )} {!IF(documentDetails.isMandatory ,'is-invalid', '' )}" data-docid="{!documentDetails.documentLinkId}" type="file" id="{!documentDetails.documentTitle  + '-' + Text(rowNumForSch)}" />
+                                                        </div>
+                                                    </div>
+                                                    <apex:variable var="rowNumForSch" value="{!rowNumForSch+1}"/>
+                                                </apex:repeat>
+                                        </div>
+                                        <script>
+                                            $(document).ready(function(){
+                                                $('.sizeConverter').each(function() {
+                                                let maxSize = +$(this).attr('data-size-max');
+                                                let minSize = +$(this).attr('data-size-min');
+                                                if (minSize === 0) {
+                                                    $(this).text('(Max Size - '+ formatSize(maxSize, true)+')');
+                                                } else {
+                                                    $(this).text('(size between - ' + formatSize(minSize, false)+ ' to ' +  formatSize(maxSize, true)+')');
+                                                }
+                                            })
+                                            })
+                                    </script>
+                                        </apex:form>
+                                    </div>
+                                    <!-- -------------------------- Upload Documents End --------------------------------------- -->
+
+                                    <!-- -------------------------- Payment Acknowledgement Start--------------------------------------- -->
+                                    <div class="setup-content step_4_button" data-section="Payment Acknowledgement" id="PaymentAcknowledgementPanel">
+                                        <div class="table-responsive">
+                                            <table class="table">
+                                                <thead>
+                                                <tr>
+                                                    <th scope="col">Payment Type</th>
+                                                    <th scope="col">Date</th>
+                                                    <th scope="col">Amount</th>
+                                                    <th scope="col">Status</th>
+                                                    <th scope="col">Preview</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <apex:repeat value="{!mapOfPayDetails}" var="payDetails">
+                                                        <tr>
+                                                        <th scope="row">{!mapOfPayDetails[payDetails].paymentType}</th>
+                                                        <td >{!mapOfPayDetails[payDetails].paymentDateStr}</td>
+                                                        <td >{!mapOfPayDetails[payDetails].totalAmount}</td>
+                                                        <td >{!mapOfPayDetails[payDetails].paymentStatus}</td>
+                                                        <td ><a class="btn btn-primary brand-color" target="_blank" href="/PaymentAcknowledgement?merchantTrackId={!mapOfPayDetails[payDetails].merchantId}">Preview </a></td>
+                                                        </tr>
+                                                    </apex:repeat>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        
+                                    </div>
+                                    <!-- -------------------------- Payment Acknowledgement End --------------------------------------- -->
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </apex:outputPanel>
+            </div>
+            <!-- -------------------------- Tickets Application Start --------------------------------------- -->
+            <apex:form >
+                <apex:actionFunction name="callTicketsApplicationPanel" reRender="TicketsApplicationPanelContent" />
+                <div class="visually-hidden mt-3 p-3" id="TicketsApplicationPanel">
+                    <apex:outputPanel id="TicketsApplicationPanelContent">
+                        <c:RaiseTicketPage recordId="{!objSessionUser.recordId}" objType="{!objSessionUser.objType}" />
+                    </apex:outputPanel>
+                </div>
+            </apex:form>
+            <!-- -------------------------- Tickets Application End --------------------------------------- -->
+        </div>
+        <div class="modal fade" id="filePreviewModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="filePreviewModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h1 class="modal-title fs-5" id="filePreviewModalLabel">Document Preview [<span id="docName"></span>]</h1>
+                  <button type="button" class="btn-close " data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <apex:form >
+                        <apex:actionFunction name="callUploadImageToBackendForDocumentSection" action="{!uploadImageToBackend}" reRender="errorMessagePanel,DocumentsUploadSection" oncomplete="closeModal()" />
+                        <apex:inputHidden value="{!uplodadedDocumentString}" id="hdnUplodadedDocumentString"  />
+                        <div class="container-iframe">
+                            <iframe id="blah" alt="your image" class="responsive-iframe" />
+                        </div>
+                    </apex:form>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary filePreviewModalClose" data-bs-dismiss="modal">Close</button>
+                  <button type="button" class="btn btn-primary brand-color" onclick="uploadImage()">Save image</button>
+                </div>
+              </div>
+            </div>
+        </div>
+        <div class="modal fade" id="addDisclaimer" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="addDisclaimerLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h1 class="modal-title fs-5" id="addDisclaimerLabel"> Loan Disclaimer</h1>
+                  <button type="button" class="btn-close " data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p><b>Terms and Conditions for loan / funding-based admissions facilitated by {!objCandidateApplication.schoolCode}</b></p> 
+                    <ul>
+                        <li>Consent for Data Sharing: I consent to {!objLoanWrapper.universityType} sharing my relevant personal data with {!objLoanWrapper.loanType}({!objLoanWrapper.loanProviderFullName}) (a non-banking financial company) to assist me in availing loan towards the fees for the {!objCandidateApplication.programName} program offered by {!objLoanWrapper.universityType}.</li><br />
+                        <li>Third-Party Website Disclaimer: By clicking on the provided link/button, you will be redirected to {!objLoanWrapper.loanType}({!objLoanWrapper.loanProviderFullName})’s website (‘external website’). Please review the terms and conditions, privacy notice/policy, and security measures of external website before processing.</li><br />
+                        <li>Loan Cancellation Charges: Interest-Bearing Loans: In the event that I choose to cancel my admission, I understand that any loan cancellation charges imposed by the loan provider will be borne by me and will be my sole responsibility.</li><br />
+                        <li>Loan Cancellation Charges: 0% Interest Loans: For loans where the interest is subsidized by the {!objCandidateApplication.schoolCode} (0% Interest loans), I acknowledge that if I cancel my admission and subsequently the loan, I will be responsible for and borne the charges related to the waived interest that are applied by the loan provider.</li><br />
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary " data-bs-dismiss="modal">Close</button>
+                    <apex:form >
+                      <apex:commandLink styleClass="btn btn-primary ProceedToLoanBtn brand-color" action="{!callLoanApplicationRequest}" value="I Agree" />
+                    </apex:form>
+                    
+                   
+                    <!-- <button type="button" class="btn btn-primary ProceedToLoanBtn" onclick="showDisclaimer()">I Agree</button> -->
+                </div>
+              </div>
+            </div>
+        </div>
+        <div class="modal fade" id="loanCancelModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="loanCancelModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+                <apex:form >
+                    <apex:actionFunction name="callCheckForLoanCancelReason"  action="{!callLoanCancellationApplicationRequest}" oncomplete="callErrorMessage()"  reRender="errorMessagePanel" />
+                <div class="modal-header">
+                  <h1 class="modal-title fs-5" id="loanCancelModalLabel"> Loan cancel Application :</h1>
+                  <button type="button" class="btn-close " data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p><b>Reason for Loan Cancellation:</b></p> 
+                    <apex:inputTextarea styleClass="form-control" value="{!objLoanWrapper.loanCancellationReason}" id="loanCancellationReason" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary " data-bs-dismiss="modal">Close</button>
+                      <!-- <apex:commandLink styleClass="btn btn-primary ProceedToLoanBtn brand-color" reRender="errorMessagePanel" oncomplete="callErrorMessage()" onclick="return checkForLoanCancelReason()" action="{!callLoanCancellationApplicationRequest}" value="Cancel Loan" /> -->
+                    <button type="button" class="btn btn-primary brand-color" onclick="checkForLoanCancelReason()">Cancel Loan</button>
+                </div>
+                </apex:form>
+              </div>
+            </div>
+        </div>
+
+        <apex:form >
+            <apex:outputPanel id="errorMessagePanel">
+                <apex:inputHidden value="{!errorMessageWrapper.errorInJSON}" id="hdnErrorMessage"  />
+            </apex:outputPanel>
+        </apex:form>
+
+
+        <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script> -->
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+        <apex:includeScript value="{!URLFOR($Resource.imageQuality)}"/>
+        <script>
+              const addLoanDisclaimer = new bootstrap.Modal('#addDisclaimer', {keyboard: false})
+            const filePreviewModal = new bootstrap.Modal('#filePreviewModal', {keyboard: false})
+            const loanCancelModal = new bootstrap.Modal('#loanCancelModal', {keyboard: false})
+
+            const MAX_FILE_SIZE = (+'{!$Label.Max_File_Size_Limit_In_MB}' * 1024 * 1024);
+            $(document).ready(function () { 
+                $('.maxAllowedSize').text('{!$Label.Max_File_Size_Limit_In_MB}');
+                console.log('STRRR')
+                if ($('.convert-date').text()) {
+                    $('.convert-date').text(convertDate($('.convert-date').text()));
+                }
+                let defaultTabToShow = $('[id$=step_1_button]');
+                activeTab(defaultTabToShow)
+                $('.stepbar-button').click(function(e) {
+                    activeTab(e);
+                })
+                async function isPdfPasswordProtected(file) {
+                    return new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+
+                        reader.onload = function (e) {
+                            const bytes = new Uint8Array(e.target.result);
+                            const text = new TextDecoder().decode(bytes);
+
+                            // Check if encryption dictionary exists
+                            if (text.includes("/Encrypt")) {
+                                resolve(true);   // PDF is encrypted
+                            } else {
+                                resolve(false);  // Not encrypted
+                            }
+                        };
+
+                        reader.onerror = function () {
+                            resolve(false);
+                        };
+
+                        // Read only first 2MB (enough to detect encryption)
+                        reader.readAsArrayBuffer(file.slice(0, 2 * 1024 * 1024));
+                    });
+                }
+                function validateImageResolution(file) {
+                    return new Promise((resolve) => {
+                        if (!file) return resolve(false);
+
+                        // 1️⃣ Validate file type
+                        const validImageTypes = ["image/jpeg", "image/jpg", "image/png"];
+                        if (!validImageTypes.includes(file.type)) {
+                            return resolve(true);   // invalid file type
+                        }
+
+                        // 2️⃣ Validate image resolution
+                        const img = new Image();
+
+                        img.onload = function () {
+                            const minWidth = 800;
+                            const minHeight = 1000;
+
+                            if (img.width < minWidth || img.height < minHeight) {
+                                return resolve(false);
+                            }
+
+                            return resolve(true);
+                        };
+
+                        img.onerror = () => resolve(false);
+
+                        const reader = new FileReader();
+                        reader.onload = (e) => (img.src = e.target.result);
+                        reader.readAsDataURL(file);
+                    });
+                }
+  
+                $('body').on('change','.fileUpload',async function() {
+                if ( $(this)[0].files.length > 0) {
+                        let filesUploaded = {};
+                        let files = [];
+                        for (var i = 0; i < event.target.files.length; i++) {
+                            let file = $(this)[0].files[i];
+                           const isResolutionValid = await validateImageResolution(file);
+                            
+                        //console.log('isSharp -->', isSharp);
+
+                        if (!isResolutionValid) {
+                            //console.log("Image resolution too low");
+                                Swal.fire({
+                                    icon: "error",
+                                    title: "Error",
+                                html: "Image resolution is too low.<br>Minimum required: 800 × 1000."
+                                });
+
+                                $(this).val('');
+                                return;
+
+                        } 
+
+
+
+                            if (file.type === "application/pdf") {
+                                const locked = await isPdfPasswordProtected(file);
+                                if (locked) {
+                                    //alert("This PDF is password protected!");
+
+                                    Swal.fire({
+                                        icon: "error",
+                                        title: "Error",
+                                        html: "This PDF is password-protected. Please upload a PDF without any password.",
+                                        confirmButtonText: "OK",
+                                customClass: {
+                                    confirmButton: "brand-color"
+                                }
+                                    });
+
+                                    $(this).val('');
+                                    return;
+                                }
+                            }
+                            const minSize = +$(this).attr('data-minsize');
+                            const maxsize = +$(this).attr('data-maxsize');
+                            if (file.size <= (minSize * 1024) || file.size >= (maxsize * 1024)) {
+                                // this.error = 'File size exceeds the limit';
+                                // this.showHtmlMessage('File size exceeds the limit', 'File size exceeds the limit', 'error');
+                                callSweetAlert("Error", 'File size should be between ' +formatSize(minSize, false)+ ' to ' +  formatSize(maxsize, true), 'error', true);
+                               // console.log('File size exceeds the limit');
+                                $(this).val('');
+                            } else {
+                                let reader = new FileReader();
+                                reader.onload = e => {
+                                    let base64 = 'base64,';
+                                    let content = reader.result.indexOf(base64) + base64.length;
+                                    let fileContents = reader.result.substring(content);
+                                    var extension = file.name.split('.');
+                                    const acceptedFormat =$(this).attr('data-acceptedFormat').split(';');
+                                    if (!acceptedFormat.includes('.' + extension[extension.length - 1].toLowerCase())) {
+                                        // this.error = 'Select file with valid extension';
+                                        // this.showHtmlMessage('Select file with valid extension', 'Select file with valid extension', 'error');
+                                        callSweetAlert("Error", 'Select file with valid extension - ' + JSON.stringify(acceptedFormat), 'error', true);
+                                        $(this).val('');
+                                    } else {
+                                        let fileData = { PathOnClient: file.name, Title: file.name, VersionData: fileContents };
+                                        filesUploaded[$(this).attr('data-docid')] = fileData;
+                                        documentType = $(this).attr('id').split('-').slice(0, -1).join(' ');
+                                        $('[id$=hdnUplodadedDocumentString]').val(JSON.stringify(filesUploaded))
+                                        $('#blah').attr('data-id', $(this).attr('data-docid'));
+                                        $('#blah').attr('src',reader.result);
+                                         $('#docName').html(documentType);
+                                        filePreviewModal.show()
+                                    }
+                                };
+                                reader.readAsDataURL(file);
+                            }
+                        }
+                    }
+
+                    const params = new URLSearchParams(window.location.search);
+
+                    if (params.get('nav') === 'ticket') {
+                        let btn = document.getElementById('ticketBtn');
+                        openMyTickets(btn, false); // Call your function
+                        params.delete('nav'); // Remove the parameter
+                        const newUrl = window.location.pathname + '?' + params.toString();
+                        history.replaceState({}, '', newUrl.endsWith('?') ? newUrl.slice(0, -1) : newUrl);
+                    }
+                });
+
+                $('body').on('click','.filePreviewModalClose',function() {
+                    let blahId = $('#blah').attr('data-id')
+                    $(`[data-docid="${blahId}"]`).val('');
+                    $('[id$=hdnUplodadedDocumentString]').val('');
+                })
+
+                $('body').on('click','.previewUploadedImage',function() {
+                    window.open($(this).attr('data-doc-preview'), '_blank');
+
+                })
+
+                    $('.sizeConverter').each(function() {
+                    let maxSize = +$(this).attr('data-size-max');
+                    let minSize = +$(this).attr('data-size-min');
+                    if (minSize === 0) {
+                        $(this).text('(Max Size - '+ formatSize(maxSize, true)+')');
+                    } else {
+                        $(this).text('(size between - ' + formatSize(minSize, false)+ ' to ' +  formatSize(maxSize, true)+')');
+                    }
+                })
+            })
+            function showDisclaimer(event) {
+                //console.log('showDisclaimer called');
+                addLoanDisclaimer.show();
+            }
+
+            $('[id$=showDisclaimer]').on('click', function () {
+                  showDisclaimer(); 
+            });
+
+            function showLoanCancellation(event) {
+               // console.log('showDisclaimer called');
+                loanCancelModal.show();
+            }
+
+            function checkForLoanCancelReason() {
+                let cancelReason = $( '[id$=loanCancellationReason]' ).val();
+                if (cancelReason && cancelReason.trim().length > 0) {
+                    callCheckForLoanCancelReason();
+                    showSpinner();
+                } else {
+                    callSweetAlert("Error", 'Please enter reason for loan cancellation', 'error', true);
+                }
+            }
+
+            function callErrorMessage() {
+                hideSpinner();
+                const jsonErrorMessage = JSON.parse($('[id$=hdnErrorMessage]').val() || '{}');
+               // console.log(jsonErrorMessage, 'jsonErrorMessage');
+                if (!jQuery.isEmptyObject(jsonErrorMessage)) {
+                    callSweetAlert(jsonErrorMessage.errorTitle, jsonErrorMessage.errorMessage, jsonErrorMessage.errorIcon, true, true);
+                    $('[id$=hdnErrorMessage]').val('');
+                }
+                loanCancelModal.hide();
+                window.location.reload();
+            }
+
+            $(document).ready(function () {
+           
+                $('.ProceedToLoanBtn').click(function() {
+                    $(this).attr("disabled", true);
+                });
+                
+                $('body').on('click', '.disclaimerBtn', function () {
+                    $('[id$=AddDisclaimer]').css("display", "none");
+                    
+                });
+            });
+
+            function openMyTickets(elem, action) {
+                let ticketsPanel = $('#TicketsApplicationPanel');
+                if (!ticketsPanel.hasClass('visually-hidden')) {
+                    ticketsPanel.addClass('visually-hidden');
+                    $('#FormApplicationPanel').removeClass('visually-hidden');
+                    elem.textContent = 'My Tickets';
+                } else {
+                    ticketsPanel.removeClass('visually-hidden');
+                    $('#FormApplicationPanel').addClass('visually-hidden');
+                    elem.textContent = 'Go To Dashboard';
+                    callTicketsApplicationPanel();
+                }
+                if(action) {
+                    // Perform action when true
+                showDropdown();
+                }
+            }
+
+            function formatSize(sizeInKB, includeFormat) {
+                const sizeInMB = sizeInKB / 1024;
+                if (sizeInMB > 1) {
+                    let format = includeFormat ?' MB' :'';
+                    return sizeInMB.toFixed(2) + format;
+                }
+                let format = includeFormat ?' KB' :'';
+                return sizeInKB.toFixed(2)  + format;
+            }
+
+            function convertDate(dateString) {
+                // Create a Date object
+                const date = new Date(dateString);
+                // Extract the month, date, and year
+                const month = date.toLocaleString('default', { month: 'long' });
+                const day = date.getDate();
+                const year = date.getFullYear();
+                return `${month} ${day}, ${year}`;
+            }
+
+            function redirectToApplication() {
+                redirectToApplicationFormPagePage();
+            }
+            function activeTab(e) {
+                $( '[id$=collapsible_toggler]' ).prop( "checked", false );
+                let selectElement = $(e.target).text().trim() ? $(e.target).text().trim() : $(e).text().trim();
+                $('.steps__collapsible-content').find('.step-change').each(function () {
+                    if ($(this).find('span').attr('title') === selectElement) {
+                        $(this).removeClass('step--inactive');
+                        $(this).removeClass('step--active');
+                        $(this).addClass('step--active');
+                        navigateToSelectedTab(e);
+                    } else {
+                        $(this).removeClass('step--inactive');
+                        $(this).removeClass('step--active');
+                        $(this).addClass('step--inactive');
+                    }
+                })
+                
+            }
+            function navigateToSelectedTab(event) {
+                let eventId = $(event.target).attr('id') ? $(event.target).attr('id') : $(event).attr('id');
+                $('.setup-content').each(function() {
+                    if($(this).hasClass(eventId)) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                })
+            }
+
+            function showSpinner() {
+                $('.spinner').show();
+            }
+            function hideSpinner() {
+                $('.spinner').hide();
+            }
+            
+            function uploadImage() {
+                $('.spinner').show();
+                callUploadImageToBackendForDocumentSection();
+            }
+
+            function closeModal() {
+                $('.spinner').hide();
+                // console.log('closeModal called ')
+                filePreviewModal.hide();
+                const jsonErrorMessage = JSON.parse($('[id$=hdnErrorMessage]').val() || '{}');
+               // console.log(jsonErrorMessage, 'jsonErrorMessage');
+                if (!jQuery.isEmptyObject(jsonErrorMessage)) {
+                    callSweetAlert(jsonErrorMessage.errorTitle, jsonErrorMessage.errorMessage, jsonErrorMessage.errorIcon, true, true);
+                    $('[id$=hdnErrorMessage]').val('');
+                }
+
+                $('[id$=hdnUplodadedDocumentString]').val('');
+                redirectToStep2('step_2_button')
+
+            }
+            function reuploadFile(index) {
+           // console.log(index)
+            $(`[data-index="${index}"]`).trigger('click')
+
+        }
+            function openPreviewForm() {
+                window.open('/ApplicationFormUMassPreview?id=' + '{!recordId}', '_blank');
+            }
+            function callSweetAlert(title, text, icon, allowOutsideClick) {
+                Swal.fire({
+                    title: title,
+                    text: text,
+                    icon: icon,
+                    allowOutsideClick: allowOutsideClick
+                });
+            }
+        </script>
+      </body>
+    </html>
+</apex:page>

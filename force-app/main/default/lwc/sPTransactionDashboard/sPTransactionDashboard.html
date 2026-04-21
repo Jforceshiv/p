@@ -1,0 +1,227 @@
+<!--
+  @description       : 
+  @author            : Hrithik Gupta
+  @group             : 
+  @last modified on  : 01-14-2025
+  @last modified by  : Hrithik Gupta
+-->
+<template>
+    <template if:true={isServiceProvider}>
+        <div class="demo-only" style="height:24rem">
+            <section role="alertdialog" tabindex="0" aria-labelledby="prompt-heading-id"
+                aria-describedby="prompt-message-wrapper"
+                class="slds-modal slds-fade-in-open slds-modal_prompt" aria-modal="true">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header slds-theme_shade slds-theme_alert-texture">
+                        <h2 class="slds-text-heading_medium" id="prompt-heading-id">Enter Password</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="prompt-message-wrapper">
+                        <div class="slds-p-horizontal_xx-large lgc-bg">
+                            <lightning-input type="password" label="Password" name="password"
+                                value={password} onchange={handleCodeChange} required></lightning-input>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer slds-theme_default">
+                        <button class="slds-button slds-button_neutral"
+                            onclick={validatePassword}>Submit</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+    </template>
+    <template if:false={isServiceProvider}>
+        <article class="slds-card">
+            <div class="slds-grid slds-wrap slds-p-bottom_small">
+                <div class="slds-col slds-size_1-of-1 ">
+                    <fieldset class="slds-form-element slds-form-element_compound">
+                        <div class="slds-form-element__control slds-m-top_large slds-m-left_large">
+                            <div class="slds-form-element__row slds-wrap">
+                                <div class="slds-size_1-of-1 slds-large-size_1-of-4 slds-medium-size_1-of-3">
+                                    <lightning-combobox name="serviceProvider" label="Serivce Provider " data-name="serviceProviderId" value={searchFilter.value} placeholder="Select Service Provider" options={sPOptions} onchange={handleChange} required ></lightning-combobox>
+                                </div>
+                                <div class="slds-size_1-of-1 slds-large-size_1-of-4 slds-medium-size_1-of-3">
+                                    <lightning-combobox name="school" label="School " data-name="schoolId" value={searchFilter.value} placeholder="Select School" options={schoolOptions} onchange={handleChange} required ></lightning-combobox>
+                                </div>
+                                <div class="slds-size_1-of-1 slds-large-size_1-of-4 slds-medium-size_1-of-3">
+                                    <lightning-combobox name="program" label="Program " data-name="programId" value={searchFilter.value} placeholder="Select Program" options={programOptions} onchange={handleChange} required ></lightning-combobox>
+                                </div>
+                            </div>
+                            <div class="slds-form-element__row slds-wrap">
+                                <div class="slds-size_1-of-2 slds-large-size_1-of-4 slds-medium-size_1-of-3">
+                                    <lightning-input type="month" label="From Date" name="from-month-year" data-name="fromMonthYear" value={searchFilter.fromMonthYear} onchange={handleChange} required ></lightning-input>
+                                </div>
+                                <div class="slds-size_1-of-2 slds-large-size_1-of-4 slds-medium-size_1-of-3">
+                                    <lightning-input type="month" label="To Date" name="to-month-year" data-name="toMonthYear" value={searchFilter.toMonthYear} onchange={handleChange} required ></lightning-input> 
+                                </div>
+                            </div>
+                            <div class="slds-form-element__row slds-wrap slds-m-top_small">
+                                <div class="slds-size_1-of-1 slds-large-size_1-of-8 slds-medium-size_1-of-7 slds-m-top_x-medium align-center_medium">
+                                    <!-- <lightning-button variant="brand" label="Generate Report" title="Generate Report" onclick={handleClick}></lightning-button> -->
+                                    <lightning-button variant="brand" label="Generate Report" title="Generate Report" onclick={handleClick}></lightning-button>
+                                </div>
+                                <div class="slds-size_1-of-1 slds-large-size_1-of-8 slds-medium-size_1-of-7 slds-m-top_x-medium align-center_medium">
+                                    <!-- <lightning-button variant="brand" label="Download Report" icon-name="utility:download" if:true={hasData} title="Download Report" onclick={generatePdf}></lightning-button> -->
+                                    <lightning-button variant="brand" label="Download Report" icon-name="utility:download" if:true={hasData} title="Download Report" onclick={generateReport}></lightning-button>
+                                </div>
+                                <template if:true={isCSVVisble}>
+                                    <div class="slds-size_1-of-1 slds-large-size_1-of-8 slds-medium-size_1-of-7 slds-m-top_x-medium align-center_medium">
+                                        <lightning-button variant="brand" label="Export CSV" icon-name="utility:download" if:true={hasData} title="Export CSV" onclick={handleExport}></lightning-button>
+                                    </div>
+                                </template>
+                                
+                            </div>    
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <template if:true={hasData} >
+                <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title="Service Provider">Service Provider</div>
+                              </th>
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="Date">Date</div>
+                          </th>
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="Date">Month</div>
+                          </th>
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="Date">Year</div>
+                          </th>
+                          
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="Narration">Narration</div>
+                          </th>
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="Application Confirmation Number">Application Confirmation Number</div>
+                          </th>
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="School">School</div>
+                          </th>
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="Program">Program</div>
+                          </th>
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="Transaction Type">Transaction Type</div>
+                          </th>
+                          <th>
+                            <div class="slds-truncate" title="Transaction Type">Actual Amount</div>
+                          </th>
+                          <th>
+                            <div class="slds-truncate" title="Transaction Type">Product Amount</div>
+                          </th>
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="Commission Percentage">Commission %</div>
+                          </th>
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="Credit Amount">Credit Amount</div>
+                          </th>
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="Debit Amount">Debit Amount</div>
+                          </th>
+                          <th class="" scope="col">
+                            <div class="slds-truncate" title="Closing Balance">Closing Balance</div>
+                          </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={paymentRecords} for:item="records">
+                            <tr class="slds-hint-parent" key={records.key}>
+                                <th data-label="Service Provider" >
+                                    <div class="slds-truncate" title={records.value.SP_Payment_Share__r.Service_Provider__r.Name}>
+                                        {records.value.SP_Payment_Share__r.Service_Provider__r.Name}
+                                    </div>
+                                </th>
+                                <th data-label="Date" >
+                                    <div class="slds-truncate" title={records.date}>
+                                        {records.date}
+                                    </div>
+                                </th>
+                                <th data-label="Month" >
+                                    <div class="slds-truncate" title={records.value.SP_Payment_Share__r.Payment_Month__c}>
+                                        {records.value.SP_Payment_Share__r.Payment_Month__c}
+                                    </div>
+                                </th>
+                                <th data-label="Year" >
+                                    <div class="slds-truncate" title={records.value.SP_Payment_Share__r.Payment_Year__c}>
+                                        {records.value.SP_Payment_Share__r.Payment_Year__c}
+                                    </div>
+                                </th>
+                                <td data-label="Narration">
+                                    <div class="slds-truncate" title={records.value.Narration__c}>
+                                        <a href={records.url} target="_blank">{records.value.Narration__c}</a></div>
+                                </td>
+                                <td data-label="Student Number">
+                                    <div class="slds-truncate" title={records.value.Account__r.Application_Confirmation_Number__c}>
+                                        {records.value.Account__r.Application_Confirmation_Number__c}</div>
+                                </td>
+                                <td data-label="School">
+                                    <div class="slds-truncate" title={records.value.Account__r.School__r.Name}>
+                                        {records.value.Account__r.School__r.Name}</div>
+                                </td>
+                                <td data-label="Program">
+                                    <div class="slds-truncate" title={records.value.Account__r.Program__r.Name}>
+                                        {records.value.Account__r.Program__r.Name}</div>
+                                </td>
+                                <td data-label="Category">
+                                    <div class="slds-truncate" title={records.value.Transaction_Type__c}>
+                                        {records.value.Transaction_Type__c}</div>
+                                </td>
+                                <td data-label="Actual Amount">
+                                    <div class="slds-truncate" title={records.value.Actual_Amount__c}>
+                                        {records.value.Actual_Amount__c}</div>
+                                </td>
+                                <td data-label="Product Amount">
+                                    <div class="slds-truncate" title={records.value.Product_Amount__c}>
+                                        {records.value.Product_Amount__c}</div>
+                                </td>
+                                <td data-label="Category" style="text-align: center;">
+                                    <div class="slds-truncate" title={records.value.Commission_Percentage__c}>
+                                        {records.value.Commission_Percentage__c}</div>
+                                </td>
+                                <td data-label="Credit Amount">
+                                    <div class="slds-truncate" title={records.credit}>
+                                        {records.credit}</div>
+                                </td>
+                                <td data-label="Debit Amount">
+                                    <div class="slds-truncate" title={records.debit}>
+                                        {records.debit}</div>
+                                </td>
+                                <th data-label="Closing Balance">
+                                    <div class="slds-truncate" title={records.balance}>
+                                        {records.balance}</div>
+                                </th>
+                            </tr>
+                        </template>
+                    </tbody>
+                    <thead>
+                        <tr class="slds-line-height_reset">
+                            <th class="" colspan="11">
+                                <div class="slds-truncate" title=""></div>
+                            </th>
+                            <th class="" style="text-align: center;">
+                                <div class="slds-truncate" title="Total"><b>Total</b></div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title={totalCredit}>{totalCredit}</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title={totalDebit}>{totalDebit}</div>
+                            </th>
+                            <th class="" scope="col">
+                                <div class="slds-truncate" title=""></div>
+                            </th>
+                            
+                        </tr>
+                    </thead>
+                </table>
+            </template>
+        </article>
+    </template>
+    
+    
+    
+</template>

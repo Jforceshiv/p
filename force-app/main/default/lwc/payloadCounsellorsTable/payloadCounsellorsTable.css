@@ -1,0 +1,50 @@
+/* ── Mobile cards: shown only on small screens ── */
+.mobile-cards {
+    display: none;
+}
+
+.counsellor-card {
+    border-radius: 0.5rem;
+    background-color: var(--lwc-colorBackgroundAlt, #f3f3f3);
+    padding: 0.75rem 1rem;
+}
+
+.field-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--lwc-colorTextLabel, #3e3e3c);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.15rem;
+}
+
+.field-value {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--lwc-colorTextDefault, #080707);
+    word-break: break-word;
+}
+
+.record-link {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--lwc-colorTextLink, #0176d3);
+    font-weight: 500;
+    word-break: break-word;
+    text-decoration: none;
+}
+
+.record-link:hover {
+    text-decoration: underline;
+}
+
+/* ── Breakpoint: swap table ↔ cards at 480px ── */
+@media (max-width: 480px) {
+    .desktop-table {
+        display: none;
+    }
+    .mobile-cards {
+        display: block;
+    }
+}

@@ -1,0 +1,335 @@
+<!--
+  @description       : Counselor Verification Page
+  @author            : @BK
+  @last modified on  : 03-17-2026
+-->
+
+<apex:page controller="VerifyProgramAdvisorController"
+    showHeader="false"
+    sidebar="false"
+    standardStylesheets="false"
+    applyBodyTag="false"
+    cache="false">
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Program Advisor Verification</title>
+
+    <!-- Bootstrap 5 -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"/>
+
+    <style>
+        /* ================= THEME ================= */
+        :root {
+            --theme-color: {!school.Brand_Color__c};
+        }
+
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            background-color: #f2f2f2;
+            color: #58585a;
+            margin: 0;
+        }
+
+        /* ================= HEADER ================= */
+        .main-header-wrapper {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .main-header {
+            height: 72px;
+            display: flex;
+            align-items: center;
+        }
+
+        .main-header .container {
+            max-width: 1140px;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .logo-wrapper img {
+            height: 44px;
+            width: auto;
+            display: block;
+        }
+
+        /* ================= PAGE LAYOUT ================= */
+        .page-container {
+            max-width: 1140px;
+            margin: 40px auto;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        /* ================= CARD ================= */
+        .card {
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+
+        .card-header-custom {
+            background: linear-gradient(
+                135deg,
+                var(--theme-color),
+                #00000022
+            );
+            color: #ffffff;
+            padding: 18px 24px;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* ================= CONTENT ================= */
+        .profile-img {
+            width: 100%;
+            max-width: 150px;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+
+        .info-box {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 16px;
+            border-left: 5px solid var(--theme-color);
+        }
+
+        .badge-verified {
+            display: inline-block;
+            background-color: #2e7d32;
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .badge-verified-inactive {
+            display: inline-block;
+            background-color: #6c757d;
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .note-title {
+            color: var(--theme-color);
+            font-weight: 700;
+        }
+
+        /* ================= NOT FOUND ================= */
+        .not-found {
+            text-align: center;
+        }
+
+        .not-found-title {
+            color: var(--theme-color);
+            font-weight: 700;
+            font-size: 22px;
+        }
+        /**/
+        .verify-button{
+            background-color: var(--theme-color);
+            color: #ffffff;
+            border-radius: 20px;
+            font-weight:600;
+            font-size: 1rem;
+            padding-inline: 20px;
+        }
+    </style>
+
+
+</head>
+
+<body>
+
+<apex:form id="myForm">
+
+<!-- ================= HEADER ================= -->
+<section class="w-100 main-header-wrapper">
+    <header class="main-header">
+        <div class="container">
+            <a class="logo-wrapper" href="/">
+                <img
+                    src="{!school.Logo__c}"
+                    alt="University Logo"/>
+            </a>
+        </div>
+    </header>
+</section>
+
+<!-- ================= CONTENT ================= -->
+<div class="page-container">
+<apex:inputHidden id="mobileNumberVal" value="{!mobileNumber}"></apex:inputHidden>
+<apex:actionFunction name="checkMobileNumExist"
+                     action="{!getCPProfile}"
+                     >
+</apex:actionFunction>
+    
+    <div class="card" >
+
+        <!-- Card Header -->
+        <div class="card-header-custom">
+             Program Advisor Verification
+        </div>
+
+        <div class="p-4">
+
+            <p class="mb-4">
+                To ensure a safe, transparent, and trustworthy admission experience, we encourage all applicants to verify if the Program Advisor who has contacted you is an authorized and verified representative of our University. 
+            </p>
+        <apex:outputPanel rendered="{!NOT(isExists)}">
+            <div style="width: 50%; ">
+
+    
+
+    <!-- Body -->
+   
+        <div class="mb-3">
+            <label for="mobileNumber" class="form-label fw-semibold">
+                Please enter the Program Advisor mobile number for verification. 
+                <span class="text-danger">*</span>
+            </label>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    class="form-control"
+                    id="mobileNumber"
+                    data-label="Mobile Number"
+                    placeholder="Enter Mobile Number"
+                    onblur="mobileNumberChange()"
+                />
+
+                <button
+                    class="verify-button"
+                    type="button"
+                    onclick="checkMobileNumeberCorrect()">
+                    Verify 
+                </button>
+            </div>
+        </div>
+    </div>
+   </apex:outputPanel>
+
+            <!-- ===== COUNSELLOR FOUND ===== -->
+            <apex:outputPanel rendered="{!And(showResult,isExists)}">
+                <div class="row align-items-center info-box mb-4">
+                    <div class="col-md-4 text-center mb-3 mb-md-0">
+                        <img
+                            src="{!URLFOR($Resource.CPVerificationImages, 'CPVerificationImages/Verified.png')}"
+                            class="profile-img"
+                            alt="Counselor"/>
+                    </div>
+
+                    <div class="col-md-8">
+
+                        <p>The Program Advisor <span class="note-title mb-2">{!counselorName}</span>, is verified and authorized by <span class="note-title mb-2">{!universityName}</span> to provide counselling for the offered online degree programs.</p>
+
+                        <apex:outputPanel >
+                            <span class="badge-verified">
+                                ✔ Verified
+                            </span>
+                        </apex:outputPanel>
+                         <apex:outputPanel rendered="{!NOT(isActive)}">
+                            <span class="badge-verified-inactive">
+                                ❌ Verified but Inactive Program Advisor
+                            </span>
+                        </apex:outputPanel>
+                    </div>
+                </div>
+            </apex:outputPanel>
+
+            <!-- ===== COUNSELLOR NOT FOUND ===== -->
+            <apex:outputPanel rendered="{!And(showResult,NOT(isExists))}">
+                <div class="not-found">
+                    <img
+                        src="{!URLFOR($Resource.CPVerificationImages, 'CPVerificationImages/UnVerified.png')}"
+                        class="profile-img"
+                        alt="No Record"/>
+                    <p class="not-found-title">Program Advisor Not Found!</p>
+                    <p>
+                        Sorry, we could not find a verified Program Advisor with the details provided.
+                    </p>
+                </div>
+            </apex:outputPanel>
+
+            <!-- ===== NOTE ===== -->
+            <div>
+                <p>Your trust is important to us, and this verification step ensures you always interact with genuine University representatives only.</p>
+                <p class="note-title mb-2">If the Program Advisor is not verified, we strongly recommend that you:</p>
+                <ul>
+                    <li>
+                        Do not share any personal documents or make any payments.
+                    </li>
+                    <li>
+                        Report the case immediately to our support team by raising a new ticket via My Tickets page from your application portal.
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</apex:form>
+<script>
+    function mobileNumberChange() {
+        const mobileNumber = document.getElementById('mobileNumber').value;
+        const mobileNumberVal = document.getElementById('{!$Component.myForm.mobileNumberVal}');
+
+        if (mobileNumberVal) {
+            mobileNumberVal.value = mobileNumber;
+        }
+
+        //console.log('mobileNumber ---> ' + mobileNumber);
+        //console.log('mobileNumberVal---->'+mobileNumberVal.value)
+    }
+   function checkMobileNumeberCorrect() {
+    const mobileNumber = document.getElementById('mobileNumber').value;
+    const regexToCheckMobileNumber = /^\d{10}$/;
+    //const url = new URL(window.location.href);
+
+    //url.searchParams.delete('mobileNumber');
+    //url.searchParams.set('mobileNumber', mobileNumber);
+
+    if (regexToCheckMobileNumber.test(mobileNumber)) {
+        // ✅ Valid
+        checkMobileNumExist();
+        // setTimeout(() => {
+        //     window.location.href = url.href; // ✅ redirect after 1 second
+        // }, 1000);
+
+    } else {
+        // ❌ Invalid
+        document.getElementById('mobileNumber').value = ''; // ✅ clear input correctly
+        Swal.fire({
+            title: "Error!",
+            text: "Mobile number must be 10 digits!",
+            icon: "error",
+            timer: 3000,
+            showConfirmButton: false
+        });
+    }
+    
+}
+</script>
+</body>
+</html>
+
+</apex:page>

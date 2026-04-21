@@ -1,0 +1,514 @@
+<!--
+  @description       : 
+  @author            : @BK
+  @group             : 
+  @last modified on  : 11-06-2025
+  @last modified by  : @BK
+-->
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false" cache="false" docType="html-5.0" applyBodyTag="false" applyHtmlTag="false" controller="ApplicationRefundController">
+    <html>
+        <head>
+            <meta charset="utf-8"></meta>
+            <meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+            <title>Refund Form</title>
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></link>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <link rel="icon" href="{!URLFOR($Resource.School_Images, objSchool.Favicon_Name__c)}" type="image/x-icon"/>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" />
+            <apex:stylesheet value="{!$Resource.FormCustomCss}"/>
+            <style>
+                .btn-color {
+                    background-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-border-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-hover-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-hover-bg: #fff;
+                    --bs-btn-hover-border-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-active-bg: {!objSchool.Brand_Color__c};
+                    --bs-btn-active-border-color: {!objSchool.Brand_Color__c};
+                    --bs-btn-disabled-bg: {!objSchool.Brand_Color__c};
+                    --bs-btn-disabled-border-color: {!objSchool.Brand_Color__c};
+                }
+
+                .bodycss {
+                    color: #333 !important;
+                    font-family: roboto, arial, sans-serif !important;
+                }
+
+                .brand-color {
+                    background-color: {!objSchool.Brand_Color__c};
+                    border-color: {!objSchool.Brand_Color__c};
+                    box-shadow: none;
+                    color: #fff;
+                    --bs-btn-hover-color: black;
+                    --bs-btn-hover-bg: white;
+                }
+            
+                .spinner-color-brand {
+                    color: {!objSchool.Brand_Color__c} !important;
+                }
+
+                .title-header {
+                    font-size: 1.5rem;
+                    font-weight: 400;
+                    line-height: 1.4;
+                }
+
+                .signature-line {
+                    border-top: 1px solid black;
+                    width: 100%;
+                    margin-top: 40px;
+                }
+
+                .form-label-bold {
+                    font-weight: bold;
+                }
+
+                .section-header {
+                    text-align: center;
+                    font-weight: bold;
+                    text-decoration: underline;
+                    margin: 20px 0;
+                }
+
+                .form-control-plaintext {
+                    border-bottom: 1px solid #000;
+                }
+            </style>
+        </head>
+        <body class="signed-in bodycss" >
+            <div class="spinner" style="display:none">
+                <div class="d-flex justify-content-center spinner-center spinner-color-brand">
+                    <div class="spinner-grow" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <section class="w-100 ">
+                <header class="main-header">
+                    <div class="container main-header__inner d-flex align-items-center">
+                        <a class="h-100 d-flex flex-column justify-content-center" href="/">
+                            <img draggable="false" class="main-header__logo university-logo vellore-institute-of-technology" loading="lazy" src="{!objSchool.Logo__c}" />
+                        </a>
+                        <div class="d-flex align-items-center">
+                        </div>
+                    </div>
+                </header>
+            </section>
+            
+            <apex:form >
+                <div class="container mt-4">
+                    <div class="row">
+                        <div class="col align-self-center">
+                            <h1 class="title-header">Refund Form</h1>
+                        </div>
+                    </div>
+
+                    <table class="table table-bordered">
+                        <thead>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Registration / Student Number</td>
+                                <td>{!refundDetails.refNumber}</td>
+                            </tr>
+                            <tr>
+                                <td>Student Name</td>
+                                <td>{!refundDetails.studentName}</td>
+                            </tr>
+                            <tr>
+                                <td>Refund amount to be transferred to</td>
+                                <td>NEFT</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <span class="hiddenField-Section">
+                        <apex:inputHidden value="{!neftDetails.cancelChequeDocument}" id="hdnCancelChequeDocument" html-class="hdnCancelChequeDocument" />
+                        <apex:inputHidden value="{!neftDetails.bankBranch}" id="hdnBankBranch" html-class="hdnBankBranch" />
+                        <apex:inputHidden value="{!neftDetails.nameOfTheBank}" id="hdnNameOfTheBank" html-class="hdnNameOfTheBank" />
+                        <apex:inputHidden value="{!neftDetails.mICRCode}" id="hdnMICRCode" html-class="hdnMICRCode" />
+                    </span>
+
+                    <apex:outputPanel styleClass="row mb-3 g-3 text-center" id="RefundFormPanel" layout="block">
+                        <div class="col-12 align-self-center">
+                            <h2 class="sub-title">NEFT Details</h2>
+                        </div>
+                        <apex:outputPanel styleClass="col-6" layout="block" rendered="{!refundDetails.checkRefundStatus}" >
+                            <apex:inputSecret styleClass="form-control numberonly neftValue"  id="AccountNumberEdit" html-placeholder="Account Number"
+                            value="{!neftDetails.accountNumber}" onchange="validateNEFTForm()" />
+                        </apex:outputPanel>
+                        <div class="col-6">
+                            <apex:inputText styleClass="form-control {!IF(refundDetails.checkRefundStatus, 'is-invalid', '')} numberonly neftValue" onkeyup="accountNumberValidation(); validateNEFTForm();"
+                            id="AccountNumberConfirmEdit" html-placeholder="Account Number Confirm" value="{!neftDetails.accountNumberConfirm}" />
+                            <div class="invalid-feedback">
+                                Account Number does not match with Account Number Confirm
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <apex:inputText styleClass="form-control neftValue" id="NameOfAccountHolderEdit" onfocus="validateNEFTForm()" onblur="validateNEFTForm()" onkeypress="validateNEFTForm()" onkeydown="validateNEFTForm()" 
+                            html-placeholder="Name Of Account Holder" value="{!neftDetails.nameOfAccountHolder}"/>
+                        </div>
+                        <div class="col-6">
+                            <apex:inputText styleClass="form-control neftValue" id="IFSCCodeEdit" onkeypress="validateNEFTForm()" onblur="getBankDetails()" onkeydown="validateNEFTForm()" onchange="validateNEFTForm()"
+                                html-placeholder="IFSC Code" value="{!neftDetails.iFSCCode}"/>
+                        </div>
+                        <div class="col-6">
+                            <apex:inputText styleClass="form-control neftValue" html-readOnly="true" disabled="true" id="BankBranchEdit" html-placeholder="Bank Branch"
+                            value="{!neftDetails.bankBranch}"/>
+                        </div>
+                        <div class="col-6">
+                            <apex:selectList id="TypeOfRelationshipEdit" value="{!neftDetails.typeOfRelationship}" onchange="validateNEFTForm()" size="1" styleClass="form-select show-tick custom-select neftValue" >
+                                <apex:selectOption itemLabel="Type Of Relationship" itemValue="" />
+                                <apex:selectOption itemLabel="Self" itemValue="Self" />
+                                <apex:selectOption itemLabel="Parent (Father/Mother)" itemValue="Parent (Father/Mother)" />
+                                <apex:selectOption itemLabel="Spouse" itemValue="Spouse" />
+                            </apex:selectList>
+                        </div>
+                        <div class="col-6">
+                            <apex:selectList id="TypeOfAccountEdit" value="{!neftDetails.typeOfAccount}" onchange="validateNEFTForm()" size="1" styleClass="form-select show-tick custom-select neftValue" >
+                                <apex:selectOption itemLabel="Type Of Account" itemValue="" />
+                                <apex:selectOption itemLabel="Current" itemValue="Current" />
+                                <apex:selectOption itemLabel="Savings" itemValue="Savings" />
+                            </apex:selectList>
+                        </div>
+                        <div class="col-6">
+                            <apex:inputText styleClass="form-control neftValue" html-readOnly="true" disabled="true" id="NameOfTheBankEdit" html-placeholder="Name of the Bank"
+                            value="{!neftDetails.nameOfTheBank}"/>
+                        </div>
+                        <div class="col-6">
+                            <apex:inputText styleClass="form-control neftValue" html-readOnly="true" disabled="true" id="MICRCodeEdit" html-placeholder="MICR Code" value="{!neftDetails.mICRCode}"/>
+                        </div>
+                        <div class="col-6">
+                            <label for="formFile" class="form-label">Upload Cancel Cheque.</label>
+                            <input onchange="validateSize(this); validateNEFTForm()" type="file" id="cancelCheque" Class="form-control file" accept=".png,.jpg,.jpeg" />
+                            <ul class="pt-2 float-start">
+                                <li>Maximum file size allowed is 1 Mb.</li>
+                                <li>File Format allowed is png,jpg,jpeg.</li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <img id="img_url" src="{!neftDetails.cancelChequeDocument}" class="img-fluid" alt="Cancelled Cheque Preview" />
+                        </div>
+                        <apex:outputPanel styleClass="col-12" layout="block" rendered="{!refundDetails.checkRefundStatus}" id="SubmitButtonPanel">
+                            <button type="button" class="btn btn-primary btn-color" disabled="true" id="saveNEFT" onclick="saveNEFTDetails(); return false;">Submit form</button>
+                        </apex:outputPanel>
+                        <apex:outputPanel styleClass="col-12" layout="block" rendered="{!!refundDetails.checkRefundStatus}">
+                            <p>Refund Form has been submitted successfully.</p>
+                        </apex:outputPanel>
+                        <apex:outputPanel id="messagePanel" >
+                            <input type="hidden" id="hdnMessage" value="{!errorMessage}" />
+                        </apex:outputPanel>
+                    </apex:outputPanel>
+                </div>
+                
+                <!-- NEFT Details Form -->
+                <apex:actionFunction name="updateNEFTDetails" action="{!updateNEFTDetails}" rerender="RefundFormPanel" oncomplete="checkMessage();" />
+            </apex:form>
+
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+            <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+            <script src="../../soap/ajax/62.0/connection.js" type="text/javascript"></script>
+            <script src="../../soap/ajax/62.0/apex.js" type="text/javascript"></script>
+
+            <script>
+                const refNumber = '{!JSENCODE(refundDetails.refNumber)}';
+                const folderName = '{!JSENCODE(objSchool.Folder_Name__c)}';
+                let attachment = '';
+
+                function getBankDetails() {
+                    fetch('https://ifsc.razorpay.com/' + $('[id$=IFSCCodeEdit]').val())
+                        .then(response => {
+                            if (!response.ok) {
+                                // Handle HTTP error (like 404)
+                                throw new Error(`HTTP error! Status: ${response.status}`);
+                            }
+                            return response.json();
+                        })
+                        .then(data => {
+                            if (data.error) {
+                                throw new Error(data.error);
+                            }
+                            $('[id$=NameOfTheBankEdit]').val(data.BANK);
+                            $('[id$=BankBranchEdit]').val(data.BRANCH);
+                            $('[id$=MICRCodeEdit]').val(data.MICR);
+                            validateNEFTForm();
+                        })
+                        .catch(error => {
+                            console.error('Error fetching bank details:', error);
+                            $('[id$=NameOfTheBankEdit]').val('');
+                            $('[id$=BankBranchEdit]').val('');
+                            $('[id$=MICRCodeEdit]').val('');
+                            $("[id$='saveNEFT']").prop('disabled', true);
+                        });
+                }
+
+                function accountNumberValidation() {
+                    let pattern = /^\d+$/;
+                    let accountNumber = $('[id$=AccountNumberEdit]').val().trim();
+                    let accountNumberConfirm = $('[id$=AccountNumberConfirmEdit]').val().trim();
+                    let accountNumberOnlyNumber = pattern.test(accountNumber);
+                    let accountNumberConfirmOnlyNumber = pattern.test(accountNumberConfirm);
+                    if (
+                        accountNumber === accountNumberConfirm &&
+                        accountNumber.length > 2 &&
+                        accountNumberOnlyNumber &&
+                        accountNumberConfirmOnlyNumber
+                    ) {
+                        $('[id$=AccountNumberConfirmEdit]').removeClass('is-invalid');
+                        return true;
+                    } else {
+                        $('[id$=AccountNumberConfirmEdit]').addClass('is-invalid');
+                        return false;
+                    }
+                }
+
+                async function saveNEFTDetails() {
+                    if (validateNEFTForm()) {
+                        $('.spinner').show();
+                        if ($('[id$=hdnCancelChequeDocument]').val().length === 0 && $('#cancelCheque').get(0).files.length > 0) {
+              
+                            let uploadPromise = await uploadAttachment('cancelCheque'); // Upload Cancelled Cheque
+                            if (uploadPromise) {
+                                // console.log('hdnCancelChequeDocument', $('[id$=hdnCancelChequeDocument]').val()); -->
+                                updateNEFTDetails();
+                            }
+                        } else {
+                            updateNEFTDetails();
+                        }
+                    }
+                }
+
+                function validateNEFTForm() {
+                    let selOption = $('[id$=TypeOfAccountEdit]').val();
+                    let selOptionRelation = $('[id$=TypeOfRelationshipEdit]').val();
+                    if(accountNumberValidation() 
+                        && (selOption === 'Current' || selOption === 'Savings') 
+                        && (selOptionRelation === 'Self' || selOptionRelation === 'Parent (Father/Mother)' || selOptionRelation === 'Spouse' )
+                        && $('[id$=NameOfAccountHolderEdit]').val().length > 0 
+                        && $('[id$=IFSCCodeEdit]').val().length > 2 
+                        && $('[id$=AccountNumberEdit]').val().length > 2 
+                        && $('[id$=NameOfTheBankEdit]').val().length > 2 
+                        && $('[id$=MICRCodeEdit]').val().length > 2
+                        && ($('#cancelCheque').get(0).files.length != 0 || $('[id$=hdnCancelChequeDocument]').val().length > 0)
+                        && $('[id$=BankBranchEdit]').val().length > 2) 
+                    {
+                        $("[id$=hdnBankBranch]").val($('[id$=BankBranchEdit]').val());
+                        $("[id$=hdnNameOfTheBank]").val($('[id$=NameOfTheBankEdit]').val());
+                        $("[id$=hdnMICRCode]").val($('[id$=MICRCodeEdit]').val());
+                        $("[id$='saveNEFT']").removeAttr('disabled');
+                        return true;
+                    } else {
+                        $("[id$='saveNEFT']").prop('disabled', true);
+                        return false;
+                    }
+                }
+
+                function validateSize(profileimage) {
+                    $('#overlay').show();
+                    const maxFileSize = 1048576; // 1 MB in bytes
+
+                    // Clear preview if cancel cheque is being uploaded
+                    if (profileimage.id === 'cancelCheque') {
+                        $('[id$=img_url]').attr('src', '');
+                    }
+
+                    const file = profileimage.files[0];
+                    if (!file || !previewFile(profileimage)) {
+                        $('#overlay').hide();
+                        attachment = '';
+                        return;
+                    }
+
+                    if (file.size > maxFileSize) {
+                        $('#overlay').hide();
+                        Swal.fire('Invalid File', 'File size exceeds 1 MB', 'error');
+                        attachment = '';
+                        return;
+                    }
+
+                    attachmentName = file.name;
+                    const fileReader = new FileReader();
+
+                    fileReader.onloadend = function(e) {
+                        try {
+                            attachment = window.btoa(this.result); // Base64 encode
+                            positionIndex = 0;
+                            fileSize = attachment.length;
+                            doneUploading = false;
+                            // Optionally, call uploadAttachment or other logic here
+                        } catch (err) {
+                            Swal.fire('Error', 'Error encoding file. Please try again.', 'error');
+                            attachment = '';
+                        }
+                        $('#overlay').hide();
+                    };
+
+                    fileReader.onerror = function() {
+                        $('#overlay').hide();
+                        Swal.fire('Invalid File', 'There was an error reading the file. Please try again.', 'error');
+                        attachment = '';
+                    };
+
+                    fileReader.onabort = function() {
+                        $('#overlay').hide();
+                        Swal.fire('Invalid File', 'File reading was aborted. Please try again.', 'error');
+                        attachment = '';
+                    };
+
+                    fileReader.readAsBinaryString(file);
+                }
+
+                function previewFile(file) {
+                    const validFileExtensions = [".jpg", ".jpeg", ".png"];
+                    if (!file.files || !file.files[0]) {
+                        return false;
+                    }
+                    const uploadedFile = file.files[0];
+                    const fileName = uploadedFile.name || file.value;
+                    const fileSizeMB = uploadedFile.size / (1024 * 1024);
+
+                    // Validate extension
+                    const isValidExtension = validFileExtensions.some(ext =>
+                        fileName.toLowerCase().endsWith(ext)
+                    );
+                    if (!isValidExtension) {
+                        Swal.fire('Invalid File Format', 'Allowed extensions: ' + validFileExtensions.join(", "), 'error');
+                        $(file).val('');
+                        return false;
+                    }
+
+                    // Validate size (limit: 1 MB)
+                    if (fileSizeMB > 1) {
+                        Swal.fire('Invalid File', 'File size exceeds 1 MB.', 'error');
+                        $(file).val('');
+                        return false;
+                    }
+
+                    // Preview image
+                    const url = URL.createObjectURL(uploadedFile);
+                    if (file.id === 'file') {
+                        $('[id$=blah]').attr('src', url);
+                    } else if (file.id === 'cancelCheque') {
+                        $('[id$=img_url]').attr('src', url);
+                    }
+                    return true;
+                }
+
+                async function uploadAttachment(fieldId) {
+                    if (attachment) {
+                        let attachmentBody = "";
+                        let chunkSize = 950000; // Maximum Javascript Remoting message size is 1,000,000 characters
+                        if (fileSize <= positionIndex + chunkSize) {
+                            attachmentBody = attachment.substring(positionIndex);
+                            doneUploading = true;
+                        } else {
+                            attachmentBody = attachment.substring(positionIndex, positionIndex + chunkSize);
+                        }
+                        attachmentName = generateFileName(attachmentName);
+                        let fileUpload = {
+                            versionData: attachmentBody,
+                            title: attachmentName,
+                            folderName: folderName
+                        }
+
+                        let Result = await sforce.apex.execute("DocumentUploadHelper", "uploadFile", { filesUploaded: JSON.stringify(fileUpload) });
+                        if (Result.length > 0) {
+                            let objResult = Result[0];
+                            if (objResult) {
+                                $('#overlay').hide();
+                                if (fieldId == 'cancelCheque') {
+                                    $('[id$=hdnCancelChequeDocument]').val(encodeURI(objResult));
+                                    Swal.fire('Success', 'Cancelled Cheque uploaded successfully.', 'success');
+                                } else if (fieldId == 'file') {
+                                    $('.signatureImage').val(encodeURI(objResult));
+                                    // saveStudentSignatureHandler();
+                                    // Swal.fire('Success', 'Signature uploaded successfully.', 'success');
+                                }
+                                return true;
+                            } else {
+                                $('#overlay').hide();
+                                Swal.fire('Error', 'Invalid Details, Internal error occurred. Kindly try again later.', 'error');
+                                return false;
+                            }
+                        } else {
+                            $('#overlay').hide();
+                            Swal.fire('Error', 'File upload failed. Please try again.', 'error');
+                            return false;
+                        }
+                    } else {
+                        $('#overlay').hide();
+                        Swal.fire('Error', 'No attachment found to upload.', 'error');
+                        return false;
+                    }
+                }
+
+                function checkMessage() {
+                    $('.spinner').hide();
+                    let message = $('#hdnMessage').val();
+                    if (message) {
+                        Swal.fire({
+                            title: 'Error',
+                            text: message,
+                            icon: 'error',
+                            confirmButtonText: 'OK'
+                        });
+                    } else {
+                        Swal.fire({
+                            title: 'Success',
+                            text: 'Refund request submitted successfully.',
+                            icon: 'success',
+                            confirmButtonText: 'OK'
+                        });
+                    }
+                }
+
+                function generateFileName(filename) {
+                    if(filename) {
+                        var fileExtension = '.' + filename.split('.').pop();
+                        var result = '';
+                        var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+                        var charactersLength = characters.length;
+                        for ( var i = 0; i < 7; i++ ) {
+                            result += characters.charAt(Math.floor(Math.random() * charactersLength));
+                        }
+                        return `${refNumber}_${result}${fileExtension.toLowerCase()}`;
+                    } else{
+                        return null;
+                    }
+                }
+
+                // Show/hide "Other Reason" input based on selected reason using jQuery
+                $(document).on('change', '[id$=reasonForRefund]', function() {
+                    let $reasonSelect = $(this);
+                    let $otherReason = $('[id$=otherReason]');
+                    if ($otherReason.length === 0) return;
+                    if ($reasonSelect.val() === 'Other') {
+                        $otherReason.show().addClass('notnull').attr('required', 'true');
+                    } else {
+                        $otherReason.hide().removeClass('notnull').removeAttr('required').val('');
+                    }
+                });
+
+                // Handle radio button change for refund transfer type
+                $(document).on('change', 'input[type=radio][name=transferType]', function() {
+                    // Set the hidden input or apex field for Refund_Method__c if present
+                    let selectedValue = this.value;
+                    // If you have an apex:inputField for Refund_Method__c, set its value
+                    $('[id$=Refund_Method]').val(selectedValue).change();
+
+                    // Show/hide NEFT section based on selection
+                    if (selectedValue === 'NEFT') {
+                        $('#NEFTShow').show();
+                    } else {
+                        $('#NEFTShow').hide();
+                    }
+                });
+            </script>
+        </body>
+    </html>
+</apex:page>

@@ -1,0 +1,130 @@
+<!--
+  @description       : 
+  @author            : @BK
+  @group             : 
+  @last modified on  : 01-12-2025
+  @last modified by  : @BK
+-->
+<template>
+    <div class="slds-page-header slds-page-header_record-home">
+        <div class="slds-page-header__row">
+            <div class="slds-page-header__col-title">
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <span class="slds-icon_container slds-icon-standard-case">
+                            <svg class="slds-icon slds-page-header__icon" aria-hidden="true">
+                                <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#case"></use>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <div class="slds-page-header__name">
+                            <div class="slds-page-header__name-title">
+                                <h1>
+                                    <span class="slds-page-header__title slds-truncate"
+                                        title="Raise Ticket">Raise Ticket</span>
+                                </h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <template if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+
+    <div class="slds-grid slds-p-top_small slds-grid_align-center">
+        <div class="slds-col slds-size_3-of-3">
+            <lightning-card>
+                <div class="slds-card__body slds-p-around_small">
+                    <div class="slds-grid slds-grid_vertical">
+                        <template lwc:if={isStudent}>
+                            <div class="slds-col slds-size_1-of-1">
+                                <lightning-select  label="Category" value={objCase.Student_Category__c}  data-field="Student_Category__c" data-type="Student"
+                                    onchange={handleChange} variant="label-inline" options={studentCategoryOptions} required class="required-field">
+                                </lightning-select>
+                            </div>
+
+                            <template lwc:if={isStudentSubCategoryVisible}>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-select  label="Sub Category" value={objCase.Student_Sub_Category__c}  data-field="Student_Sub_Category__c"
+                                        onchange={handleChange} variant="label-inline" options={studentSubCategoryOptions} required class="required-field">
+                                    </lightning-select>
+                                </div>
+                            </template>
+                        </template>
+                        <template lwc:else>
+                            <div class="slds-col slds-size_1-of-1">
+                                <lightning-select  label="Category" value={objCase.Lead_Category__c}  data-field="Lead_Category__c" data-type="Lead"
+                                    onchange={handleChange} variant="label-inline" options={leadCategoryOptions} required class="required-field">
+                                </lightning-select>
+                            </div>
+
+                            <template lwc:if={isLeadSubCategoryVisible}>
+                                <div class="slds-col slds-size_1-of-1">
+                                    <lightning-select  label="Sub Category" value={objCase.Lead_Sub_Category__c}  data-field="Lead_Sub_Category__c"
+                                        onchange={handleChange} variant="label-inline" options={leadSubCategoryOptions} required class="required-field">
+                                    </lightning-select>
+                                </div>
+                            </template>
+                        </template>
+
+                        <template if:true={isOtherCategory}>
+                            <div class="slds-col slds-size_1-of-1">
+                                <lightning-input label="Please specify other category" data-field="Student_Category_Other_Reason__c" value={objCase.Student_Category_Other_Reason__c} type="text"
+                                    onchange={handleChange} variant="label-inline" required class="required-field">
+                                </lightning-input>
+                            </div>
+                        </template>
+
+                        <div class="slds-col slds-size_1-of-1">
+							<lightning-input label="Subject" data-field="Subject" value={objCase.Subject} type="text"
+								onchange={handleChange} variant="label-inline" required class="required-field">
+							</lightning-input>
+						</div>
+					
+						<div class="slds-col slds-size_1-of-1">
+							<lightning-textarea label="Description" data-field="Description" value={objCase.Description} 
+								onchange={handleChange} variant="label-inline" required class="required-field">
+							</lightning-textarea>
+						</div>
+
+						<div class="slds-col slds-size_1-of-1">
+							<div class="slds-form-element slds-form-element_horizontal">
+								<lightning-input type="checkbox" label="Do you want to attach related files/screenshots ?"
+									onchange={handleCheckChange} unchecked> 
+								</lightning-input>
+							</div>
+						</div>
+
+						<template if:true={isUploadFile}>
+							<div class="slds-col slds-size_1-of-1">
+								<div class="slds-form-element slds-form-element_horizontal">
+									<lightning-input type="file" class="text fileUpload required-field" label="Attachment"
+										onchange={handleFileUploaded} accept={acceptedFormats} variant="destructive-text"
+										multiple required>
+									</lightning-input>
+								</div>
+								<div class="container">
+									<template for:each={filesUploaded} for:item="file">
+										<lightning-pill key={file.title} label={file.title} data-fid={file.title}
+											onremove={handleRemove} class="slds-text-body_small"></lightning-pill>
+									</template>
+								</div>
+								<p class="container">File size should be less than 3MB(pdf, png, jpg, jpeg, doc,ppt, xls) formats </p>
+							</div>
+						</template>
+                    </div>
+                </div>
+				<div slot="footer">
+					<div class="slds-col slds-size_1-of-1 slds-grid slds-grid_align-center slds-gutters">
+						<div class="slds-col"><lightning-button variant="brand" type="submit" label="Save" onclick={handleSubmit}></lightning-button></div>
+						<div class="slds-col"><lightning-button variant="neutral" type="button" label="Cancel" onclick={closeQuickAction}></lightning-button></div>
+					</div>
+				</div>
+            </lightning-card>
+        </div>
+    </div>
+</template>
