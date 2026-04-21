@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Job_Function__c</fullName>
+    <label>Job Function</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Administration</fullName>
+                <default>false</default>
+                <label>Administration</label>
+            </value>
+            <value>
+                <fullName>Advertising/Marketing/PR</fullName>
+                <default>false</default>
+                <label>Advertising/Marketing/PR</label>
+            </value>
+            <value>
+                <fullName>Business Development/Sales</fullName>
+                <default>false</default>
+                <label>Business Development/Sales</label>
+            </value>
+            <value>
+                <fullName>Consulting</fullName>
+                <default>false</default>
+                <label>Consulting</label>
+            </value>
+            <value>
+                <fullName>Education</fullName>
+                <default>false</default>
+                <label>Education</label>
+            </value>
+            <value>
+                <fullName>Engineering/Design</fullName>
+                <default>false</default>
+                <label>Engineering/Design</label>
+            </value>
+            <value>
+                <fullName>Entrepreneurship</fullName>
+                <default>false</default>
+                <label>Entrepreneurship</label>
+            </value>
+            <value>
+                <fullName>Finance Accounting</fullName>
+                <default>false</default>
+                <label>Finance Accounting</label>
+            </value>
+            <value>
+                <fullName>General Management</fullName>
+                <default>false</default>
+                <label>General Management</label>
+            </value>
+            <value>
+                <fullName>Health Care</fullName>
+                <default>false</default>
+                <label>Health Care</label>
+            </value>
+            <value>
+                <fullName>Human Resources/Training</fullName>
+                <default>false</default>
+                <label>Human Resources/Training</label>
+            </value>
+            <value>
+                <fullName>Information Systems/Technology</fullName>
+                <default>false</default>
+                <label>Information Systems/Technology</label>
+            </value>
+            <value>
+                <fullName>Legal/Compliance</fullName>
+                <default>false</default>
+                <label>Legal/Compliance</label>
+            </value>
+            <value>
+                <fullName>Military</fullName>
+                <default>false</default>
+                <label>Military</label>
+            </value>
+            <value>
+                <fullName>Operations/Logistics</fullName>
+                <default>false</default>
+                <label>Operations/Logistics</label>
+            </value>
+            <value>
+                <fullName>R&amp;D/Product Development</fullName>
+                <default>false</default>
+                <label>R&amp;D/Product Development</label>
+            </value>
+            <value>
+                <fullName>Strategic Planning</fullName>
+                <default>false</default>
+                <label>Strategic Planning</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Government Affairs</fullName>
+                <default>false</default>
+                <label>Government Affairs</label>
+            </value>
+            <value>
+                <fullName>Customer Service</fullName>
+                <default>false</default>
+                <label>Customer Service</label>
+            </value>
+            <value>
+                <fullName>Manufacturing/Production</fullName>
+                <default>false</default>
+                <label>Manufacturing/Production</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
