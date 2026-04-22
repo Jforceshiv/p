@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Check_is_share_processed</fullName>
-    <active>true</active>
-    <description>Restrict users from adding or deleting a payment transaction if the share is processed</description>
-    <errorConditionFormula>AND(Share_Processed__c == true, ISCHANGED(Net_Amount__c))</errorConditionFormula>
-    <errorMessage>You cannot add or delete a payment transaction if share is processed</errorMessage>
-</ValidationRule>

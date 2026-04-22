@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Is_Data_Pushed_to_UGC__c</fullName>
-    <defaultValue>false</defaultValue>
-    <label>Is Data Pushed to UGC</label>
-    <trackTrending>false</trackTrending>
-    <type>Checkbox</type>
-</CustomField>

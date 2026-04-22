@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Validation_for_regional_sales_field</fullName>
-    <active>false</active>
-    <description>The validation rule for the from regional sales field should only be regional sales.</description>
-    <errorConditionFormula>From_Regional_Sales__r.RecordType.DeveloperName &lt;&gt; &apos;Regional_Sales&apos;</errorConditionFormula>
-    <errorDisplayField>From_Regional_Sales__c</errorDisplayField>
-    <errorMessage>The &apos;Regional Sales&apos; field is not configured correctly</errorMessage>
-</ValidationRule>

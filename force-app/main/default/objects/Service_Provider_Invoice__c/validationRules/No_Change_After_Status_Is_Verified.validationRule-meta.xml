@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>No_Change_After_Status_Is_Verified</fullName>
-    <active>true</active>
-    <errorConditionFormula>IF( AND( ISPICKVAL( Status__c , &apos;Approved by Finance Team&apos;) ,  OR(  ISCHANGED( Invoice_Date__c )  , ISCHANGED(  Invoice_Number__c ) ) ), true,false)</errorConditionFormula>
-    <errorMessage>Cant change Record if status is verified</errorMessage>
-</ValidationRule>

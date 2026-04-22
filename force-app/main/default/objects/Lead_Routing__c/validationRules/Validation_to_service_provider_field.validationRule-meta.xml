@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Validation_to_service_provider_field</fullName>
-    <active>false</active>
-    <description>Validation rule for service provider fields</description>
-    <errorConditionFormula>To_Service_Provider__r.RecordType.DeveloperName &lt;&gt; &apos;Service_Provider&apos;</errorConditionFormula>
-    <errorMessage>The &apos;Service Provider&apos; field is not configured correctly</errorMessage>
-</ValidationRule>

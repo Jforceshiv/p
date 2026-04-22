@@ -1,3 +1,0 @@
-<apex:page controller="ProgramVerificationController" action="{!autoVerify}">
-    <h1>HHH</h1>
-</apex:page>

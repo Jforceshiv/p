@@ -1,2 +1,0 @@
-<apex:page controller="PaytmResponseController" action="{!StorePaymentInSystem}" showHeader="false" applyBodyTag="false" applyHtmlTag="false">
-</apex:page>
