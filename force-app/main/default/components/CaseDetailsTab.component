@@ -1,0 +1,73 @@
+<!--
+  @description       : 
+  @author            : @BK
+  @group             : 
+  @last modified on  : 09-12-2025
+  @last modified by  : @BK
+-->
+<apex:component access="global" controller="CaseRelatedActivityController"  allowDML="true">
+    <apex:attribute access="global" name="recordId" type="ID" description="Record Id" assignTo="{!caseId}" />
+
+    <ul class="nav nav-tabs mb-3" id="ticketTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="activity-tab" data-bs-toggle="tab" data-bs-target="#activity" type="button" role="tab">Activity</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="attachments-tab" data-bs-toggle="tab" data-bs-target="#attachments" type="button" role="tab">Attachments</button>
+        </li>
+    </ul> 
+
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="activity" role="tabpanel">
+            <apex:outputPanel layout="none" rendered="{!!objWrapper.isCommentExists}">
+                <p>No Activity Found.</p>
+            </apex:outputPanel>
+
+            <apex:outputPanel layout="none" rendered="{!objWrapper.isCommentExists}">
+                <apex:repeat value="{!objWrapper.lstComments}" var="em">
+                    <div class="d-flex mb-2">
+                        <div class="me-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>{!em.userName}</strong><br/>
+                            <small class="text-muted">
+                                <c:FormattedDateTime datetimeValue="{!em.createdDate}" datetimeFormat="dd MMMM yyyy 'at' hh:mm a" />
+                            </small>
+                            <p class="mt-0 mb-0">{!em.comment}</p>
+                        </div>
+                    </div>
+                </apex:repeat>
+            </apex:outputPanel>
+        </div>
+
+        <div class="tab-pane fade" id="attachments" role="tabpanel">
+            <apex:outputPanel layout="none" rendered="{!!objWrapper.isAttachmentExists}">
+                <p>No Attachments Found.</p>
+            </apex:outputPanel>
+
+            <apex:outputPanel layout="none" rendered="{!objWrapper.isAttachmentExists}">
+                <div class="d-flex flex-row flex-wrap gap-4">
+                    <apex:repeat value="{!objWrapper.lstAttachments}" var="em">
+                        <div class="d-flex align-items-start">
+                            <div class="me-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" class="bi bi-file-earmark-check" viewBox="0 0 16 16">
+                                    <path d="M10.854 7.854a.5.5 0 0 0-.708-.708L7.5 9.793 6.354 8.646a.5.5 0 1 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0z"/>
+                                    <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <strong><a href="{!em.fileURL}" target="_blank">{!em.name}</a></strong><br/>
+                                <small class="text-muted"><c:FormattedDateTime datetimeValue="{!em.createdDate}" datetimeFormat="dd MMMM yyyy 'at' hh:mm a" /></small>
+                            </div>
+                        </div>
+
+                    </apex:repeat>
+                </div>
+            </apex:outputPanel>
+        </div>
+    </div>
+</apex:component>

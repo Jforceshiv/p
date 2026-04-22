@@ -1,0 +1,345 @@
+<!--
+  @description       : 
+  @author            : Hrithik Gupta
+  @group             : 
+  @last modified on  : 08-04-2025
+  @last modified by  : Hrithik Gupta
+-->
+<apex:page standardStylesheets="false" sidebar="false" showHeader="false" cache="false" controller="ServiceProviderEnquiryFormController" docType="html-5.0">
+    <head>
+        <meta charset="utf-8"></meta>
+        <meta name="viewport" content="width=device-width, initial-scale=1"></meta>
+        <title>Service Provider Enquiry Form</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></link>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <link rel="icon" href="https://liftup.com/wp-content/uploads/Emeritus-logo-colour-presentation-002-3-e1647890732712.png" type="image/x-icon"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <apex:stylesheet value="{!$Resource.FormCustomCss}"/>
+
+        <style>
+            .spinner-color-brand {
+                color: rgb(13, 110, 253) !important;
+            }
+            .spinner {
+                width: 100%;
+                height: 100%;
+                position: fixed;
+                align-items: center;
+                z-index: 10000;
+                left: 0;
+                top: 0;
+                background-color: rgba(0, 0, 0, 0.5);
+            }
+
+            .spinner-center {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%)
+            }
+
+            .bodycss {
+                color: #333 !important;
+                width: 80%;
+                margin: 2% auto !important;
+                border: 2px solid black !important;
+                border-radius: 10px !important;
+                font-family: roboto, arial, sans-serif !important;
+            }
+            .sub-section{
+                margin: 1rem 0rem 0rem 6rem;
+            }
+            .question-answer{
+                width: 100%;
+                border: 1px solid black;
+                border-collapse: collapse;
+            }
+            .question-answer tr td{
+                border: 1px solid black;
+                border-collapse: collapse;
+                padding: 0px;
+            }
+            .question{
+                padding: 10px;
+                width: 60%;
+            }
+            .answer{
+                width: 40%;
+            }
+            .compUnderstanding-table{
+                width: 100%;
+                border: 1px solid black;
+                border-collapse: collapse;
+            }
+            .compUnderstanding-table table thead tr th{
+                text-align: center;
+                border: 1px solid black;
+                border-collapse: collapse;
+
+            }
+            .compUnderstanding-table table tr td{
+                border: 1px solid black;
+                border-collapse: collapse;
+                padding: 0px;
+                border-radius: 0px;
+            }
+            .full-width{
+                width: 100%;
+            }
+            .border-zero{
+                border: 0px;
+            }
+            .text-bold-center{
+                text-align: center;
+                font-weight: 700;
+            }
+            .text-left{
+                text-align: left;
+            }
+            .save-button{
+                margin-top: 20px;
+                margin-left: 85%;
+            }
+            .thank-you-container{
+                width: 100%;
+                display: flex;
+                justify-content: center;
+                margin-top: 2rem;
+                margin-bottom: 1rem;
+            }
+
+            @media (max-width: 768px){
+                .bodycss {
+                    width: 100%;
+                    border: none;
+                    margin: none;
+                }
+                .sub-section{
+                    margin: 0px;
+                }
+                .save-button{
+                    margin-top: 20px;
+                    margin-left: 65%;
+                }
+            }
+        </style>
+    </head>
+    <body class="bodycss border-primary-subtle">
+        <div class="spinner" style="display:none">
+            <div class="d-flex justify-content-center spinner-center spinner-color-brand">
+                <div class="spinner-border" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        </div>
+        <section class="w-100 ">
+            <header class="main-header">
+                <div class="container main-header__inner d-flex align-items-center">
+                    <a class="h-100 d-flex flex-column justify-content-center" href="/">
+                        <img draggable="false" class="main-header__logo university-logo vellore-institute-of-technology" loading="lazy" src="https://emeritus.org/wp-content/uploads/sites/3/2023/10/emeritus-logo.png" />
+                    </a>
+                </div>
+            </header>
+        </section>
+            
+            
+
+        <section id="formSection" class="m-3" style="display:block;">
+            <h3>Enquiry Form</h3>
+            <apex:form id="form">
+                <div class="mb-1">
+                    <label for="yearOfExperieince" class="form-label">Years of experieince<span style="color:red;font-style:bold"> *</span></label>
+                    <apex:inputField styleClass="form-control notnull "  html-data-label="Years of experieince" html-placeholder="Years of experieince" id="yearOfExperieince" value="{!objSPE.Years_of_experience__c}"/>
+                </div>
+                <div class="mb-1">
+                    <label for="currentOccupation" class="form-label">Current Occupation<span style="color:red;font-style:bold"> *</span></label>
+                    <apex:inputField styleClass="form-control notnull currentOccupation"  html-data-label="Current Occupation" html-placeholder="Current Occupation" id="currentOccupation" onchange="handleOccupationChange()" value="{!objSPE.Current_Occupation__c}"/>
+                </div>
+                <div class="mb-1 d-none typeoftheEstablishment"  >
+                    <label for="typeoftheEstablishment" class="form-label">Type of the establishment<span style="color:red;font-style:bold"> *</span></label>
+                    <apex:inputField styleClass="form-control"  html-data-label="Name of the establishment" html-placeholder="Name of the establishment" id="typeoftheEstablishment" value="{!objSPE.Type_of_the_establishment__c}"/>
+                </div>
+                <div class="mb-1 d-none typeoftheEstablishmentFreelancer">
+                    <label for="typeoftheEstablishmentFreelancer" class="form-label">Type of the establishment</label>
+                    <apex:inputField styleClass="form-control"  html-data-label="Name of the establishment" html-placeholder="Name of the establishment" id="typeoftheEstablishmentFreelancer" value="{!objSPE.Establishment_Type_Freelancer_Occupation__c}"/>
+                </div>
+                <div class="mb-1">
+                    <label for="typeofIndustry" class="form-label">Type of industry<span style="color:red;font-style:bold" class="removeReqwhenOccIsFreeancerl"> *</span></label>
+                    <apex:inputField styleClass="form-control notnull "  html-data-label="Type of industry" html-placeholder="Type of industry" id="typeofIndustry" value="{!objSPE.Type_of_industry__c}"/>
+                </div>
+               
+                <div class="mb-1">
+                    <label for="segment" class="form-label">Segment<span style="color:red;font-style:bold" class="removeReqwhenOccIsFreeancerl"> *</span></label>
+                    <apex:inputField styleClass="form-control notnull "  html-data-label="Segment" html-placeholder="Segment" id="segment" value="{!objSPE.Segment__c}"/>
+                </div>
+                <div class="mb-1">
+                    <label for="salesBackground" class="form-label">Sales Background<span style="color:red;font-style:bold"> *</span></label>
+                    <apex:inputField styleClass="form-control notnull "  html-data-label="Sales Background" html-placeholder="Sales Background" id="salesBackground" value="{!objSPE.Sales_Background__c}"/>
+                </div>
+                <div class="mb-1">
+                    <label for="teamManagementExperience" class="form-label">Team management experience<span style="color:red;font-style:bold"> *</span></label>
+                    <apex:inputField styleClass="form-control notnull "  html-data-label="Team management experience" html-placeholder="Team management experience" id="teamManagementExperience" value="{!objSPE.Team_management_experience__c}"/>
+                </div>
+                <div class="mb-1">
+                    <label for="socialMediaAccount" class="form-label">Social Media Account<span style="color:red;font-style:bold"> *</span></label>
+                    <apex:inputField styleClass="form-control notnull "  html-data-label="Social Media Account" html-placeholder="Social Media Account" id="socialMediaAccount" value="{!objSPE.Social_Media_Account__c}"/>
+                </div>
+                <div class="mb-1">
+                    <label for="socialMediaLink" class="form-label">Social Media Link</label>
+                    <apex:inputField styleClass="form-control linkVerify"  html-data-label="Social Media Account" html-placeholder="Social Media Account" id="socialMediaLink" value="{!objSPE.Social_Media_Link__c}"/>
+                </div>
+                <div class="mb-1">
+                    <label for="timeToStartThebusiness" class="form-label">Time to start the business<span style="color:red;font-style:bold"> *</span></label>
+                    <apex:inputField styleClass="form-control notnull "  html-data-label="Time to start the business" html-placeholder="Time to start the business" id="timeToStartThebusiness" value="{!objSPE.Time_to_start_the_business__c}"/>
+                </div>
+                <div class="mb-1">
+                    <label for="knowAnyoneInBussiness" class="form-label">Do you know anyone in the similar line of business<span style="color:red;font-style:bold"> *</span></label>
+                    <apex:inputField styleClass="form-control notnull "  html-data-label="Do you know anyone in the similar line of business" html-placeholder="Do you know anyone in the similar line of business" onchange="handleBusinessChange()" id="knowAnyoneInBussiness" value="{!objSPE.Know_anyone_in_a_similar_business__c}"/>
+                </div>
+                <div class="bussinessDetailsSection d-none">
+                    <div class="mb-1">
+                        <label for="nameOfThePerson" class="form-label">Name of the person<span style="color:red;font-style:bold"> *</span></label>
+                        <apex:inputField styleClass="form-control"  html-data-label="Name of the person" html-placeholder="Name of the person" id="nameOfThePerson" value="{!objSPE.Person_Name_Propect_Know__c}"/>
+                    </div>
+                    <div class="mb-1">
+                        <label for="establishmentName" class="form-label">Establishment name<span style="color:red;font-style:bold"> *</span></label>
+                        <apex:inputField styleClass="form-control"  html-data-label="Establishment name" html-placeholder="Establishment name" id="establishmentName" value="{!objSPE.Establishment_name_Propect_Know__c}"/>
+                    </div>
+                </div>
+                <div class="d-grid gap-2 save-button">
+                    <apex:commandLink styleClass="btn btn-primary " onclick="if(validateForm('[id$=form]')) return false;" action="{!submit}" value="Submit" oncomplete="save();"/>
+                    <!-- <apex:commandLink styleClass="btn btn-primary" action="{!save}" value="Save & Next" onclick="return validateForm('[id$=personal-details-form]');" reRender="business-management-form" oncomplete=""></apex:commandLink> -->
+                </div>
+                <apex:actionFunction name="save" reRender="hdnPanel" oncomplete="checkMessage('formSection','done');"></apex:actionFunction>
+                <apex:outputPanel id="hdnPanel">
+                    <input type="hidden" id="hdnMessgae" value="{!message}"/>
+                </apex:outputPanel>
+            </apex:form>
+            <!-- <apex:pageMessages id="errorMessage"></apex:pageMessages> -->
+        </section>
+
+
+        <section id="done" style="display:none;">           
+            <div class="thank-you-container">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="blue" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                </svg>
+            </div>
+                <h4 style="text-align: center; "> Thank You !!!!</h4>
+                <p  style="text-align: center; ">Your details have been submitted.</p>
+        
+        </section>
+
+        <script>
+
+            $('.linkVerify').change(function () {
+                  const pattern = /^https?:\/\/(www\.)?(linkedin\.com\/(in|pub|company)\/[a-zA-Z0-9_-]+|facebook\.com\/[a-zA-Z0-9\.]+|instagram\.com\/[a-zA-Z0-9_\.]+)(\/[a-zA-Z0-9\-._~:/?#[\]@!$&'()*+,;=]*)?$/;
+                if (!pattern.test($(this).val())) {
+                    $(this).val("");
+                    callSweetAlert("Error", "Please enter a valid LinkedIn, Facebook, or Instagram URL.", "warning", true);
+                }
+            });
+
+            function checkMessage(hideSectionId, showSectionId) {
+                // console.log($('#hdnMessgae').val());
+                $('.spinner').hide();
+                if ($('#hdnMessgae').val() == 'Success') {
+                    changeSection(hideSectionId, showSectionId);
+                } else {
+                    callSweetAlert("Error", $('#hdnMessgae').val(), "warning", true);
+                }
+            }
+
+            function handleOccupationChange() {
+                const occupation = $("[id$=currentOccupation]").val();
+                // console.log('occupation-->',occupation);
+                if(occupation === 'Freelancer'){
+                    $('.typeoftheEstablishmentFreelancer').removeClass('d-none');
+                    $('.typeoftheEstablishment').addClass('d-none');
+                    $("[id$=typeoftheEstablishment]").removeClass('notnull');
+                    $("[id$=typeofIndustry]").removeClass('notnull');
+                    $("[id$=segment]").removeClass('notnull');
+                    $('.removeReqwhenOccIsFreeancerl').addClass('d-none');
+                }else{
+                    $('.typeoftheEstablishmentFreelancer').addClass('d-none');
+                    $('.typeoftheEstablishment').removeClass('d-none');
+                    $("[id$=typeoftheEstablishment]").addClass('notnull');
+                    $("[id$=typeoftheEstablishmentFreelancer]").removeClass('notnull');
+                    $('.removeReqwhenOccIsFreeancerl').removeClass('d-none');
+                    $("[id$=typeofIndustry]").addClass('notnull');
+                }
+            }
+
+            function handleBusinessChange(){
+                const business = $("[id$=knowAnyoneInBussiness]").val();
+                // console.log('business-->',business);
+                
+                if (business === 'Yes') {
+                    $('.bussinessDetailsSection').removeClass('d-none');
+                    $("[id$=nameOfThePerson]").addClass('notnull');
+                    $("[id$=establishmentName]").addClass('notnull');
+                } else {
+                    $('.bussinessDetailsSection').addClass('d-none');
+                    $("[id$=nameOfThePerson]").removeClass('notnull');
+                     $("[id$=establishmentName]").removeClass('notnull');
+                }
+            }
+
+            function changeSection(hideSectionId, showSectionId) {
+                $('#' + hideSectionId).hide();
+                $('#' + showSectionId).show();
+                $('.spinner').hide();
+            }
+
+            function callSweetAlert(title, text, icon, allowOutsideClick) {
+                Swal.fire({
+                    title: title,
+                    text: text,
+                    icon: icon,
+                    allowOutsideClick: allowOutsideClick
+                });
+            }
+
+             function validateForm(id) {
+                // console.log("id-->" + id);
+                $('.spinner').show();
+                let flag = false;
+                $(id).find('.is-invalid').each(function () {
+                    $(this).removeClass('is-invalid');
+                    $(this).siblings('.invalid-feedback').remove();
+                });
+                $(id).find('.notnull').each(function () {
+                    if ($(this).val() != null) {
+                        if ($(this).val().trim().length == 0) {
+                            flag = true;
+                            // console.log('Id Required Value --' + $(this).attr('id'));
+                            $(this).removeClass('is-invalid');
+                            $(this).siblings('.invalid-feedback').remove();
+                            $(this).addClass('is-invalid');
+                            $(this).after('<div class="invalid-feedback">Please enter value</div>');
+                        } else {
+                            $(this).removeClass('is-invalid');
+                            $(this).siblings('.invalid-feedback').remove();
+
+                        }
+                    }
+                })
+                // console.log('flag-->' + flag);
+                if (flag) {
+                    $('.spinner').hide();
+                }
+                return flag;
+            }
+            
+             $(document).ready(function () {
+                $('.spinner').hide();
+                // console.log('document ready');
+                handleOccupationChange();
+                handleBusinessChange();
+             })
+
+        </script>
+        
+    </body>
+</apex:page>

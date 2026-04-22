@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Review_Document__c</fullName>
+    <description>Stores supporting documents uploaded during the review process.</description>
+    <inlineHelpText>Upload any review-related documents such as feedback files, marked creatives, or compliance notes.</inlineHelpText>
+    <label>Review Document</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Url</type>
+</CustomField>

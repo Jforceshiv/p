@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prevent_Past_Meeting_Dates</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+  AND(
+    NOT(ISBLANK( Head_of_Channel_Ex_Meeting_Date_Time__c )),
+    Head_of_Channel_Ex_Meeting_Date_Time__c &lt; NOW()
+  ),
+  AND(
+    NOT(ISBLANK( Detailed_Expectations_Meeting_Date_Time__c )),
+    Detailed_Expectations_Meeting_Date_Time__c &lt; NOW()
+  ),
+  AND(
+    NOT(ISBLANK( Regional_Office_Meeting_Date_Time__c )),
+    Regional_Office_Meeting_Date_Time__c &lt; NOW()
+  )
+)</errorConditionFormula>
+    <errorMessage>Meeting Date/Time cannot be set in the past for this fields.</errorMessage>
+</ValidationRule>

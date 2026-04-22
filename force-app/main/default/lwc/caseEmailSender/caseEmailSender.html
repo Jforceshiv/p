@@ -1,0 +1,55 @@
+<!--
+  @description       : 
+  @author            : @BK
+  @group             : 
+  @last modified on  : 19-11-2025
+  @last modified by  : @BK
+-->
+<template>
+    <lightning-card title="Send Case Email" icon-name="utility:email">
+        <template if:true={isLoading}>
+            <lightning-spinner
+                alternative-text="Loading..."
+                size="medium">
+            </lightning-spinner>
+        </template>
+        <div slot="footer">
+            <div class="slds-m-top_medium">
+                <lightning-button variant="brand-outline" label="Cancel" onclick={clearFields}></lightning-button>
+                <lightning-button variant="brand" label="Send Email" onclick={sendEmail}></lightning-button>
+            </div>
+        </div>
+        <div class="slds-p-around_medium">
+            <lightning-input 
+                label="CC (Email Ids)" 
+                data-field="ccEmails" 
+                onchange={handleCCEmail} 
+                placeholder="Enter email ids separated by commas" 
+                class="ccEmailField" 
+                onblur={handleCCEmailBlur} 
+                onkeydown={handleCCEmailKeydown}>
+            </lightning-input>
+            <div class="container">
+                <template for:each={emailList} for:item="email">
+                    <lightning-pill 
+                        key={email} 
+                        label={email} 
+                        data-eid={email} 
+                        onremove={handleRemoveEmail} 
+                        class="slds-text-body_small">
+                    </lightning-pill>
+                </template>
+            </div>
+            <lightning-input 
+                type="date" 
+                name="closeDate"
+                label="Expected Close Date"
+                value={closeDate}
+                data-field="closeDate"
+                onchange={handleChange}>
+            </lightning-input>
+            <lightning-textarea label="Body" value={body} onchange={handleChange} data-field="body" max-length="5000" rows="5"></lightning-textarea>
+            
+        </div>
+    </lightning-card>
+</template>

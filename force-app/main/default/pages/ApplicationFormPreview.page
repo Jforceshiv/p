@@ -1,0 +1,525 @@
+<!--
+  @description       : 
+  @author            : Suyog Deshmukh
+  @group             : 
+  @last modified on  : 04-02-2026
+  @last modified by  : SHIV GUPTA
+-->
+<apex:page controller="ApplicationFormPreviewController" renderAs="pdf" showHeader="false" sidebar="false" standardStylesheets="false" applyBodyTag="false" applyHtmlTag="false">
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+            <title>Document</title>
+            <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+            <style>
+                * {
+                    margin: 0;
+                    padding: 0;
+                }
+                html {
+                    color: #333;
+                    font-family: Nimbus Sans, Arial, sans-serif;
+                }
+                .container {
+                    width:90%;
+                    margin:5px auto;
+                }
+                .header-1 {
+                    font-size: 19px;
+                    font-weight: bold;
+                    margin:10px auto;
+                }
+                .header-2 {
+                    font-size: 16px;
+                    font-weight: bold;
+                    margin:10px auto;
+                }
+                .header-3 {
+                    font-size: 12px;
+                    font-weight: bold;
+                    margin:30px auto;
+                }
+                .header-4 {
+                    font-size: 12px;
+                    margin:20px
+                }
+                .left-value {
+                    color: #999999;
+                    float: left;
+                    font-size: 12px;
+                    text-align: left;
+                    vertical-align: middle;
+                    line-height: 30px;
+                    max-width: 50%;
+                }
+                .right-value {
+                    float: right;
+                    color: #333;
+                    font-size: 12px;
+                    text-align: right;
+                    vertical-align: middle;
+                    line-height: 30px;
+                    max-width: 50%;
+                }
+                .wrapper {
+                    border-bottom: 1px solid #ccc;
+                    overflow: hidden;
+                }
+                .link {
+                    color: #00be6d;
+                    white-space: pre;           /* CSS 2.0 */
+                    white-space: pre-wrap;      /* CSS 2.1 */
+                    white-space: pre-line;      /* CSS 3.0 */
+                    white-space: -pre-wrap;     /* Opera 4-6 */
+                    white-space: -o-pre-wrap;   /* Opera 7 */
+                    white-space: -moz-pre-wrap; /* Mozilla */
+                    white-space: -hp-pre-wrap;  /* HP Printers */
+                    word-wrap: break-word;      /* IE 5+ */
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <p class="header-1">{!objCandidateApplication.programName}</p>
+                <p class="header-2">Applicant name: {!objCandidateApplication.name}</p>
+                <p class="header-2">Reference Number: {!objCandidateApplication.referenceNumber}</p>
+                <!-- <div class="header-3">
+                    <apex:outputText value="{!objBatch.Terms_Disclaimer__c}" escape="false"></apex:outputText>
+
+                </div> -->
+                <p style="margin-top:30px">Personal Information</p>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Salutation</span>
+                        <span class="right-value">{!objCandidateApplication.saluation}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >First Name</span>
+                        <span class="right-value">{!objCandidateApplication.firstName}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Last Name</span>
+                        <span class="right-value">{!IF(objCandidateApplication.dontSurname==true,"",objCandidateApplication.lastName)}</span>
+                    </div>
+                </div>
+                
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >I don't have Surname / LastName </span>
+                        <span class="right-value">{!IF(objCandidateApplication.dontSurname==true,"Yes","No")}</span>
+                      
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Full Name as per UG Certificate</span>
+                        <span class="right-value">{!objCandidateApplication.fullNameAsPerUGCertificate}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Date Of Birth</span>
+                        <span class="right-value">{!objCandidateApplication.dateofBirth}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Gender</span>
+                        <span class="right-value">{!objCandidateApplication.gender}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Community</span>
+                        <span class="right-value">{!objCandidateApplication.community}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Community other</span>
+                        <span class="right-value">{!objCandidateApplication.communityOthers}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Government Issued Document number or Passport Number (For Non Indian Citizens)</span>
+                        <span class="right-value">{!objCandidateApplication.governmentIssuedDocumentNumber}</span>
+                    </div>
+                </div>
+                
+                <div class="wrapper">
+                    <div style="margin:20px">
+                        <apex:outputPanel rendered="{!objCandidateApplication.areYouACitizenOfIndia == 'Yes'}">
+                        
+                            <span class="left-value">Full Name as per Aadhaar:</span>
+                        </apex:outputPanel>
+                        <apex:outputPanel rendered="{!objCandidateApplication.areYouACitizenOfIndia != 'Yes'}">
+                            <span class="left-value">Full Name as per Passport:</span>
+                        </apex:outputPanel>
+                        <span class="right-value">{!objCandidateApplication.studentVerifiedName}</span>
+                    </div>
+                </div>
+                
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Religion</span>
+                        <span class="right-value">{!objCandidateApplication.religion}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Religion others</span>
+                        <span class="right-value">{!objCandidateApplication.religionOthers}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Mother Tongue</span>
+                        <span class="right-value">{!objCandidateApplication.motherTongue}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Other Mother Tongue</span>
+                        <span class="right-value">{!objCandidateApplication.otherMotherTongue}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Native State</span>
+                        <span class="right-value">{!objCandidateApplication.nativeState}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Blood Group</span>
+                        <span class="right-value">{!objCandidateApplication.bloodGroup}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Number Of Brothers</span>
+                        <span class="right-value">{!objCandidateApplication.noOfBrothers}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Number Of Sisters</span>
+                        <span class="right-value">{!objCandidateApplication.noOfSisters}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Industry</span>
+                        <span class="right-value">{!objCandidateApplication.industry}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Industry Other</span>
+                        <span class="right-value">{!objCandidateApplication.industryOther}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Linkedin Profile</span>
+                        <span class="right-value"><a class="link" target="_blank"  href="{!objCandidateApplication.linkedinProfile}" >view</a> </span>
+                    </div>
+                </div>
+                <p style="margin-top:30px">Parents Details</p>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Father Name</span>
+                        <span class="right-value">{!objCandidateApplication.fatherName}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Mother Name</span>
+                        <span class="right-value">{!objCandidateApplication.motherName}</span>
+                    </div>
+                </div>
+                <div class="wrapper">
+                    <div style="margin:20px">
+                        <span class="left-value" data-field-type="Relationship Type:">Relationship Type:</span>
+                        <span class="right-value">{!objCandidateApplication.relationshipType}</span>
+                    </div>
+                </div>
+                <div class="wrapper">
+                    <div style="margin:20px">
+                        <span class="left-value parentField" data-field-type="Occupation:"> {!parentFieldLabels['Occupation']}</span>
+                        <span class="right-value">{!objCandidateApplication.occupation}</span>
+                    </div>
+                </div>
+                <div class="wrapper">
+                    <div style="margin:20px">
+                        <span class="left-value parentField" data-field-type="Annual Income:">{!parentFieldLabels['Annual Income']}</span>
+                        <span class="right-value">{!objCandidateApplication.parentsAnnualIncome}</span>
+                    </div>
+                </div>
+                <div class="wrapper">
+                    <div style="margin:20px">
+                        <span class="left-value parentField" data-field-type="Mobile/Contact No.:">{!parentFieldLabels['Mobile/Contact No.']}</span>
+                        <span class="right-value">{!objCandidateApplication.parentsMobileNo}</span>
+                    </div>
+                </div>
+                <div class="wrapper">
+                    <div style="margin:20px">
+                        <span class="left-value parentField" data-field-type="Mail Id:">{!parentFieldLabels['Mail Id']}</span>
+                        <span class="right-value">{!objCandidateApplication.parentsMailId}</span>
+                    </div>
+                </div>
+                <apex:outputPanel rendered="{!objCandidateApplication.relationshipType == 'Parent'}">
+                    <div class="wrapper">
+                        <div style="margin:20px">
+                            <span class="left-value">Mother's Annual Income:</span>
+                            <span class="right-value">{!objCandidateApplication.parentsAnnualIncome2}</span>
+                        </div>
+                    </div>
+                    <div class="wrapper">
+                        <div style="margin:20px">
+                            <span class="left-value">Mother's Mobile/Contact No.:</span>
+                            <span class="right-value">{!objCandidateApplication.parentsMobileNo2}</span>
+                        </div>
+                    </div>
+                    <div class="wrapper">
+                        <div style="margin:20px">
+                            <span class="left-value">Mother's Mail Id:</span>
+                            <span class="right-value">{!objCandidateApplication.parentsMailId2}</span>
+                        </div>
+                    </div>
+                </apex:outputPanel>
+                <!-- ADDRESS -->
+                <p class="header-3">Current/Shipping Address</p>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Country</span><span class="right-value">{!objCandidateApplication.Res_country}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Street</span><span class="right-value">{!objCandidateApplication.Res_street}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Area</span><span class="right-value">{!objCandidateApplication.currentArea}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">City</span><span class="right-value">{!objCandidateApplication.Res_city}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">State</span><span class="right-value">{!objCandidateApplication.Res_state}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Pin code</span><span class="right-value">{!objCandidateApplication.Res_zipCode}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Email</span><span class="right-value">{!objCandidateApplication.email}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Mobile</span><span class="right-value">{!objCandidateApplication.mobile}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Phone</span><span class="right-value">{!objCandidateApplication.currentPhoneNumber}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Citizen of India?</span><span class="right-value">{!objCandidateApplication.areYouACitizenOfIndia}</span></div></div>
+                <apex:outputPanel rendered="{!objCandidateApplication.areYouACitizenOfIndia=='No'}">
+                    <div class="wrapper"><div style="margin:20px"><span class="left-value">Nationality</span><span class="right-value">{!objCandidateApplication.nationality}</span></div></div>
+                    <div class="wrapper"><div style="margin:20px"><span class="left-value">Country of Nationality</span><span class="right-value">{!objCandidateApplication.countryOfNationality}</span></div></div>
+                    <div class="wrapper"><div style="margin:20px"><span class="left-value">Passport Number</span><span class="right-value">{!objCandidateApplication.governmentIssuedDocumentNumber}</span></div></div>
+                </apex:outputPanel>
+                <apex:outputPanel rendered="{!objCandidateApplication.areYouACitizenOfIndia=='Yes'}">
+                    <div class="wrapper"><div style="margin:20px"><span class="left-value">Aadhaar Number</span><span class="right-value">{!objCandidateApplication.aadharNumber}</span></div></div>
+                </apex:outputPanel>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Locality</span><span class="right-value">{!objCandidateApplication.locality}</span></div></div>
+
+                <!-- Permanent ADDRESS (only if different) -->
+                <p class="header-3">Permanent Address</p>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Country</span><span class="right-value">{!objCandidateApplication.country}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Street</span><span class="right-value">{!objCandidateApplication.street}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Area</span><span class="right-value">{!objCandidateApplication.permanentArea}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">City</span><span class="right-value">{!objCandidateApplication.city}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">State</span><span class="right-value">{!objCandidateApplication.state}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Pin code</span><span class="right-value">{!objCandidateApplication.zipCode}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Email</span><span class="right-value">{!objCandidateApplication.PermanentEmail}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Mobile</span><span class="right-value">{!objCandidateApplication.permanentMobileNumber}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Phone</span><span class="right-value">{!objCandidateApplication.PermanentPhoneNumber}</span></div></div>
+
+                <!-- OTHER -->
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Differently Abled?</span><span class="right-value">{!objCandidateApplication.areYouDifferentlyAbled}</span></div></div>
+                <apex:outputPanel rendered="{!objCandidateApplication.areYouDifferentlyAbled=='Yes'}">
+                    <div class="wrapper"><div style="margin:20px"><span class="left-value">Nature of Disability</span><span class="right-value">{!objCandidateApplication.natureOfDisability}</span></div></div>
+                </apex:outputPanel>
+                <p style="margin-top:30px">Batch Options</p>
+                <div class="header-4">
+                    <apex:outputText value="{!objBatch.Batch_Disclaimer__c}" escape="false"></apex:outputText>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Batch Option</span>
+                        <span class="right-value">{!objCandidateApplication.batchOption}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Specialisation</span>
+                        <span class="right-value">{!objCandidateApplication.Specialization}</span>
+                    </div>
+                </div>
+                <p style="margin-top:30px">Distance Education Bureau Identification Number (DEB ID)</p>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >DEB Id (12-digit numeric DEB ID)</span>
+                        <span class="right-value">{!objCandidateApplication.debId}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >ABC ID</span>
+                        <span class="right-value">{!objCandidateApplication.abcId}</span>
+                    </div>
+                </div>
+                <div class="header-4">
+                    Note: As per the UGC guidelines, it is required for you to create your DEB ID once you have created your ABC ID. <a class="link" target="_blank"  href="https://deb.ugc.ac.in/StudentDEBId" >Click here</a> to know how to generate your DEB ID.
+                </div>
+                    <!-- 12th -->
+                <p class="header-3">School Qualification (12th)</p>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Educational Board</span><span class="right-value">{!objCandidateApplication.hscEducationBoard}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Year Obtained (MM/YYYY)</span><span class="right-value">{!objCandidateApplication.yearObtained12th}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">School Name</span><span class="right-value">{!objCandidateApplication.nameofInstitution12th}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">School Location</span><span class="right-value">{!objCandidateApplication.locationofInstitution12th}</span></div></div>
+
+                <!-- GRADUATION -->
+                <p class="header-3">Graduation</p>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Course Name</span><span class="right-value">{!objCandidateApplication.courseNameGraduation}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Branch Name</span><span class="right-value">{!objCandidateApplication.degreeInstitutedBranch}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Medium of Study</span><span class="right-value">{!objCandidateApplication.mediumOfStudy}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Register / Roll No</span><span class="right-value">{!objCandidateApplication.degreeInstitutedRegisteredNumber}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Class Obtained</span><span class="right-value">{!objCandidateApplication.classObtained}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Total Duration (Years)</span><span class="right-value">{!objCandidateApplication.totalDurationGraduation}</span></div></div>
+                <apex:outputPanel rendered="{!objAdditionalDetail.showMathemathicalBackgroundField}">
+                    <div class="wrapper"><div style="margin:20px"><span class="left-value">Mathematical Background?</span><span class="right-value">{!objCandidateApplication.areYouFromMathematicalBackground}</span></div></div>
+                </apex:outputPanel>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Degree-granting Institution</span><span class="right-value">{!objCandidateApplication.degreegrantingInstitutionGraduation}</span></div></div>
+                <apex:outputPanel rendered="{!NOT(ISBLANK(objCandidateApplication.degreeGrantingInstitutionGraduationOthers))}">
+                    <div class="wrapper"><div style="margin:20px"><span class="left-value">Institution – Others</span><span class="right-value">{!objCandidateApplication.degreeGrantingInstitutionGraduationOthers}</span></div></div>
+                </apex:outputPanel>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Year Obtained (MM/YYYY)</span><span class="right-value">{!objCandidateApplication.yearObtainedGraduation}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Mark %</span><span class="right-value">{!objCandidateApplication.marksGraduation}</span></div></div>
+                <p class="header-3">Institute Address</p>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Street</span><span class="right-value">{!objCandidateApplication.DI_street}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Pin code</span><span class="right-value">{!objCandidateApplication.DI_zipCode}</span></div></div>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">Country</span><span class="right-value">{!objCandidateApplication.DI_country}</span></div></div>
+                <apex:outputPanel rendered="{!NOT(ISBLANK(objCandidateApplication.DI_state))}">
+                    <div class="wrapper"><div style="margin:20px"><span class="left-value">State</span><span class="right-value">{!objCandidateApplication.DI_state}</span></div></div>
+                </apex:outputPanel>
+                <div class="wrapper"><div style="margin:20px"><span class="left-value">City</span><span class="right-value">{!objCandidateApplication.DI_city}</span></div></div>
+                <p style="margin-top:30px">Post Graduation</p>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Have you Completed Post Graduation?</span>
+                        <span class="right-value">{!objCandidateApplication.haveYouCompletedPostGraduation}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Course Name</span>
+                        <span class="right-value">{!objCandidateApplication.courseNamePostGraduation}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Total Duration in Years</span>
+                        <span class="right-value">{!objCandidateApplication.totalDurationPostGraduation}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Degree-granting Institution</span>
+                        <span class="right-value">{!objCandidateApplication.degreegrantingInstitutionPostGraduat}</span>
+                    </div>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Year Obtained (MM/YYYY)</span>
+                        <span class="right-value">{!objCandidateApplication.yearObtainedPostGraduation}</span>
+                    </div>
+                </div>
+                <p style="margin-top:30px">Work Experience</p>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Do you have work experience?</span>
+                        <span class="right-value">{!objAdditionalDetail.doYouHaveWorkExp}</span>
+                    </div>
+                </div>
+                <div class="wrapper">
+                    <div  style="margin:20px">
+                        <span class="left-value">Reason For No Experience</span>
+                        <span class="right-value">{!objCandidateApplication.reasonNoWorkExperience}</span>
+                    </div>
+                    </div>
+                    <div class="wrapper">
+                    <div  style="margin:20px">
+                        <span class="left-value" >Other Reason</span>
+                        <span class="right-value">{!objCandidateApplication.otherReason}</span>
+                    </div>
+                    </div>
+                
+                
+                <apex:repeat value="{!lstWkWrapper}" var="wk">
+                    <div  class="wrapper" >
+                        <div  style="margin:20px">
+                            <span class="left-value" >{!wk.title}</span>
+                            <span class="right-value">{!wk.value}</span>
+                        </div>
+                    </div>
+                </apex:repeat>
+                <p style="margin-top:30px">Documents Upload</p>
+                <apex:repeat value="{!mapOfDocLinkIdVsDocRelated}" var="key" >
+                    <apex:variable value="{!mapOfDocLinkIdVsDocRelated[key]}" var="documentDetails" />
+                    <div  class="wrapper" >
+                        <div  style="margin:20px">
+                            <span class="left-value" >{!documentDetails.documentTitle}</span>
+                            <span class="right-value"><a class="link"  download="myimage"  href="{!documentDetails.docUrl}">{!If(documentDetails.docUrl != '', 'Preview', '' )} </a></span>
+                        </div>
+                    </div>
+                </apex:repeat>
+                <div class="header-4">
+                    <apex:outputText value="{!objBatch.Document_Disclaimer__c}" escape="false"></apex:outputText>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Document Gulidline Accepted</span>
+                        <span class="right-value">{!objCandidateApplication.documentsDeclarationAccepted}</span>
+                    </div>
+                </div>
+                <apex:outputPanel rendered="{!objCandidateApplication.documentsDeclarationAcceptedDateAndTime != '' && objCandidateApplication.documentsDeclarationAcceptedDateAndTime != null}">
+                    <p class="header-1">Submitted at {!objCandidateApplication.documentsDeclarationAcceptedDateAndTime}</p>
+                </apex:outputPanel>
+
+                
+                <p style="margin-top:30px">Scholarship</p>
+                <apex:repeat value="{!mapOfScholrshipNameVsDocRelated}" var="scholarshipName">
+                    <apex:variable var="documentDetails" value="{!mapOfScholrshipNameVsDocRelated[scholarshipName]}" /> 
+                    <div class="header-3">{!documentDetails.documentTitle}</div>
+                    <div class="header-4"> {!documentDetails.documentDescription}</div>
+                </apex:repeat>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Scholarship Applied?</span>
+                        <span class="right-value">{!objAdditionalDetail.scholarshipApplied}</span>
+                    </div>
+                </div>
+                <apex:repeat value="{!mapOfScholrshipNameVsDocRelated}" var="scholarshipName">
+                    <apex:variable var="documentDetails" value="{!mapOfScholrshipNameVsDocRelated[scholarshipName]}" /> 
+                    <apex:outputPanel rendered="{!documentDetails.scholarshipApplied}">
+                        <div  class="wrapper" >
+                            <div  style="margin:20px">
+                                <span class="left-value" >{!documentDetails.documentTitle}</span>
+                            <span class="right-value"><a class="link"  download="myimage"  href="{!documentDetails.docUrl}">{!If(documentDetails.docUrl != '', 'Preview', '' )} </a></span>
+                            </div>
+                        </div>
+                    </apex:outputPanel>
+                </apex:repeat>
+                <p style="margin-top:30px">Terms</p>
+                <div class="header-4">
+                    <apex:outputText value="{!objBatch.Terms_Disclaimer__c}" escape="false"></apex:outputText>
+                </div>
+                <div  class="wrapper" >
+                    <div  style="margin:20px">
+                        <span class="left-value" >Terms of Agreement Agreed?</span>
+                        <span class="right-value">{!objCandidateApplication.termsOfAggrement}</span>
+                    </div>
+                </div>
+                <apex:outputPanel rendered="{!objCandidateApplication.termsOfAggrementDateAndTime != '' && objCandidateApplication.termsOfAggrementDateAndTime != null}">
+                    <p class="header-1">Submitted at {!objCandidateApplication.termsOfAggrementDateAndTime}</p>
+                </apex:outputPanel>
+                
+            </div>
+           
+        </body>
+    </html>
+</apex:page>

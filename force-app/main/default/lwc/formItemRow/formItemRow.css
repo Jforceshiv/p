@@ -1,0 +1,233 @@
+.fir-card {
+    background: #ffffff;
+    border-radius: 0.375rem;
+    border: 1px solid #dddbda;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.15s ease;
+    margin-bottom: 0;
+    overflow: visible;
+}
+
+.fir-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.fir-card--dirty {
+    border-left: 3px solid #0070d2;
+}
+
+.fir-card--dragging {
+    opacity: 0.45;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    border: 2px dashed #0070d2;
+    transform: scale(0.98);
+}
+
+.fir-card--dragover {
+    border: 2px solid #0070d2;
+    box-shadow: 0 0 0 3px rgba(0, 112, 210, 0.18);
+}
+
+/* ── Drag Handle ─────────────────────────────────────────────────────── */
+.fir-drag-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    flex-shrink: 0;
+    cursor: grab;
+    color: #b0adab;
+    user-select: none;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: color 0.1s ease, background 0.1s ease;
+}
+
+.fir-drag-handle:hover {
+    color: #0070d2;
+    background: rgba(0, 112, 210, 0.06);
+}
+
+.fir-drag-handle:active {
+    cursor: grabbing;
+    color: #005fb2;
+}
+
+.fir-drag-dots {
+    font-size: 1rem;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────── */
+.fir-card-header {
+    background: #f8f8f8;
+    border-bottom: 1px solid #e5e5e5;
+    border-radius: 0.375rem 0.375rem 0 0;
+    min-height: 2.75rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.fir-order-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #16325c;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.fir-type-icon {
+    flex-shrink: 0;
+    --sds-c-icon-color-foreground-default: #0070d2;
+}
+
+.fir-question-preview {
+    font-size: 0.875rem;
+    color: #3e3e3c;
+    font-weight: 500;
+    flex: 1;
+    min-width: 0;
+    padding: 0 0.5rem;
+}
+
+.fir-dirty-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0070d2;
+    flex-shrink: 0;
+    animation: fir-pulse 1.5s infinite;
+}
+
+@keyframes fir-pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+}
+
+.fir-actions {
+    gap: 0.125rem;
+}
+
+.fir-delete-btn {
+    --sds-c-button-color-background: transparent;
+    --sds-c-button-icon-color: #c23934;
+}
+
+.fir-delete-btn:hover {
+    --sds-c-button-icon-color: #a61c17;
+}
+
+/* ── Body ────────────────────────────────────────────────────────────── */
+.fir-card-body {
+    animation: fir-slide-in 0.15s ease;
+}
+
+@keyframes fir-slide-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.fir-checkbox-col {
+    padding-top: 1.75rem;
+}
+
+/* ── Options ─────────────────────────────────────────────────────────── */
+.fir-options-section {
+    background: #f4f6f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 0.25rem;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.fir-options-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #706e6b;
+    letter-spacing: 0.05em;
+}
+
+.fir-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.fir-option-row {
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.25rem;
+    padding: 0.375rem 0.5rem;
+    gap: 0.5rem;
+}
+
+.fir-option-row:hover {
+    border-color: #0070d2;
+}
+
+.fir-opt-reorder {
+    flex-direction: column;
+    gap: 1px;
+    flex-shrink: 0;
+}
+
+.fir-opt-reorder lightning-button-icon {
+    --sds-c-button-icon-color: #b0adab;
+}
+
+.fir-opt-reorder lightning-button-icon:hover {
+    --sds-c-button-icon-color: #0070d2;
+}
+
+.fir-option-bullet {
+    flex-shrink: 0;
+    --sds-c-icon-color-foreground-default: #b0adab;
+}
+
+.fir-correct-toggle {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.fir-remove-opt {
+    flex-shrink: 0;
+    --sds-c-button-icon-color: #b0adab;
+}
+
+.fir-remove-opt:hover {
+    --sds-c-button-icon-color: #c23934;
+}
+
+.fir-no-options {
+    text-align: center;
+    padding: 0.75rem;
+}
+
+/* ── Rating ──────────────────────────────────────────────────────────── */
+.fir-rating-preview {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.fir-star {
+    --sds-c-icon-color-foreground-default: #ffc72c;
+}
+
+/* ── Text hint ───────────────────────────────────────────────────────── */
+.fir-text-hint {
+    display: flex;
+    align-items: center;
+    background: #f0f7ff;
+    border: 1px solid #c9daf8;
+    border-radius: 0.25rem;
+    --sds-c-icon-color-foreground-default: #0070d2;
+}

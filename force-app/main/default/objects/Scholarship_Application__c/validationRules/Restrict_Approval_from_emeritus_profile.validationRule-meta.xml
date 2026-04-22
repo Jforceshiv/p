@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Restrict_Approval_from_emeritus_profile</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISPICKVAL(  Scholarship_Status__c , &quot;Approved&quot;),
+ISCHANGED(  Scholarship_Status__c ),
+NOT(OR($Profile.Name = &quot;System Administrator&quot;,
+$Profile.Name = &quot;VIT University Community User&quot;,
+$Profile.Name = &quot;BU University Community User&quot;)))</errorConditionFormula>
+    <errorMessage>You do not have the required permissions to set the Status to Approved.</errorMessage>
+</ValidationRule>

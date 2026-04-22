@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordAction</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="caseRecordTypeId" type="String" label="Case RecordType Id" role="inputOnly" />
+            <property name="defaultCategory" type="String" label="Default Category" role="inputOnly" />
+            <property name="defaultSubcategory" type="String" label="Default Subcategory" role="inputOnly" />
+            <property name="defaultSubSubcategory" type="String" label="Default Sub-Subcategory" role="inputOnly" />
+
+            <property name="selectedCategory" type="String" label="Selected Category" role="outputOnly" />
+            <property name="selectedSubcategory" type="String" label="Selected Subcategory" role="outputOnly" />
+            <property name="isSubCategoryOptionsExists" type="Boolean" label="Is Subcategory Options Exists" role="outputOnly" />
+            <property name="selectedSubSubcategory" type="String" label="Selected Sub-Subcategory" role="outputOnly" />
+            <property name="isSubSubCategoryOptionsExists" type="Boolean" label="Is Sub-Subcategory Options Exists" role="outputOnly" />
+        </targetConfig>
+        <targetConfig targets="lightning__RecordAction">
+            <actionType>ScreenAction</actionType>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>URL__c</fullName>
+    <description>URL pointing to supporting or reference documents submitted as part of the asset approval request.</description>
+    <inlineHelpText>Enter the link to the document or folder containing supporting information for this request.</inlineHelpText>
+    <label>URL</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Url</type>
+</CustomField>

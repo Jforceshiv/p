@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Refund_Amount__c</fullName>
+    <description>Represents the total refundable amount before any deductions. This field does not indicate the final refunded amount but the maximum amount eligible for a refund. If no deductions are applied, this amount will be the refunded amount.</description>
+    <inlineHelpText>Enter the total refundable amount before any deductions. The final refunded amount will be calculated after applying deductions.</inlineHelpText>
+    <label>Refund Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>VIT</fullName>
+    <active>true</active>
+    <description>Record Type for VIT Student Document</description>
+    <label>VIT</label>
+    <picklistValues>
+        <picklist>Admission_Counsellor__c</picklist>
+        <values>
+            <fullName>Ashlesha Waghmare</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gurpreet Kaur</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Natasha Vaz</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>true</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Document_Source__c</picklist>
+        <values>
+            <fullName>DigiLocker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gazetted%2FNotarised</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Self-attested</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Student</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Provisional_Status__c</picklist>
+        <values>
+            <fullName>Original Document Uploaded</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Provisional Document Uploaded</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Document Approved</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Document Created</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Document Initial Approval Granted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Document Not Eligible</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Document Re-Submitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Document Rejected</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Document Rejected by L1</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Document Rejected by L2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Document Submitted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>On Hold</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Query Response to L2</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Raise Query to L1</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Type_of_Document__c</picklist>
+        <values>
+            <fullName>Aadhaar Card</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Passport</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

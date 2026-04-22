@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validation_Rule_Contact_Number</fullName>
+    <active>true</active>
+    <description>Ensures that the phone number contains exactly 10 digits without any spaces, special characters, or extra digits</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Mobile_Number__c)),
+  OR(
+    LEN(Mobile_Number__c) &lt;&gt; 10,
+    NOT(REGEX(Mobile_Number__c, &quot;^[0-9]{10}$&quot;)),
+    Mobile_Number__c = &quot;0000000000&quot;
+  )
+)</errorConditionFormula>
+    <errorDisplayField>Mobile_Number__c</errorDisplayField>
+    <errorMessage>Mobile Number must contain exactly 10 digits, should not include spaces or special characters, and cannot be all zeroes.</errorMessage>
+</ValidationRule>

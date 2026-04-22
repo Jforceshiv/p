@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pin_Code__c</fullName>
+    <description>Postal code of applicant&apos;s residence.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the correct 6-digit PIN/ZIP code of the current residence.</inlineHelpText>
+    <label>Pin Code</label>
+    <precision>6</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

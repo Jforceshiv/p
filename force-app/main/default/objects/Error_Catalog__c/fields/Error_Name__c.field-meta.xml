@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Error_Name__c</fullName>
+    <description>A brief and descriptive name for the error (e.g., &quot;Unauthorized Access&quot;, &quot;Validation Failed&quot;). Helps users and developers quickly understand the nature of the issue.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Short, human-readable title for the error.</inlineHelpText>
+    <label>Error Name</label>
+    <length>255</length>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

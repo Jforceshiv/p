@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Number_of_Licenses_Requested__c</fullName>
+    <description>Stores the total number of licenses the user is requesting as part of this service request.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the total number of additional licenses required for this request. This should reflect the exact quantity the user or department needs.</inlineHelpText>
+    <label>Number of Licenses Requested</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

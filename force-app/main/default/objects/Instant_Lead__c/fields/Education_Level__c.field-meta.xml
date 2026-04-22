@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Education_Level__c</fullName>
+    <description>Captures the lead’s highest level of academic or professional qualification at the time of registration.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Select the most recent or highest academic qualification the lead has completed (e.g., High School, Bachelor&apos;s, Master&apos;s, PhD, Diploma, etc.). This information helps determine eligibility for specific programs and tailor the counseling process accordingly.</inlineHelpText>
+    <label>Education Level</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

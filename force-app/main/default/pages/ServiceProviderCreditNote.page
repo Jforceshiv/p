@@ -1,0 +1,271 @@
+<!--
+  @description       : 
+  @author            : Hrithik Gupta
+  @group             : 
+  @last modified on  : 04-17-2025
+  @last modified by  : Hrithik Gupta
+-->
+<apex:page standardStylesheets="false" sidebar="false" showHeader="false" cache="false" renderAs="pdf" controller="ServiceProviderInvoiceController">
+    <head>
+        <title>Service Provider Invoice</title>
+    </head>
+    <body style="font-size: 16px;">
+        <header>
+            <div>
+                <h1 style="text-align: center; font-family: 'Times New Roman', Times, serif;">
+                    Credit Note
+                </h1>
+            </div>
+        </header>
+        <main>
+            <section>
+                <table style="width:100%;">
+                    <tr>
+                        <td style="width:70%;">
+                            <div>
+                                <span><b>{!objSPDetail.companyName}</b></span><br/>
+                                <p style="width:80%; margin:0px;">{!objSPDetail.street},{!objSPDetail.city},<br/>
+                                    {!objStateCountry.state},<br/>
+                                    {!objStateCountry.country} {!objSPDetail.postalCode}
+                                </p>
+                            </div>
+                        </td>
+                        <td style="width:30%; height:100%;">
+                            <div>
+                                <table>
+                                    <tr>
+                                        <th style=" text-align: right;">Date :</th>
+                                        <td>
+                                            <apex:outputText value="{0, date, d/MM/yyyy}">
+                                                <apex:param value="{!objSPInvoice.Credit_Note_Date__c}" />
+                                            </apex:outputText>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th>Credit Note No :</th>
+                                        <td>{!objSPInvoice.Credit_Note_Number__c}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Invoice Ref. No:</th>
+                                        <td>{!invoiceReferenceNumber}</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Invoice Ref. Date:</th>
+                                        <td>{!invoiceReferenceDate}</td>
+                                    </tr>
+                                </table>
+                                
+                                
+                            </div>
+                        </td>
+                    </tr>
+                </table>         
+            </section>
+            <br/>
+            <section>
+                <table style="width:100%; font-size: 14px;">
+                    <tr>
+                        <th>Bill &amp; Shipped To:</th>
+                        <td><b>EruLearning Solutions Private Limited</b></td>
+                    </tr>
+                    <tr>
+                        <th>Address:</th>
+                        <td>Office No 303, 3rd Floor,</td>
+                    </tr>
+                    <tr>
+                        <th></th>
+                        <td>INIZIO, Cardinal Gracious Road,<br/>Andheri East, Mumbai 400 099<br/>India<br/></td>
+                    </tr>
+                    <tr>
+                        <th>State:</th>
+                        <td>Maharashtra</td>
+                    </tr>
+                    <tr>
+                        <th>State Code:</th>
+                        <td>27</td>
+                    </tr>
+                    <tr>
+                        <th>GSTIN:</th>
+                        <td>27AAECE4630P1ZB</td>
+                    </tr>
+                    <tr>
+                        <th>Place of Supply:</th>
+                        <td>Maharashtra</td>
+                    </tr>
+                </table>
+            </section><br/>
+            <section style="margin:3rem 0px;">
+                <div style="{!IF(objSPDetail.gstType == 'IGST', 'display:block' , 'display:none')}">
+                    <table style="border: 1px solid black; width: 100%; border-collapse: collapse;" >
+                        <thead style="text-align:center">
+                            <tr>
+                                <th style="border:1px solid black; border-collapse: collapse; width:60%; padding:4px 0px;">Description</th>
+                                <th style="border:1px solid black; border-collapse: collapse; width:40%;">INR</th>
+                            </tr>
+                        </thead>
+                        <tbody style="text-align:center">
+                            <!-- <tr>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:60%; text-align:left;">Commission for the month of {!objSPInvoice.Payment_Month__c} {!objSPInvoice.Payment_Year__c}</td>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:40%;"></td>
+                            </tr> -->
+                            <tr>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:60%;">Credit Note</td>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:40%;">{!objSPInvoice.Debit_Base_Amount__c}</td>
+                            </tr>
+                            <tr>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:60%; text-align:left;">Tax Details: </td>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:40%;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-bottom:1px solid black; border-collapse: collapse; width:60%;">Add : I G S T  @ 18%</td>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-bottom:1px solid black; border-collapse: collapse; width:40%;">{!objSPInvoice.IGST_Debit__c}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="{!IF(objSPDetail.gstType == 'CGST + SGST', 'display:block' , 'display:none')}">
+                    <table style="border: 1px solid black; width: 100%; border-collapse: collapse;" >
+                        <thead style="text-align:center">
+                            <tr>
+                                <th style="border:1px solid black; border-collapse: collapse; width:60%; padding:4px 0px;">Description</th>
+                                <th style="border:1px solid black; border-collapse: collapse; width:40%;">INR</th>
+                            </tr>
+                        </thead>
+                        <tbody style="text-align:center">
+                            <tr>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:60%; text-align:left;">Commission for the month of {!objSPInvoice.Payment_Month__c} {!objSPInvoice.Payment_Year__c}</td>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:40%;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:60%;">Base Amount</td>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:40%;">{!objSPInvoice.Debit_Base_Amount__c}</td>
+                            </tr>
+                            <tr>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:60%; text-align:left;">Tax Deatils: </td>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:40%;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:60%;">Add : C G S T  @ 9%</td>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:40%;">{!objSPInvoice.CGST_Debit__c}</td>
+                            </tr>
+                            <tr>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-bottom:1px solid black; border-collapse: collapse; width:60%;">Add : S G S T  @ 9%</td>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-bottom:1px solid black; border-collapse: collapse; width:40%;">{!objSPInvoice.SGST_Debit__c}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="{!IF(objSPDetail.gstType == 'No GST', 'display:block' , 'display:none')}">
+                    <table style="border: 1px solid black; width: 100%; border-collapse: collapse;" >
+                        <thead style="text-align:center">
+                            <tr>
+                                <th style="border:1px solid black; border-collapse: collapse; width:60%; padding:4px 0px;">Description</th>
+                                <th style="border:1px solid black; border-collapse: collapse; width:40%;">INR</th>
+                            </tr>
+                        </thead>
+                        <tbody style="text-align:center">
+                            <tr>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:60%; text-align:left;">Commission for the month of {!objSPInvoice.Payment_Month__c} {!objSPInvoice.Payment_Year__c}</td>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-collapse: collapse; width:40%;"></td>
+                            </tr>
+                            <tr>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-bottom:1px solid black; border-collapse: collapse; width:60%;">Base Amount</td>
+                                <td style="border-right:1px solid black; border-left:1px solid black; border-bottom:1px solid black; border-collapse: collapse; width:40%;">{!objSPInvoice.Debit_Base_Amount__c}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <br/>
+                <div>
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:60%;"> </td>
+                            <td style="width:40%; text-align:center;">Total - {!objSPInvoice.Debit_Amount__c}
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+            <br/>
+            <section>
+                <div style="{!IF(objSPDetail.gstType == 'No GST', 'display:block' , 'display:none')}">
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:65%;">
+                                <table>
+                                    <tr>
+                                        <th style="font-size: 14px;">PAN :</th>
+                                        <td style="font-size: 14px;">{!objSPDetail.panCard}</td>
+                                    </tr>
+                                    <tr>
+                                        <th style="font-size: 16px;">Service Accounting Code :</th>
+                                        <td style="font-size: 16px;">996111</td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="border:1px solid rgb(7, 7, 7); position:relative">
+                                <div style="height: 100px; margin-0; padding:0;">
+                                    <p style="font-size:12px; position:absolute; top: 0; margin:4px 0 0 4px; padding:0; ">For {!objSPDetail.companyName}</p>
+                                    <p style=" position:absolute;bottom: 0; margin:0 0 0 4px; padding:0; "><b>Authorized Signatory</b></p>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                <div style="{!IF(objSPDetail.gstType != 'No GST', 'display:block' , 'display:none')}">
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="width:65%;">
+                                <table>
+                                    <tr>
+                                        <th style="font-size: 14px;">PAN :</th>
+                                        <td style="font-size: 14px;">{!objSPDetail.panCard}</td>
+                                    </tr>
+                                    <tr>
+                                        <th style="font-size: 14px;">GSTIN :</th>
+                                        <td style="font-size: 14px;">{!objSPDetail.gstNumber}</td>
+                                    </tr>
+                                    <tr>
+                                        <th style="font-size: 16px;">Service Accounting Code :</th>
+                                        <td style="font-size: 16px;">996111</td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td style="border:1px solid rgb(7, 7, 7); position:relative">
+                                <div style="height: 100px; margin-0; padding:0;">
+                                    <p style="font-size:12px; position:absolute; top: 0; margin:4px 0 0 4px; padding:0; ">For {!objSPDetail.companyName}</p>
+                                    <p style=" position:absolute;bottom: 0; margin:0 0 0 4px; padding:0; "><b>Authorized Signatory</b></p>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                
+            </section>
+            <br/>
+            <section>
+                <p>Transfer the amount to bank account details mentioned below:</p>
+                <table style="width:100%;">
+                    <tr>
+                        <th style="font-size: 14px; width:28%;">Beneficiary Name:</th>
+                        <td>{!objSPDetail.companyName}</td>
+                    </tr>
+                    <tr>
+                        <th style="font-size: 14px; width:28%;">Name of the bank &amp; Branch:</th>
+                        <td>{!objSPDetail.bankName}</td>
+                    </tr>
+                    <tr>
+                        <th style="font-size: 14px; width:28%;">Account Number:</th>
+                        <td>{!objSPDetail.accountNumber}</td>
+                    </tr>
+                    <tr>
+                        <th style="font-size: 14px; width:28%;">IFSC Code:</th>
+                        <td>{!objSPDetail.ifscCode}</td>
+                    </tr>
+                </table>
+            </section>
+           
+        </main>
+    </body>
+</apex:page>

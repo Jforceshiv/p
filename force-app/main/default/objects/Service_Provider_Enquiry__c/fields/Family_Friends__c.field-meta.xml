@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Family_Friends__c</fullName>
+    <description>Family or friends supporting the enquiry.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>List any family or friends associated with or involved in the business plan.</inlineHelpText>
+    <label>Family / Friends</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

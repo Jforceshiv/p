@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Assigned_To__c</fullName>
+    <description>The user currently responsible for investigating or resolving this error.</description>
+    <inlineHelpText>The user currently responsible for investigating or resolving this error.</inlineHelpText>
+    <label>Assigned To</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Tech Team</fullName>
+                <default>true</default>
+                <label>Tech Team</label>
+            </value>
+            <value>
+                <fullName>Product Team</fullName>
+                <default>false</default>
+                <label>Product Team</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

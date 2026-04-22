@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>To_Service_Provider__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Specifies the Service Provider/Regional Office to whom the lead will be assigned when this routing rule matches or when selected as the default fallback.</description>
+    <inlineHelpText>Select the Service Provider/Regional Office that will be assigned as the Lead when this rule is applied.</inlineHelpText>
+    <label>To Service Provider</label>
+    <referenceTo>Service_Provider__c</referenceTo>
+    <relationshipLabel>Lead Routings (To Service Provider)</relationshipLabel>
+    <relationshipName>Lead_Routings1</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

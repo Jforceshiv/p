@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enquiry_Status_Description__c</fullName>
+    <description>Details about the current status of the enquiry.</description>
+    <inlineHelpText>Provide a brief explanation or remarks regarding the enquiry status.</inlineHelpText>
+    <label>Enquiry Status Description</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Casual browsing</fullName>
+                <default>false</default>
+                <label>Casual browsing</label>
+            </value>
+            <value>
+                <fullName>Did not enquire</fullName>
+                <default>false</default>
+                <label>Did not enquire</label>
+            </value>
+            <value>
+                <fullName>Profile does not match</fullName>
+                <default>false</default>
+                <label>Profile does not match</label>
+            </value>
+            <value>
+                <fullName>Looking for some other segment</fullName>
+                <default>false</default>
+                <label>Looking for some other segment</label>
+            </value>
+            <value>
+                <fullName>Budget not there</fullName>
+                <default>false</default>
+                <label>Budget not there</label>
+            </value>
+            <value>
+                <fullName>Language issue</fullName>
+                <default>false</default>
+                <label>Language issue</label>
+            </value>
+            <value>
+                <fullName>Location not suitable</fullName>
+                <default>false</default>
+                <label>Location not suitable</label>
+            </value>
+            <value>
+                <fullName>Looking for Job</fullName>
+                <default>false</default>
+                <label>Looking for Job</label>
+            </value>
+            <value>
+                <fullName>Budget issue</fullName>
+                <default>false</default>
+                <label>Budget issue</label>
+            </value>
+            <value>
+                <fullName>Avoiding calls</fullName>
+                <default>false</default>
+                <label>Avoiding calls</label>
+            </value>
+            <value>
+                <fullName>Change of plans</fullName>
+                <default>false</default>
+                <label>Change of plans</label>
+            </value>
+            <value>
+                <fullName>Number switched off</fullName>
+                <default>false</default>
+                <label>Number switched off</label>
+            </value>
+            <value>
+                <fullName>Does not want to set up office</fullName>
+                <default>false</default>
+                <label>Does not want to set up office</label>
+            </value>
+            <value>
+                <fullName>Does not want to set up Team as required</fullName>
+                <default>false</default>
+                <label>Does not want to set up Team as required</label>
+            </value>
+            <value>
+                <fullName>Starting some other business</fullName>
+                <default>false</default>
+                <label>Starting some other business</label>
+            </value>
+            <value>
+                <fullName>Not profitable venture</fullName>
+                <default>false</default>
+                <label>Not profitable venture</label>
+            </value>
+            <value>
+                <fullName>Can&apos;t devote time</fullName>
+                <default>false</default>
+                <label>Can&apos;t devote time</label>
+            </value>
+            <value>
+                <fullName>License fee is high</fullName>
+                <default>false</default>
+                <label>License fee is high</label>
+            </value>
+            <value>
+                <fullName>Not responding to calls</fullName>
+                <default>false</default>
+                <label>Not responding to calls</label>
+            </value>
+            <value>
+                <fullName>Profile rejected - CEO + Business Head</fullName>
+                <default>false</default>
+                <label>Profile rejected - CEO + Business Head</label>
+            </value>
+            <value>
+                <fullName>License fee + application fee remittance</fullName>
+                <default>false</default>
+                <label>License fee + application fee remittance</label>
+            </value>
+            <value>
+                <fullName>Documents cleared</fullName>
+                <default>false</default>
+                <label>Documents cleared</label>
+            </value>
+            <value>
+                <fullName>Final meeting with CEO + Business head</fullName>
+                <default>false</default>
+                <label>Final meeting with CEO + Business head</label>
+            </value>
+            <value>
+                <fullName>Final discussion pending</fullName>
+                <default>false</default>
+                <label>Final discussion pending</label>
+            </value>
+            <value>
+                <fullName>Final discussion is done</fullName>
+                <default>false</default>
+                <label>Final discussion is done</label>
+            </value>
+            <value>
+                <fullName>Arranging funds</fullName>
+                <default>false</default>
+                <label>Arranging funds</label>
+            </value>
+            <value>
+                <fullName>Soft copy of documents received</fullName>
+                <default>false</default>
+                <label>Soft copy of documents received</label>
+            </value>
+            <value>
+                <fullName>Meeting with LC fixed</fullName>
+                <default>false</default>
+                <label>Meeting with LC fixed</label>
+            </value>
+            <value>
+                <fullName>Meeting with ZM - Channel Management fixed</fullName>
+                <default>false</default>
+                <label>Meeting with ZM - Channel Management fixed</label>
+            </value>
+            <value>
+                <fullName>Profile shortlisted</fullName>
+                <default>false</default>
+                <label>Profile shortlisted</label>
+            </value>
+            <value>
+                <fullName>Can&apos;t decide the location</fullName>
+                <default>false</default>
+                <label>Can&apos;t decide the location</label>
+            </value>
+            <value>
+                <fullName>Lost Lead - Chance of wingback</fullName>
+                <default>false</default>
+                <label>Lost Lead - Chance of wingback</label>
+            </value>
+            <value>
+                <fullName>Profile rejected - CD / CM</fullName>
+                <default>false</default>
+                <label>Profile rejected - CD / CM</label>
+            </value>
+            <value>
+                <fullName>Staff of existing AEP</fullName>
+                <default>false</default>
+                <label>Staff of existing AEP</label>
+            </value>
+            <value>
+                <fullName>Financial issues</fullName>
+                <default>false</default>
+                <label>Financial issues</label>
+            </value>
+            <value>
+                <fullName>Currently pursuing other business. Will think.</fullName>
+                <default>false</default>
+                <label>Currently pursuing other business. Will think.</label>
+            </value>
+            <value>
+                <fullName>Professional commitment</fullName>
+                <default>false</default>
+                <label>Professional commitment</label>
+            </value>
+            <value>
+                <fullName>No one to handle this business</fullName>
+                <default>false</default>
+                <label>No one to handle this business</label>
+            </value>
+            <value>
+                <fullName>Not a profitable venture</fullName>
+                <default>false</default>
+                <label>Not a profitable venture</label>
+            </value>
+            <value>
+                <fullName>Checking for other brands</fullName>
+                <default>false</default>
+                <label>Checking for other brands</label>
+            </value>
+            <value>
+                <fullName>More nurturing required</fullName>
+                <default>false</default>
+                <label>More nurturing required</label>
+            </value>
+            <value>
+                <fullName>Decision pending</fullName>
+                <default>false</default>
+                <label>Decision pending</label>
+            </value>
+            <value>
+                <fullName>Need time to decide</fullName>
+                <default>false</default>
+                <label>Need time to decide</label>
+            </value>
+            <value>
+                <fullName>Business Discussion is done</fullName>
+                <default>false</default>
+                <label>Business Discussion is done</label>
+            </value>
+            <value>
+                <fullName>Meeting to be scheduled</fullName>
+                <default>false</default>
+                <label>Meeting to be scheduled</label>
+            </value>
+            <value>
+                <fullName>Meeting done</fullName>
+                <default>false</default>
+                <label>Meeting done</label>
+            </value>
+            <value>
+                <fullName>Meeting with ZM - Channel Development fixed</fullName>
+                <default>false</default>
+                <label>Meeting with ZM - Channel Development fixed</label>
+            </value>
+            <value>
+                <fullName>Busy at present, call back later</fullName>
+                <default>false</default>
+                <label>Busy at present, call back later</label>
+            </value>
+            <value>
+                <fullName>Call after office hours</fullName>
+                <default>false</default>
+                <label>Call after office hours</label>
+            </value>
+            <value>
+                <fullName>In a meeting</fullName>
+                <default>false</default>
+                <label>In a meeting</label>
+            </value>
+            <value>
+                <fullName>Network issues</fullName>
+                <default>false</default>
+                <label>Network issues</label>
+            </value>
+            <value>
+                <fullName>Travelling</fullName>
+                <default>false</default>
+                <label>Travelling</label>
+            </value>
+            <value>
+                <fullName>Introduction mail sent</fullName>
+                <default>false</default>
+                <label>Introduction mail sent</label>
+            </value>
+            <value>
+                <fullName>Business model discussion pending</fullName>
+                <default>false</default>
+                <label>Business model discussion pending</label>
+            </value>
+            <value>
+                <fullName>Wrong no</fullName>
+                <default>false</default>
+                <label>Wrong no</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Disconnecting the calls</fullName>
+                <default>false</default>
+                <label>Disconnecting the calls</label>
+            </value>
+            <value>
+                <fullName>RNR</fullName>
+                <default>false</default>
+                <label>RNR</label>
+            </value>
+            <value>
+                <fullName>Yes</fullName>
+                <default>false</default>
+                <label>Yes</label>
+            </value>
+            <value>
+                <fullName>No</fullName>
+                <default>false</default>
+                <label>No</label>
+            </value>
+            <value>
+                <fullName>Sign off sheet completed</fullName>
+                <default>false</default>
+                <label>Sign off sheet completed</label>
+            </value>
+            <value>
+                <fullName>Handover sheet completed</fullName>
+                <default>false</default>
+                <label>Handover sheet completed</label>
+            </value>
+            <value>
+                <fullName>Email generated</fullName>
+                <default>false</default>
+                <label>Email generated</label>
+            </value>
+            <value>
+                <fullName>SFDC Onboarding done</fullName>
+                <default>false</default>
+                <label>SFDC Onboarding done</label>
+            </value>
+            <value>
+                <fullName>Handover done</fullName>
+                <default>false</default>
+                <label>Handover done</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

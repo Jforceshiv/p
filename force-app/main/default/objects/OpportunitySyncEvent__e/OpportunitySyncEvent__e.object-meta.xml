@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Event used to asynchronously trigger Opportunity synchronization processes such as API callouts or downstream integrations after an Opportunity stage changes to Closed Won.</description>
+    <eventType>HighVolume</eventType>
+    <label>Opportunity Sync Event</label>
+    <pluralLabel>Opportunity Sync Events</pluralLabel>
+    <publishBehavior>PublishImmediately</publishBehavior>
+</CustomObject>

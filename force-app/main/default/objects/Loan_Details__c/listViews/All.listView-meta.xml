@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Loan_Type__c</columns>
+    <columns>Applied_For_Loan__c</columns>
+    <columns>Subvention_Rate__c</columns>
+    <columns>Product__c</columns>
+    <columns>Down_Payment_Made__c</columns>
+    <columns>Tenure__c</columns>
+    <columns>Interest_Rate__c</columns>
+    <columns>Loan_Amount__c</columns>
+    <columns>Loan_Order_Id__c</columns>
+    <columns>Loan_Order_Status__c</columns>
+    <columns>Loan_Application_Approved__c</columns>
+    <columns>Loan_Application_Cancelled__c</columns>
+    <columns>Loan_Id__c</columns>
+    <columns>Opportunity__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Loan_Cancel_Letter_URL__c</field>
+        <operation>notEqual</operation>
+    </filters>
+    <label>All</label>
+</ListView>

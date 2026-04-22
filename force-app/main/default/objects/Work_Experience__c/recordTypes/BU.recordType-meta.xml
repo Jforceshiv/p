@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BU</fullName>
+    <active>true</active>
+    <label>BU</label>
+    <picklistValues>
+        <picklist>Admission_Counsellor__c</picklist>
+        <values>
+            <fullName>Abhishek Kashyap</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Apurva Negi</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Ashad Intekhab</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gurpreet Kaur</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Harpreet Bajwa</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Harpreet Kaur</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Harpreet Singh Arora</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Jyoti Rani</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manisha Sadarangani</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Mariola Dsouza</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Natasha Vaz</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nidhi Bagga</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>None</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Parwinder Kaur</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shailendra Kumar</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shilpi Kumari</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Shivangi Sharma</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Sonia Bhat</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Suhas C</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Job_Function__c</picklist>
+        <values>
+            <fullName>Administration</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Advertising%2FMarketing%2FPR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Business Development%2FSales</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Consulting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Customer Service</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Education</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Engineering%2FDesign</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Entrepreneurship</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Finance Accounting</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>General Management</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Government Affairs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Health Care</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Human Resources%2FTraining</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Information Systems%2FTechnology</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Legal%2FCompliance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Manufacturing%2FProduction</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Military</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Operations%2FLogistics</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>R%26D%2FProduct Development</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Strategic Planning</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Salary__c</picklist>
+        <values>
+            <fullName>0-3 lakhs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10 lakhs - 15 lakhs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>15 lakhs - 25 lakhs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>25 lakhs%2B</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>3 lakhs - 6 lakhs</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>6 lakhs - 10 lakhs</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

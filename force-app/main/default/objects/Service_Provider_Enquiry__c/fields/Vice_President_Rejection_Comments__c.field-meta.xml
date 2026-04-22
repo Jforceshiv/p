@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vice_President_Rejection_Comments__c</fullName>
+    <description>Remarks from VP in case of rejection.</description>
+    <inlineHelpText>Why Should the Prospect be onboarded as Service Provider of Emeritus ? Provide reason(s) if the enquiry was rejected by the Vice President.</inlineHelpText>
+    <label>Vice President Rejection Comments</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

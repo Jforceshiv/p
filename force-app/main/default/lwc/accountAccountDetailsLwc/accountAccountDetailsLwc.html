@@ -1,0 +1,134 @@
+<!--
+  @description       : 
+  @author            : HrithikGupta
+  @group             : 
+  @last modified on  : 02-25-2026
+  @last modified by  : Hrithik Gupta
+-->
+<template>
+    <template lwc:if={accData}>
+      <lightning-accordion allow-multiple-sections-open active-section-name="Personal Details">
+        <lightning-accordion-section name="Personal Details" label="Personal Details">
+          <div class="card-container">
+            <table class="details-table">
+              <tr class="table-row">
+                <th class="table-header">Reference No</th>
+                <td class="table-separator">:</td>
+                <td class="table-data">{accData.referenceNumber}</td>
+              </tr>
+              <tr class="table-row">
+                <th class="table-header">First Name</th>
+                <td class="table-separator">:</td>
+                <td class="table-data">{accData.FirstName}</td>
+              </tr>
+              <tr class="table-row">
+                <th class="table-header">Last Name</th>
+                <td class="table-separator">:</td>
+                <td class="table-data">{accData.LastName}</td>
+              </tr>
+              <tr class="table-row">
+                <th class="table-header">Program</th>
+                <td class="table-separator">:</td>
+                <td class="table-data">{accData.programName}</td>
+              </tr>
+              <tr class="table-row">
+                <th class="table-header">Service Provider</th>
+                <td class="table-separator">:</td>
+                <td class="table-data">{accData.serviceProvider}</td>
+              </tr>
+              <tr class="table-row">
+                <th class="table-header">DOB</th>
+                <td class="table-separator">:</td>
+                <td class="table-data">{accData.personBirthdate}</td>
+              </tr>
+              <tr class="table-row">
+                <th class="table-header">Parent Name</th>
+                <td class="table-separator">:</td>
+                <td class="table-data">{accData.parentName}</td>
+              </tr>
+            </table>
+          </div>
+        </lightning-accordion-section>
+
+        <lightning-accordion-section name="Academic Details" label="Academic Details">
+          <div class="card-container">
+            <aside>
+              <b class="section-title">Class 12<sup>th</sup>/Diploma Detail</b>
+              <div class="detail-item">
+                <span class="detail-label">Year of Completion(12th)</span>
+                <span class="detail-value">{accData.yearOfCompletion12}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Name of School(12th)</span>
+                <span class="detail-value">{accData.nameOfSchool12}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Name of Board(12th)</span>
+                <span class="detail-value">{accData.nameOfStateBoard12}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Institution Location</span>
+                <span class="detail-value">{accData.locationOfSchool}</span>
+              </div>
+            </aside>
+          </div>
+          <hr class="section-divider">
+          <div class="card-container">
+            <aside>
+              <b class="section-title">Graduation</b>
+              <div class="detail-item">
+                <span class="detail-label">Course Name</span>
+                <span class="detail-value">{accData.courseNameGraduation}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Total Duration in Years</span>
+                <span class="detail-value">{accData.totalGraduaionYear}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Degree-Granting Institution</span>
+                <span class="detail-value">{accData.nameOfInstutuationGraduation}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Year Obtained Graduation</span>
+                <span class="detail-value">{accData.yearObtainedGraduation}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Graduation Marks</span>
+                <span class="detail-value">{accData.graduationMarks}%</span>
+              </div>
+            </aside>
+          </div>
+          <template lwc:if={accData.completedPostGraduation}>
+            <hr class="section-divider">
+            <div class="card-container">
+              <aside>
+                <b class="section-title">Post Graduation</b>
+                <div class="detail-item">
+                  <span class="detail-label">Course Name</span>
+                  <span class="detail-value">{accData.courseNamePostGraduation}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Total Duration in Years</span>
+                  <span class="detail-value">{accData.totalPostGraduaionYear}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Degree-Granting Institution</span>
+                  <span class="detail-value">{accData.nameOfInstutuationPostGraduation}</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Year Obtained Post Graduation</span>
+                  <span class="detail-value">{accData.yearObtainedPostGraduation}</span>
+                </div>
+              </aside>
+            </div>
+          </template>
+        </lightning-accordion-section>
+
+      </lightning-accordion>
+    </template>
+    <template lwc:else>
+      <div class="error-container">
+        <p class="error-message">Error: Record not found for recordId - {recordId}</p>
+      </div>
+    </template>
+</template>

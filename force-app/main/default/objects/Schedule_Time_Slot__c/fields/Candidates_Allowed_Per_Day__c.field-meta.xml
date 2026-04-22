@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Candidates_Allowed_Per_Day__c</fullName>
+    <externalId>false</externalId>
+    <formula>MFLOOR((((End_time__c - Start_time__c)/(60*1000))/ Per_Call_Schedule_Minutes__c)* Total_Counselors__c )</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Candidates Allowed Per Day</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mother_s_background__c</fullName>
+    <description>Professional or academic background of the mother.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Provide details about the mother’s occupation or educational qualifications.</inlineHelpText>
+    <label>Mother’s background</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,152 @@
+<!--
+  @description       : 
+  @author            : @BK
+  @group             : 
+  @last modified on  : 17-03-2026
+  @last modified by  : @BK
+-->
+<template>
+    <div class="slds-page-header slds-page-header_record-home">
+        <div class="slds-page-header__row">
+            <div class="slds-page-header__col-title">
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <span class="slds-icon_container slds-icon-standard-case">
+                            <svg class="slds-icon slds-page-header__icon" aria-hidden="true">
+                                <use xlink:href="/_slds/icons/standard-sprite/svg/symbols.svg#case"></use>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <div class="slds-page-header__name">
+                            <div class="slds-page-header__name-title">
+                                <h1>
+                                    <span class="slds-page-header__title slds-truncate"
+                                        title="Raise an Internal Ticket">Raise an Internal Ticket</span>
+                                </h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <template if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+
+    <div class="slds-grid slds-p-top_small slds-grid_align-center">
+        <div class="slds-col slds-size_2-of-3">
+            <lightning-card>
+                <h3 slot="title">
+                    <lightning-icon icon-name="action:new_child_case" size="small"></lightning-icon>
+                    New Case
+                </h3>
+                <div class="slds-card__body slds-p-around_small">
+                    <div class="slds-grid slds-grid_vertical">
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning-select  label="Type" value={objCase.Type}  data-field="Type"
+                                onchange={handleChange} variant="label-inline" options={types} required class="required-field">
+                            </lightning-select>
+                        </div>
+
+						<template if:false={isSPPRofile}>
+							<div class="slds-col slds-size_1-of-1">
+								<lightning-select  label="Team" value={objCase.Internal_Category__c}  data-field="Internal_Category__c"
+									onchange={handleChange} variant="label-inline" options={categories} required class="required-field">
+								</lightning-select>
+							</div>
+						</template>
+
+						<template lwc:if={isCategoryRO}>
+							<div class="slds-col slds-size_1-of-1">
+								<lightning-select  label="Category" value={objCase.Internal_Sub_Category__c}  data-field="Internal_Sub_Category__c"
+									onchange={handleChange} variant="label-inline" options={subCategoryOptions} required class="required-field">
+								</lightning-select>
+							</div>
+
+							<div class="slds-col slds-size_1-of-1">
+								<lightning-select label="Sub Category" data-field="Internal_Category_Other_Reason__c" value={objCase.Internal_Category_Other_Reason__c} 
+									onchange={handleChange} variant="label-inline" options={subSubCategoryOptions} required class="required-field">
+								</lightning-select>
+							</div>
+						</template>
+
+						<template lwc:else>
+							<div class="slds-col slds-size_1-of-1">
+								<lightning-input label="Category" value={objCase.Internal_Sub_Category__c}  data-field="Internal_Sub_Category__c"
+									onchange={handleChange} variant="label-inline" required class="required-field">
+								</lightning-input>
+							</div>
+						</template>
+
+						<div class="slds-col slds-size_1-of-1">
+							<lightning-input 
+								label="CC (Email IDs)" 
+								data-field="CC_Emails__c" 
+								onchange={handleCCEmail} 
+								variant="label-inline" 
+								placeholder={ccEmailPlaceholder}
+								class="ccEmailField" 
+								disabled={isCCEmailDisabled}
+								onblur={handleCCEmailBlur} 
+								onkeydown={handleCCEmailKeydown}>
+							</lightning-input>
+
+							<div class="container">
+								<template for:each={emailList} for:item="email">
+									<lightning-pill 
+										key={email} 
+										label={email} 
+										data-eid={email} 
+										onremove={handleRemoveEmail} 
+										class="slds-text-body_small">
+									</lightning-pill>
+								</template>
+							</div>
+						</div>
+						
+					
+						<div class="slds-col slds-size_1-of-1">
+							<lightning-textarea label="Description" data-field="Description" value={objCase.Description} 
+								onchange={handleChange} variant="label-inline" required class="required-field">
+							</lightning-textarea>
+						</div>
+
+						<div class="slds-col slds-size_1-of-1">
+							<div class="slds-form-element slds-form-element_horizontal">
+								<lightning-input type="checkbox" label="Do you want to attach related files/screenshots ?"
+									onchange={handleCheckChange} unchecked> 
+								</lightning-input>
+							</div>
+						</div>
+
+						<template if:true={isUploadFile}>
+							<div class="slds-col slds-size_1-of-1">
+								<div class="slds-form-element slds-form-element_horizontal">
+									<lightning-input type="file" class="text fileUpload required-field" label="Attachment"
+										onchange={handleFileUploaded} accept={acceptedFormats} variant="destructive-text"
+										multiple required>
+									</lightning-input>
+								</div>
+								<div class="container">
+									<template for:each={filesUploaded} for:item="file">
+										<lightning-pill key={file.title} label={file.title} data-fid={file.title}
+											onremove={handleRemove} class="slds-text-body_small"></lightning-pill>
+									</template>
+								</div>
+								<p class="container">File size should be less than 3MB(pdf, png, jpg, jpeg, doc,ppt, xls) formats </p>
+							</div>
+						</template>
+                    </div>
+                </div>
+				<div slot="footer">
+					<div class="slds-col slds-size_1-of-1 slds-grid slds-grid_align-center slds-gutters">
+						<div class="slds-col"><lightning-button variant="brand" type="submit" label="Save" onclick={handleSubmit}></lightning-button></div>
+						<div class="slds-col"><lightning-button variant="neutral" type="button" label="Cancel" onclick={handleCancel}></lightning-button></div>
+					</div>
+				</div>
+            </lightning-card>
+        </div>
+    </div>
+</template>

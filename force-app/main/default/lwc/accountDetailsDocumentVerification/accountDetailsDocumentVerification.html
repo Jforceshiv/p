@@ -1,0 +1,261 @@
+<!--
+  @description       : 
+  @author            : HrithikGupta
+  @group             : 
+  @last modified on  : 03-06-2026
+  @last modified by  : Hrithik Gupta
+-->
+
+<template>
+	<template lwc:if={accData}>
+		<lightning-accordion allow-multiple-sections-open onsectiontoggle={handleSectionToggle}
+			active-section-name={activeSections}>
+			<lightning-accordion-section name="Personal Details" label="Personal Details">
+				<div class="card-container">
+					<table class="details-table">
+						<tr class="table-row">
+							<th class="table-header">
+								<template if:true={isBUSchool}>
+									Application No
+								</template>
+								<template if:false={isBUSchool}>
+									Reference No 
+								</template>
+							</th>
+							<td class="table-data">{accData.registrationNo}</td>
+						</tr>
+						<tr class="table-row">
+							<th class="table-header">First Name</th>
+							<td class="table-data">{accData.firstName}</td>
+						</tr>
+						<tr class="table-row">
+							<th class="table-header">Last Name</th>
+							<td class="table-data">{accData.lastName}</td>
+						</tr>
+						<template if:true={isVITOrBUSchool}>
+							<tr class="table-row">
+								<th class="table-header">Full Name as per UG Certificate</th>
+								<td class="table-data">{accData.fullNameUGCertificate}</td>
+							</tr>
+						</template>
+						<tr class="table-row">
+							<th class="table-header">Program</th>
+							<td class="table-data">{accData.programName}</td>
+						</tr>
+						<tr class="table-row">
+							<th class="table-header">DOB</th>
+							<td class="table-data">{accData.personBirthdate}</td>
+						</tr>
+						<tr class="table-row">
+							<th class="table-header">Are you a citizen of India</th>
+							<td class="table-data">{accData.areYouCitizenOfIndia}</td>
+						</tr>
+						<template if:true={isVITOrBUSchool}>
+							<tr class="table-row">
+								<th class="table-header">Father Name</th>
+								<td class="table-data">{accData.fatherName}</td>
+							</tr>
+							<tr class="table-row">
+								<th class="table-header">Mother Name</th>
+								<td class="table-data">{accData.motherName}</td>
+							</tr>
+							<tr class="table-row">
+								<th class="table-header">Community</th>
+								<td class="table-data">{accData.community}</td>
+							</tr>
+						</template>
+					</table>
+				</div>
+			</lightning-accordion-section>
+
+			<lightning-accordion-section name="Academic Details" label="Academic Details">
+				<template lwc:if={accData.isBachelorProgram}>
+					<div class="card-container">
+						<aside>
+							<b class="section-title">Class 10<sup>th</sup> Detail</b>
+							<div class="detail-item">
+								<span class="detail-label">Year of Completion(10th)</span>
+								<span class="detail-value">{accData.yearOfCompletion10}</span>
+							</div>
+							<div class="detail-item">
+								<span class="detail-label">Name of School(10th)</span>
+								<span class="detail-value">{accData.nameOfSchool10}</span>
+							</div>
+							<div class="detail-item">
+								<span class="detail-label">Name of Board(10th)</span>
+								<span class="detail-value">{accData.nameOfStateBoard10}</span>
+							</div>
+							<div class="detail-item">
+								<span class="detail-label">Institution Location</span>
+								<span class="detail-value">{accData.locationOfSCCSchool}</span>
+							</div>
+						</aside>
+					</div>
+					<hr class="section-divider">
+					<div class="card-container">
+						<aside>
+							<b class="section-title">Class 12<sup>th</sup>/Diploma Detail</b>
+							<div class="detail-item">
+								<span class="detail-label">Year of Completion(12th)</span>
+								<span class="detail-value">{accData.yearOfCompletion12}</span>
+							</div>
+							<div class="detail-item">
+								<span class="detail-label">Name of School(12th)</span>
+								<span class="detail-value">{accData.nameOfSchool12}</span>
+							</div>
+							<div class="detail-item">
+								<span class="detail-label">Name of Board(12th)</span>
+								<span class="detail-value">{accData.nameOfStateBoard12}</span>
+							</div>
+							<div class="detail-item">
+								<span class="detail-label">Institution Location</span>
+								<span class="detail-value">{accData.locationOfSchool}</span>
+							</div>
+						</aside>
+					</div>
+				</template>
+				<template lwc:else>
+					<template if:true={isVITOrBUSchool}>
+						<div class="card-container">
+							<aside>
+								<b class="section-title">Class 12<sup>th</sup>/Diploma Detail</b>
+								<div class="detail-item">
+									<span class="detail-label">Year of Completion(12th)</span>
+									<span class="detail-value">{accData.yearOfCompletion12}</span>
+								</div>
+								<div class="detail-item">
+									<span class="detail-label">Name of School(12th)</span>
+									<span class="detail-value">{accData.nameOfSchool12}</span>
+								</div>
+								<div class="detail-item">
+									<span class="detail-label">Name of Board(12th)</span>
+									<span class="detail-value">{accData.nameOfStateBoard12}</span>
+								</div>
+								<div class="detail-item">
+									<span class="detail-label">Institution Location</span>
+									<span class="detail-value">{accData.locationOfSchool}</span>
+								</div>
+							</aside>
+						</div>
+						<hr class="section-divider">
+					</template>
+					<div class="card-container">
+						<aside>
+							<b class="section-title">Graduation</b>
+							<div class="detail-item">
+								<span class="detail-label">Course Name</span>
+								<span class="detail-value">{accData.courseNameGraduation}</span>
+							</div>
+							<template if:true={isVITOrBUSchool}>
+								<div class="detail-item">
+									<span class="detail-label">Total Duration in Years</span>
+									<span class="detail-value">{accData.totalGraduationYear}</span>
+								</div>
+							</template>
+							<div class="detail-item">
+								<span class="detail-label">Degree-Granting Institution</span>
+								<span class="detail-value">{accData.nameOfInstitutionGraduation}</span>
+							</div>
+							<div class="detail-item">
+								<span class="detail-label">Year Obtained Graduation</span>
+								<span class="detail-value">{accData.yearObtainedGraduation}</span>
+							</div>
+							<div class="detail-item">
+								<span class="detail-label">Graduation Marks</span>
+								<span class="detail-value"><lightning-formatted-number value={accData.graduationMarks} format-style="decimal" maximum-fraction-digits="2"></lightning-formatted-number>%</span>
+							</div>
+							<template if:true={isUserAccess}>
+								<div style="margin-top: 8px;">
+									<lightning-button-icon icon-name="utility:edit" variant="bare" alternative-text="Edit" onclick={editGraduateMarks}></lightning-button-icon>
+								</div>
+							</template>
+							<template if:true={isEditGraduateMarks}>
+								<div style="margin-top: 12px;">
+									<lightning-input data-field="graduationMarks" data-id={accData.accountId} field-name="graduationMarks" label="Graduation Marks" value={accData.graduationMarks} onchange={graduateMarksChange}></lightning-input>
+									<lightning-button class="slds-m-top_small" style="margin-right: 8px;" data-id={accData.accountId} variant="brand" name="cancel" label="Cancel" onclick={cancelGraduateMarks}></lightning-button>
+									<lightning-button class="slds-m-top_small" variant="brand" name="save" label="Save" onclick={saveGraduateMarks}></lightning-button>
+								</div>
+							</template>
+							<template if:false={isVITOrBUSchool}>
+								<div class="detail-item">
+									<span class="detail-label">Undergraduate Cumulative Percentage</span>
+									<span class="detail-value">{accData.cGPA}%</span>
+								</div>
+								<div class="detail-item">
+									<span class="detail-label">GPA Conversion</span>
+									<span class="detail-value">{accData.gPA}</span>
+								</div>
+							</template>
+						</aside>
+					</div>
+					<template lwc:if={accData.completedPostGraduation}>
+						<hr class="section-divider">
+						<div class="card-container">
+							<aside>
+								<b class="section-title">Post Graduation</b>
+								<div class="detail-item">
+									<span class="detail-label">Course Name</span>
+									<span class="detail-value">{accData.courseNamePostGraduation}</span>
+								</div>
+								<div class="detail-item">
+									<span class="detail-label">Total Duration in Years</span>
+									<span class="detail-value">{accData.totalPostGraduationYear}</span>
+								</div>
+								<div class="detail-item">
+									<span class="detail-label">Degree-Granting Institution</span>
+									<span class="detail-value">{accData.nameOfInstitutionPostGraduation}</span>
+								</div>
+								<div class="detail-item">
+									<span class="detail-label">Year Obtained Post Graduation</span>
+									<span class="detail-value">{accData.yearObtainedPostGraduation}</span>
+								</div>
+							</aside>
+						</div>
+					</template>
+				</template>
+			</lightning-accordion-section>
+
+			<lightning-accordion-section name="Work Experience" label="Work Experience">
+				<template for:each={lstWorkExperience} for:item="workExperience" for:index="index">
+					<div class="work-item" key={workExperience.workExperienceId}>
+						<div class="detail-item">
+							<span class="detail-label"><b>Company Name</b></span>
+							<span class="detail-value">{workExperience.companyName}</span>
+						</div>
+						<div class="detail-item">
+							<span class="detail-label">Job Function</span>
+							<span class="detail-value">{workExperience.jobFunction}</span>
+						</div>
+						<div class="detail-item">
+							<span class="detail-label">Job Title</span>
+							<span class="detail-value">{workExperience.jobTitle}</span>
+						</div>
+						<div class="detail-item">
+							<span class="detail-label">Months of Experience</span>
+							<span class="detail-value">{workExperience.monthOfExperience}</span>
+						</div>
+						<template if:true={isUserAccess}>
+							<div style="margin-top: 8px;">
+								<lightning-button-icon icon-name="utility:edit" data-id={workExperience.workExperienceId} variant="bare" alternative-text="Edit" onclick={editWorkExperience}></lightning-button-icon>
+							</div>
+						</template>
+						<template if:true={workExperience.isEditMode}>
+							<div style="margin-top: 12px;">
+								<lightning-input data-field="monthOfExperience" data-id={workExperience.workExperienceId} field-name="monthOfExperience" label="Month Of Experience" value={workExperience.monthOfExperience} onchange={workExperienceFieldChange}></lightning-input>
+								<lightning-button class="slds-m-top_small" style="margin-right: 8px;" data-id={workExperience.workExperienceId} variant="brand" name="cancel" label="Cancel" onclick={cancelWorkExperienceForm}></lightning-button>
+								<lightning-button class="slds-m-top_small" variant="brand" name="save" label="Save" data-id={workExperience.workExperienceId} onclick={saveFormWorkExperience}></lightning-button>
+							</div>
+						</template>
+					</div>
+				</template>
+			</lightning-accordion-section>
+
+		</lightning-accordion>
+	</template>
+	<template lwc:else>
+		<div class="error-container">
+			<p class="error-message">Error: Record not found for recordId - {recordId}</p>
+		</div>
+	</template>
+
+</template>

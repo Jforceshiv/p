@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Logo_Image__c</fullName>
+    <description>This is the description that will be shown in the field&apos;s details, often when you&apos;re viewing or configuring the field within Salesforce.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Enter the URL of the logo image stored as a Static Resource or an external URL. This field will be used to display the logo for the school.
+e.g.:School_Images/&lt;School_Logo.png&gt;</inlineHelpText>
+    <label>Logo Image</label>
+    <length>255</length>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

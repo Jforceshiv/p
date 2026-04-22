@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Segment__c</fullName>
+    <description>Business or market segment the enquiry falls under.</description>
+    <inlineHelpText>Indicate the applicable category (e.g., Higher Education, Executive Education).</inlineHelpText>
+    <label>Segment</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <controllingField>Type_of_industry__c</controllingField>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Edtech</fullName>
+                <default>false</default>
+                <label>Edtech</label>
+            </value>
+            <value>
+                <fullName>Non Edtech</fullName>
+                <default>false</default>
+                <label>Non Edtech</label>
+            </value>
+            <value>
+                <fullName>B2B sales</fullName>
+                <default>false</default>
+                <label>B2B sales</label>
+            </value>
+            <value>
+                <fullName>B2C sales</fullName>
+                <default>false</default>
+                <label>B2C sales</label>
+            </value>
+            <value>
+                <fullName>B2B2C Sales</fullName>
+                <default>false</default>
+                <label>B2B2C Sales</label>
+            </value>
+            <value>
+                <fullName>Non Sales</fullName>
+                <default>false</default>
+                <label>Non Sales</label>
+            </value>
+            <value>
+                <fullName>Not captured</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Not captured</label>
+            </value>
+            <value>
+                <fullName>Staff of another SP</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Staff of another SP</label>
+            </value>
+        </valueSetDefinition>
+        <valueSettings>
+            <controllingFieldValue>Education</controllingFieldValue>
+            <valueName>Edtech</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Education</controllingFieldValue>
+            <valueName>Non Edtech</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Non Education</controllingFieldValue>
+            <valueName>B2B sales</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Non Education</controllingFieldValue>
+            <valueName>B2C sales</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Non Education</controllingFieldValue>
+            <valueName>B2B2C Sales</valueName>
+        </valueSettings>
+        <valueSettings>
+            <controllingFieldValue>Non Education</controllingFieldValue>
+            <valueName>Non Sales</valueName>
+        </valueSettings>
+    </valueSet>
+</CustomField>

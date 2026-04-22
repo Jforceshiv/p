@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Batch__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>Related to batches of Student</description>
+    <label>Batch</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Batch__c.Is_Visible_On_Landing_Page__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Batch__c</referenceTo>
+    <relationshipLabel>Instant Leads</relationshipLabel>
+    <relationshipName>Quick_Leads</relationshipName>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

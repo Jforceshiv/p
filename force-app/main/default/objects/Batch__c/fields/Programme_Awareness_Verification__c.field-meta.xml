@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Programme_Awareness_Verification__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>This checkbox controls the visibility of the Programme Awareness Verification tab on the Enrollments page. When selected, the tab becomes visible. Programme Awareness Verification is mandatory for the student confirmation process.</description>
+    <inlineHelpText>Select this checkbox to make the Programme Awareness Verification tab visible in the Enrollments section. This verification is required for the student confirmation process.</inlineHelpText>
+    <label>Programme Awareness Verification</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

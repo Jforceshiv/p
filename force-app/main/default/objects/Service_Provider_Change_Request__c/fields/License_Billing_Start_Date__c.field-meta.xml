@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>License_Billing_Start_Date__c</fullName>
+    <description>Represents the date on which the license is assigned or allocated to the user/customer, marking the beginning of its usage lifecycle.</description>
+    <inlineHelpText>Enter the date when the license was allocated. This date is used to track license usage and may be referenced for billing or validity calculations.</inlineHelpText>
+    <label>License Billing Start Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

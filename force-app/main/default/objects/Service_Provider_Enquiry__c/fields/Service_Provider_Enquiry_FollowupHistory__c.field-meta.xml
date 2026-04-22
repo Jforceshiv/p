@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Provider_Enquiry_FollowupHistory__c</fullName>
+    <description>Record of past follow-up interactions.</description>
+    <inlineHelpText>Tracks all follow-ups or communication made for the enquiry.</inlineHelpText>
+    <label>Service Provider Enquiry FollowupHistory</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

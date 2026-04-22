@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>End_Date_cannot_be_before_Start_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+OR(
+End_Date_Time__c &lt;= Start_Date_Time__c,
+Start_Date_Time__c &lt; DATETIMEVALUE(TODAY()),
+End_Date_Time__c &lt;= NOW()
+),
+NOT(ISCHANGED(Percentage__c))
+)</errorConditionFormula>
+    <errorMessage>Start and End dates/times must be in the future, with End occurring after Start.</errorMessage>
+</ValidationRule>

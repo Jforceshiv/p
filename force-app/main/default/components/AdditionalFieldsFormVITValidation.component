@@ -1,0 +1,1252 @@
+<apex:component >
+    <script>
+        $(document).ready(function() {
+            // Elements
+            const $tabs = $('.tab');
+            const $sections = $('.section');
+            const $successMessage = $('#additionalForm_successMessage');
+            
+            // Helper function to get the actual field ID with namespace
+            function getActualFieldId(baseId) {
+                // Try to find the actual ID in the DOM
+                const $field = $(`[id$="${baseId}"]`);
+                if ($field.length > 0) {
+                    return $field.attr('id');
+                }
+                return baseId;
+            }
+            
+            // Tab switching
+            $tabs.on('click', function() {
+                const targetId = $(this).data('target');
+                
+                // Update active tab
+                $tabs.removeClass('active');
+                $(this).addClass('active');
+                
+                // Update active section
+                $sections.removeClass('active');
+                $('#' + targetId).addClass('active');
+                
+                // Hide success message
+                $successMessage.hide();
+                if (targetId == 'additionalForm_review') {
+                    $('.spinner').show();
+                    callSaveAdditionalDetails();
+                }
+            });
+            
+            // Next buttons
+            // $('.next-btn').on('click', function(e) {
+            //     e.preventDefault();
+            //     if (validateCurrentSection()) {
+            //         const nextId = $(this).data('next');
+            //         $(`.tab[data-target="${nextId}"]`).click();
+                    
+            //         if (nextId === 'review') {
+            //             updateReviewSection();
+            //         }
+            //     }
+            // });
+
+            
+
+            
+            // Previous buttons
+            $('body').on('click', '.prev-btn', function () {
+                const prevId = $(this).data('prev');
+                $(`.tab[data-target="${prevId}"]`).click();
+            })
+
+            $('body').on('change', '[id$=additionalForm_same]', function () {
+                handleSameAddressCheckbox($(this));
+            })
+
+            if ($('[id$=hdn_additionalForm_same]').val() != null && $('[id$=hdn_additionalForm_same]').val() != '' && $('[id$=hdn_additionalForm_same]').val() === 'true') {
+                $('[id$="additionalForm_same"]').prop('checked', true);
+                $('[id$=additionalForm_same]').trigger('change');
+            }
+            
+            // Handle "Use current address as permanent address" checkbox
+            function handleSameAddressCheckbox(event) {
+                const $checkbox = $('[id$=additionalForm_same]');
+                const $permanentFields = $('.permanent-field');
+                if (event.prop('checked')) {
+                // if ($checkbox.prop('checked')) {
+                    // Validate current address fields are not empty
+                    // Base field IDs (without namespace)
+                    const currentFieldIds = [
+                        'additionalForm_cstr',
+                        'additionalForm_ccity', 
+                        'additionalForm_cstate',
+                        'additionalForm_cpin',
+                        'additionalForm_ccountry',
+                        'additionalForm_cemail',
+                        'additionalForm_cmob',
+                        'additionalForm_cph',
+                        'additionalForm_carea'
+                    ];
+                    
+                    let isValid = true;
+                    let missingFields = [];
+                    
+                    // Check all required fields
+                    currentFieldIds.forEach(function(baseId) {
+                        // Find the actual field with namespace
+                        const $field = $(`[id$="${baseId}"]`);
+                                                
+                        if ($field.length === 0) {
+                            isValid = false;
+                            missingFields.push(baseId.replace('additionalForm_', '').replace('c', ''));
+                        } else if (!$field.val() || $field.val().trim() === '') {
+                            isValid = false;
+                            // Try to get label text
+                            let labelText = baseId.replace('additionalForm_', '').replace('c', '');
+                            
+                            // Try different ways to find the label
+                            const $label = $field.prev('label');
+                            if ($label.length) {
+                                labelText = $label.text().replace('*', '').trim();
+                            } else {
+                                // Try the label with "for" attribute
+                                const fieldId = $field.attr('id');
+                                const $labelFor = $(`label[for="${fieldId}"]`);
+                                if ($labelFor.length) {
+                                    labelText = $labelFor.text().replace('*', '').trim();
+                                } else {
+                                    // Try label containing the field name
+                                    const fieldName = baseId.replace('additionalForm_', '');
+                                    $('label').each(function() {
+                                        if ($(this).text().toLowerCase().includes(fieldName.substring(1))) {
+                                            labelText = $(this).text().replace('*', '').trim();
+                                        }
+                                    });
+                                }
+                            }
+                            
+                            missingFields.push(labelText);
+                            
+                            // Highlight missing field
+                            $field.addClass('is-invalid');
+                            $field.css('border-color', '#dc3545');
+                        }
+                    });
+                    
+                    if (!isValid) {
+                        $checkbox.prop('checked', false);
+                        // alert('Please fill all current address fields before using this option.\nMissing fields: ' + missingFields.join(', '));
+                        // callSweetAlert("Error", 'Please fill all current address fields before using this option.\nMissing fields: ' + missingFields.join(', '), 'error');
+                        callSweetAlert("Error", 'Please fill all current address fields before using this option.', 'error');
+                        return;
+                    }
+                    
+                    // Copy values from current to permanent
+                    const mapping = {
+                        'additionalForm_cstr': 'additionalForm_pstr',
+                        'additionalForm_ccity': 'additionalForm_pcity',
+                        'additionalForm_cstate': 'additionalForm_pstate',
+                        'additionalForm_cpin': 'additionalForm_ppin',
+                        'additionalForm_ccountry': 'additionalForm_pcountry',
+                        'additionalForm_cemail': 'additionalForm_pemail',
+                        'additionalForm_cmob': 'additionalForm_pmob',
+                        'additionalForm_cph': 'additionalForm_pph',
+                        'additionalForm_carea': 'additionalForm_parea'
+                    };
+                    
+                    $.each(mapping, function(currentBaseId, permanentBaseId) {
+                        // Find actual IDs with namespace
+                        const $currentField = $(`[id$="${currentBaseId}"]`);
+                        const $permanentField = $(`[id$="${permanentBaseId}"]`);
+                        
+                        if ($currentField.length && $permanentField.length) {
+
+                            $permanentField.val($currentField.val());
+                            
+                            // Make permanent fields read-only and style them
+                            $permanentField.prop('readonly', true);
+                            $permanentField.prop('disabled', true);
+                            $permanentField.addClass('copied-field');
+                            setTimeout(function() {
+                                if (currentBaseId == 'additionalForm_ccountry') {
+                                    $permanentField.val($currentField.val());
+                                    $('[id$=additionalForm_pcountry]').val($('[id$=additionalForm_ccountry]').val());
+                                    $('[id$=additionalForm_pcountry]').prop('readonly', true);
+                                    $('[id$=additionalForm_pcountry]').prop('disabled', true);
+                                    $('[id$=additionalForm_pcountry]').addClass('copied-field');
+
+                                }
+                                if (currentBaseId == 'additionalForm_cstate') {
+                                    $permanentField.val($currentField.val());
+                                    $('[id$=additionalForm_pstate]').val($('[id$=additionalForm_cstate]').val());
+                                    $('[id$=additionalForm_pstate]').prop('readonly', true);
+                                    $('[id$=additionalForm_pstate]').prop('disabled', true);
+                                    $('[id$=additionalForm_pstate]').addClass('copied-field');
+
+                                }
+                            },500)
+                            // Add a visual indicator
+                            const $parentDiv = $permanentField.closest('.mb-3');
+                            if ($parentDiv.length) {
+                                // Remove existing indicator first
+                                $parentDiv.find('.copied-indicator').remove();
+                                
+                                const $indicator = $('<div class="copied-indicator"></div>')
+                                    .css({
+                                        'font-size': '12px',
+                                        'color': '#28a745',
+                                        'margin-top': '5px',
+                                        'font-weight': '500'
+                                    })
+                                    .html('✓ Copied from current address');
+                                
+                                $parentDiv.append($indicator);
+                            }
+                        }
+                    });
+                    
+                    // Update checkbox label to show success
+                    const $label = $checkbox.next('label');
+                    if ($label.length) {
+                        $label.html('<span style="color: #28a745;">✓</span> Permanent address copied from current address');
+                    }
+                    
+                } else {
+                    // Clear copied indicator and restore fields
+                    $permanentFields.each(function() {
+                        const $field = $(this);
+                        $field.prop('readonly', false);
+                        $field.prop('disabled', false);
+                        $field.removeClass('copied-field');
+                        
+                        // Remove indicator if exists
+                        const $parentDiv = $field.closest('.mb-3');
+                        if ($parentDiv.length) {
+                            $parentDiv.find('.copied-indicator').remove();
+                        }
+                    });
+                    if ($('[id$=hdn_additionalForm_citizenOfIndia]').val() == 'Yes') {
+                        setTimeout(disablePermanentFields(), 500)
+                    }
+                    
+                    // Reset checkbox label
+                    const $label = $checkbox.next('label');
+                    if ($label.length) {
+                        $label.html('<span style="color: #0176d3;">✓</span> Use current address as permanent address');
+                    }
+                }
+
+            }
+
+            $('body').on('change', '[id$=additionalForm_rt]', function () {
+                $('[id$=hdn_additionalForm_RelationType]').val(this.value);
+                let fieldsMapping = ['additionalForm_occ', 'additionalForm_pai', 'additionalForm_pe', 'additionalForm_pm'];
+                let fieldsMapping2 = ['additionalForm_mo', 'additionalForm_mai', 'additionalForm_me', 'additionalForm_mm'];
+                fieldsMapping.forEach(element => {
+                    let relationValue = !this.value ? 'Parent' : this.value == 'Parent' ? 'Father' : this.value;
+                    updateFieldsAsPerRelationType(relationValue, element);
+                    if (this.value == 'Parent') {
+                        $('[id$=showAlternateContactInformation]').show();
+                        updateValidationForParentFields(fieldsMapping2, true);
+                    } else {
+                        $('[id$=showAlternateContactInformation]').hide();
+                        updateValidationForParentFields(fieldsMapping2, false);
+                    }
+                });
+            })
+
+            function updateFieldsAsPerRelationType(relationType, fieldId) {
+                let labelElement = $(`label[for="${fieldId}"]`);
+                let inputElement = $(`[id$="${fieldId}"]`);
+                let newLabel = relationType + "'s " + inputElement.attr('data-field-type');
+                labelElement.html(newLabel + '<span class="required-star">*</span>');
+                inputElement.attr('data-label', newLabel);
+            }
+
+            function updateValidationForParentFields(fieldsMapping2 , addClass) {
+                fieldsMapping2.forEach(element => {
+                    let inputElement = $(`[id$="${element}"]`);
+                    inputElement.removeClass('additionalForm_notnull')
+                    if (addClass) {
+                        inputElement.addClass('additionalForm_notnull')
+                    }
+                });
+            }
+
+            $('[id$=additionalForm_ccountry]').on('change', function () {
+                let countryCode = $(this).val() ? $(this).val() : $('[id$=hdn_additionalForm_ccountry]').val();
+                $('[id$=hdn_additionalForm_ccountry]').val(countryCode);
+                if (countryCode === 'India' || countryCode === 'IN') {
+                    $('[id$=additionalForm_cstate_section]').show();
+                    $('[id$=additionalForm_cstate]').removeClass('additionalForm_notnull');
+                    $('[id$=additionalForm_cstate]').addClass('additionalForm_notnull');
+                    if ($('[id$=hdn_additionalForm_citizenOfIndia]').val() == 'Yes') {
+                        $('[id$=additionalForm_cstate]').prop("disabled", true);
+                    } else {
+                        $('[id$=additionalForm_cstate]').prop("disabled", false);
+                    }
+                } else {
+                    $('[id$=additionalForm_cstate]').removeClass('additionalForm_notnull');
+                    $('[id$=additionalForm_cstate_section]').hide();
+                }
+            });
+
+            if ($('[id$=hdn_additionalForm_ccountry]').val() != null && $('[id$=hdn_additionalForm_ccountry]').val() != '') {
+                $('[id$=additionalForm_ccountry]').trigger('change');
+            }
+            
+
+            $('[id$=additionalForm_pcountry]').on('change', function () {
+                let countryCode = $(this).val() ? $(this).val() : $('[id$=hdn_additionalForm_pcountry]').val();
+                $('[id$=hdn_additionalForm_pcountry]').val(countryCode)
+                if (countryCode === 'India' || countryCode === 'IN') {
+                    $('[id$=additionalForm_pstate_section]').show();
+                    $('[id$=additionalForm_pstate]').removeClass('additionalForm_notnull');
+                    $('[id$=additionalForm_pstate]').addClass('additionalForm_notnull')
+                } else {
+                    $('[id$=additionalForm_pstate]').removeClass('additionalForm_notnull');
+                    $('[id$=additionalForm_pstate_section]').hide();
+                }
+            });
+
+            if ($('[id$=hdn_additionalForm_pcountry]').val() != null && $('[id$=hdn_additionalForm_pcountry]').val() != '') {
+                $('[id$=additionalForm_pcountry]').trigger('change');
+            }
+
+            
+            
+            $('body').on('change', '[id$=additionalForm_icountry]', function () {
+            // $('[id$=additionalForm_icountry]').on('change', function () {
+                let countryCode = $(this).val() ? $(this).val() : $('[id$=hdn_additionalForm_icountry]').val();
+                $('[id$=hdn_additionalForm_icountry]').val(countryCode)
+                if (countryCode === 'India' || countryCode === 'IN') {
+                    $('[id$=additionalForm_istate_section]').show();
+                    $('[id$=additionalForm_istate]').removeClass('additionalForm_notnull');
+                    $('[id$=additionalForm_istate]').addClass('additionalForm_notnull')
+                } else {
+                    $('[id$=additionalForm_istate]').removeClass('additionalForm_notnull');
+                    $('[id$=additionalForm_istate_section]').hide();
+                }
+            });
+
+            if ($('[id$=hdn_additionalForm_icountry]').val() != null && $('[id$=hdn_additionalForm_icountry]').val() != '') {
+                $('[id$=additionalForm_icountry]').trigger('change');
+            }
+
+            if ($('[id$=hdn_additionalForm_RelationType]').val() != null && $('[id$=hdn_additionalForm_RelationType]').val() != '') {
+                $('[id$=additionalForm_rt]').trigger('change');
+            }
+            if ($('[id$=hdn_additionalForm_citizenOfIndia]').val() != null && $('[id$=hdn_additionalForm_citizenOfIndia]').val() != '' &&  $('[id$=hdn_additionalForm_citizenOfIndia]').val() == 'Yes') {
+                setTimeout(disableFields, 500);
+            }
+
+
+            
+            
+            // Attach the function to the checkbox change event
+            $('body').on('change', '.current-field', function () {
+                $('[id$="additionalForm_same"]').prop('checked', false);
+                $('[id$=additionalForm_same]').trigger('change')
+            });
+            
+            // Validation
+            function validateCurrentSection() {
+                const $activeSection = $('.section.active');
+                const $fields = $activeSection.find('.form-control additionalForm_notnull, select');
+                
+                let isValid = true;
+                
+                $fields.each(function() {
+                    const $field = $(this);
+                    const $errorElement = $field.next('.invalid-feedback');
+                    
+                    // Reset
+                    $field.removeClass('is-invalid');
+                    if ($errorElement.length) {
+                        $errorElement.hide();
+                    }
+                    
+                    // Validate required fields (marked with *)
+                    const $label = $field.prev('label');
+                    if ($label.length && $label.html().includes('required-star')) {
+                        if (!$field.val().trim()) {
+                            isValid = false;
+                            $field.addClass('is-invalid');
+                            if ($errorElement.length) {
+                                $errorElement.show();
+                            }
+                        }
+                    }
+                    
+                    // Email validation
+                    if ($field.attr('type') === 'email' && $field.val().trim()) {
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!emailRegex.test($field.val())) {
+                            isValid = false;
+                            $field.addClass('is-invalid');
+                            if ($errorElement.length) {
+                                $errorElement.show();
+                            }
+                        }
+                    }
+                    
+                    // Phone number validation
+                    const fieldId = $field.attr('id') || '';
+                    if ((fieldId.includes('mobile') || fieldId.includes('phone') || fieldId.includes('mob')) && $field.val().trim()) {
+                        const phoneRegex = /^[\d\s\-\+\(\)]{10,15}$/;
+                        const digitsOnly = $field.val().replace(/\D/g, '');
+                        if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+                            isValid = false;
+                            $field.addClass('is-invalid');
+                            if ($errorElement.length) {
+                                $errorElement.text('Please enter a valid phone number (10-15 digits)').show();
+                            }
+                        }
+                    }
+                });
+                
+                return isValid;
+            }
+
+            
+            
+            // Update review section
+            // function updateReviewSection() {
+            //     // Implementation for review section update
+            // }
+            
+            // Clear validation on input
+            $('input, select, textarea').on('input', function() {
+                const $field = $(this);
+                $field.removeClass('is-invalid');
+                const $errorElement = $field.next('.invalid-feedback');
+                if ($errorElement.length) {
+                    $errorElement.hide();
+                }
+            });
+            
+            // Initialize
+            updateReviewSection();
+        });
+
+        function onCompleteAction(e, reviewElement) {
+            hideSpinner();
+            // e.preventDefault();
+            const nextId = reviewElement ? 'review' : $(e.currentTarget).data('next');
+            $(`.tab[data-target="${nextId}"]`).click();
+            if (nextId === 'review') {
+                updateReviewSection();
+            }
+        }
+
+        function validatePattern(patternName, value) {
+            switch (patternName) {
+                case 'additionalForm_email':
+                    var pattern = new RegExp(/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/g);
+                    return pattern.test(value);
+                case 'additionalForm_mm/yyyy':
+                    var pattern = new RegExp(/^(0[1-9]|1[0-2])\/([0-9]{4})$/gm);
+                    const [month, year] = value.split('/').map(Number)
+                    const inputDate = new Date(year, month - 1); // months are 0-based
+                    const today = new Date();
+                    const currentDate = new Date(today.getFullYear(), today.getMonth());
+                    if (inputDate > currentDate) {
+                        return false;
+                    }
+                    return pattern.test(value);
+                case 'additionalForm_percentage':
+                    var pattern = new RegExp("^(100(?:\\.0{1,2})?|[1-9]\\d?(?:\\.\\d{1,2})?)$");
+                    ;
+                    return pattern.test(value);
+                case 'additionalForm_deb':
+                    var pattern = new RegExp(/^\d{12}$/);
+                    return pattern.test(value);
+                case 'additionalForm_mm':
+                    var pattern = new RegExp(/^[1-9][0-9]{0,2}$/);
+                    return pattern.test(value);
+                case 'additionalForm_linkedinUrl':
+                    var pattern = new RegExp(/(ftp|http|https):\/\/?(?:www\.)?linkedin.com(\w+:{0,1}\w*@)?(\S+)(:([0-9])+)?(\/|\/([\w#!:.?+=&%@!\-\/]))?/);
+                    return pattern.test(value);
+                case 'additionalForm_numberOnly':
+                    var pattern = new RegExp(/^[0-9]*$/);
+                    return pattern.test(value);
+                case 'additionalForm_textOnly':
+                    var pattern = new RegExp(/^[a-zA-Z ]+$/);
+                    return pattern.test(value);
+                case 'additionalForm_alphaNumeric':
+                    var pattern = new RegExp(/^[a-zA-Z0-9 ]+$/);
+                    return pattern.test(value);
+                case 'additionalForm_doubleDigitNumber':
+                    var pattern = new RegExp(/^\d{1,2}$/);
+                    return pattern.test(value);
+
+
+                case 'additionalForm_mobileNumber':
+                    //console.log('mobileNumber called', $('[id$=country]').val());
+                    if ($('[id$=country]').val() == 'IN') {
+                        const pattern = new RegExp(/^\d{10}$/)
+                        return pattern.test(value);
+                    }
+                    else {
+                        const pattern = new RegExp(/^[0-9]*$/);
+                        return pattern.test(value);
+
+                    }
+
+                default:
+                    return true;
+            }
+        }
+
+        function triggerGeoCode(event) {
+            const zipId=event.target.dataset.addresstype;
+            const zipValue=event.target.value;
+            showSpinner();
+            const citizenValue = $('[id$=hdn_additionalForm_citizenOfIndia]').val();
+            if (citizenValue === 'No') {
+                hideSpinner();
+                return;
+            } else {
+                if(zipValue.length == 6){
+                    fetchDataFromPincode(zipValue, zipId);
+                } else {
+                    hideSpinner();
+                    callSweetAlert('Error', 'Enter a 6 digit pincode', 'error', true);
+                    if(zipId=='current'){
+                       $('[id$=additionalForm_cpin]').val(''); // Clear address fields if pincode is invalid for current address
+                    }
+                    else{
+                       $('[id$=additionalForm_ppin]').val(''); // Clear address fields if pincode is invalid for permanent address
+                    }
+                
+                }
+            }
+
+        }
+
+        function checkPincode() {
+
+            $('.spinner').hide();
+            var message = $("[id$=postalCodeMessage]").val();
+            const addressType = $("[id$=addressTypeHidden]").val();
+            console.log(' checkPincode called');
+               
+            //console.log('message',message);
+            if(message.includes('Error')){
+                callSweetAlert('Error', 'Enter a valid pincode', 'error', true);
+                if(addressType=='current'){
+                   $('[id$=additionalForm_cpin]').val(''); // Clear address fields if pincode is invalid for current address
+                }
+                else{
+                   $('[id$=additionalForm_ppin]').val(''); // Clear address fields if pincode is invalid for permanent address
+                }
+                
+            }
+            if ($('[id$=hdn_additionalForm_citizenOfIndia]').val() == 'Yes') {
+                disableFields();
+            }
+            // setTimeout(disableFields, 500);
+            if (addressType=='current') {
+                $('[id$="additionalForm_same"]').prop('checked', false);
+                $('[id$=additionalForm_same]').trigger('change')
+            }
+
+        }
+
+        function disableFields() {
+            $("[id$=additionalForm_ccountry]").prop("disabled", true);
+            $("[id$=additionalForm_cstate]").prop("disabled", true);
+            $("[id$=additionalForm_pcountry]").prop("disabled", true);
+            $("[id$=additionalForm_pcountry]").val("IN");
+            $("[id$=additionalForm_pstate_section]").show();
+            $("[id$=additionalForm_pstate]").prop("disabled", true);
+            $("[id$=additionalForm_ccity]").prop("disabled", true);
+            $("[id$=additionalForm_pcity]").prop("disabled", true);
+        }
+
+        function disablePermanentFields() {
+            $("[id$=additionalForm_pcountry]").prop("disabled", true);
+            $("[id$=additionalForm_pcountry]").val("IN");
+            $("[id$=additionalForm_pstate]").prop("disabled", true);
+            $("[id$=additionalForm_pcity]").prop("disabled", true);
+            $("[id$=additionalForm_pstate_section]").show();
+            $("[id$=additionalForm_ppin]").val("");
+        }
+
+        // Review section functionality
+        function updateReviewSection() {
+            // Clear previous missing fields
+            $('.additionalForm_createdelement').remove();
+            
+            // Check for missing information
+            showMissingInformationForReview();
+        }
+
+        function showMissingInformationForReview() {
+            console.log('showMissingInformationForReview called -->');
+            const $reviewContainer = $("[id$=additionalForm_missing-information]");
+            let sectionHeaderLst = [];
+            let mapOfHeaderVsLabel = {};
+            
+            // Find all required fields that are empty
+            $('.additionalForm_notnull').each(function() {
+                const $field = $(this);
+                let fieldValue = $field.val();
+                
+                // For checkboxes
+                if ($field.attr('type') === 'checkbox') {
+                    fieldValue = $field.is(':checked') ? 'true' : '';
+                }
+                
+                // For picklists/select
+                if ($field.is('select')) {
+                    fieldValue = $field.find('option:selected').val();
+                }
+                
+                // Check if field is empty
+                if (!fieldValue || fieldValue.toString().trim().length === 0) {
+                    let sectionHeader = getSectionHeaderForField($field);
+                    let label = $field.attr('data-label') || getFieldLabel($field);
+                    
+                    if (sectionHeader && label) {
+                        if (!sectionHeaderLst.includes(sectionHeader)) {
+                            sectionHeaderLst.push(sectionHeader);
+                        }
+                        
+                        let ele = mapOfHeaderVsLabel[sectionHeader] || [];
+                        ele.push(label);
+                        mapOfHeaderVsLabel[sectionHeader] = ele;
+                    }
+                }
+            });
+            
+            // Update UI based on missing fields
+            if (sectionHeaderLst.length > 0) {
+                $reviewContainer.show();
+                $reviewContainer.find('.missing-information').after(createMissingElementSection(sectionHeaderLst, mapOfHeaderVsLabel));
+                
+                // Hide ready section, disable submit button
+                $('#additionalForm_readyToSubmit').hide();
+                $('[id$=additionalForm_submitButton]').hide();
+            } else {
+                $reviewContainer.hide();
+                
+                // Show ready section, enable submit button
+                $('#additionalForm_readyToSubmit').show();
+                $('[id$=additionalForm_submitButton]').show();
+            }
+        }
+
+        function getSectionHeaderForField($field) {
+            // Find which section this field belongs to
+            const sectionIds = [
+                'additionalForm_personal',
+                'additionalForm_parent', 
+                'additionalForm_address',
+                'additionalForm_education'
+            ];
+            
+            for (let i = 0; i < sectionIds.length; i++) {
+                if ($field.closest(`#${sectionIds[i]}`).length > 0) {
+                    return getSectionTitle(sectionIds[i]);
+                }
+            }
+            
+            return 'General';
+        }
+
+        function getSectionTitle(sectionId) {
+            const titles = {
+                'additionalForm_personal': 'Personal Information',
+                'additionalForm_parent': 'Parent / Guardian',
+                'additionalForm_address': 'Address Information',
+                'additionalForm_education': 'Educational Details'
+            };
+            
+            return titles[sectionId] || 'General';
+        }
+
+        function getFieldLabel($field) {
+            // Try to get label text
+            const $label = $field.prev('label');
+            if ($label.length) {
+                let labelText = $label.text().replace('*', '').trim();
+                return labelText.replace('required-star', '').trim();
+            }
+            
+            // Try label with for attribute
+            const fieldId = $field.attr('id');
+            const $labelFor = $(`label[for="${fieldId}"]`);
+            if ($labelFor.length) {
+                let labelText = $labelFor.text().replace('*', '').trim();
+                return labelText.replace('required-star', '').trim();
+            }
+            
+            // Use field ID as fallback
+            const id = $field.attr('id') || '';
+            return id.replace('additionalForm_', '').replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        function createMissingElementSection(sectionHeaderLst, mapOfHeaderVsLabel) {
+            let createdSection = [];
+            
+            sectionHeaderLst.forEach(sectionHeader => {
+                let ele = mapOfHeaderVsLabel[sectionHeader];
+                createdSection.push(
+                    '<div class="row pb-3 additionalForm_createdelement">' +
+                    '<div class="col-md-4 review-section-header mt-2">' + 
+                        '<strong>' + sectionHeader + '</strong>' +
+                    '</div>' +
+                    '<div class="col-md-8">' +
+                        createMissingFieldList(ele, sectionHeader) +
+                    '</div>' +
+                    '</div>'
+                );
+            });
+            
+            return createdSection.join('');
+        }
+
+        function createMissingFieldList(fields, sectionHeader) {
+            let fieldList = [];
+            
+            fields.forEach(label => {
+                fieldList.push(
+                    '<div class="missing-field-item mb-2">' +
+                    '<a href="javascript:void(0);" class="missing-field-link" ' +
+                    'data-section="' + getSectionIdFromTitle(sectionHeader) + '">' +
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right-circle me-2" viewBox="0 0 16 16">' +
+                    '<path fill-rule="evenodd" d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5z"/>' +
+                    '</svg>' +
+                    label +
+                    '</a>' +
+                    '</div>'
+                );
+            });
+            
+            return fieldList.join('');
+        }
+
+        function getSectionIdFromTitle(sectionTitle) {
+            const sectionMap = {
+                'Personal Information': 'additionalForm_personal',
+                'Parent / Guardian': 'additionalForm_parent',
+                'Address Information': 'additionalForm_address',
+                'Educational Details': 'additionalForm_education'
+            };
+            
+            return sectionMap[sectionTitle] || 'additionalForm_personal';
+        }
+
+        // Handle click on missing field links
+        $(document).on('click', '.missing-field-link', function() {
+            const sectionId = $(this).data('section');
+            $(`.tab[data-target="${sectionId}"]`).click();
+            
+            // Scroll to the section
+            $('html, body').animate({
+                scrollTop: $(`#${sectionId}`).offset().top - 100
+            }, 500);
+        });
+
+        function handleSubmitComplete() {
+            // Show success message
+            $('#additionalForm_successMessage').show();
+            
+            // Hide the review section
+            $('.section.active').removeClass('active');
+            
+            // Scroll to success message
+            $('html, body').animate({
+                scrollTop: $('#additionalForm_successMessage').offset().top - 100
+            }, 500);
+        }
+
+        $('.additionalForm_emailVerify').change(function () {
+            if (!validatePattern('additionalForm_email', $(this).val())) {
+                $(this).val("");
+                callSweetAlert("Error", "Kindly enter valid email address", "warning", true);
+            }
+        });
+
+        $('.additionalForm_mobileNumberVerify').change(function () {
+            if (!validatePattern('additionalForm_mobileNumber', $(this).val())) {
+                $(this).val("");
+                callSweetAlert("Error", "Kindly enter valid Mobile Number", "warning", true);
+            }
+        });
+
+        $('.additionalForm_monthYearVerify').change(function () {
+            if (!validatePattern('additionalForm_mm/yyyy', $(this).val())) {
+                $(this).val("");
+                callSweetAlert("Error", "Kindly enter month and year in MM/YYYY format", "warning", true);
+            }
+        });
+
+        $('.additionalForm_percentageVerify').change(function () {
+            if (!validatePattern('additionalForm_percentage', $(this).val())) {
+                $(this).val("");
+                callSweetAlert("Error", "Kindly enter correct percentage format", "warning", true);
+            }
+        });
+
+        $(document).on('input', '.additionalForm_monthVerify', function () {
+            //console.log('textOnly input triggered');
+            if (!validatePattern('additionalForm_mm', $(this).val())) {
+                $(this).val("");
+                callSweetAlert("Error", "Kindly enter correct MM format", "warning", true);
+            }
+        });
+
+        $(document).on('input', '.additionalForm_textOnly', function () {
+            //console.log('textOnly input triggered');
+            if (!validatePattern('additionalForm_textOnly', $(this).val())) {
+                $(this).val("");
+                callSweetAlert("Error", "Only text are allowed", "warning", true);
+            }
+        });
+        
+        $('.additionalForm_alphaNumericOnly').change(function () {
+            if (!validatePattern('additionalForm_alphaNumeric', $(this).val())) {
+                //  console.log('alphaNumericOnly called');
+                $(this).val("");
+                callSweetAlert("Error", "Please enter a valid input", "warning", true);
+
+            }
+        });
+
+        $('.additionalForm_doubleDigitNumber').change(function () {
+            if (!validatePattern('additionalForm_doubleDigitNumber', $(this).val())) {
+                //  console.log('alphaNumericOnly called');
+                $(this).val("");
+                callSweetAlert("Error", "Please enter upto 2 digit number", "warning", true);
+            }
+        });
+        $(document).on('change', '.additionalForm_numberOnly', function () {
+            if (!validatePattern('additionalForm_numberOnly', $(this).val())) {
+                $(this).val("");
+                callSweetAlert("Error", "Only numbers are allowed", "warning", true);
+            }
+        });
+
+    </script>
+    <style>
+        .vf-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .page-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        /* Flexible Wrap Tabs */
+        .tabs-container {
+            margin-bottom: 20px;
+        }
+        
+        .horizontal-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            font-weight: 500;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            flex-grow: 0;
+            flex-shrink: 0;
+        }
+        
+        .tab:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+        
+        .tab.active {
+            background: #0176d3;
+            border-color: #0176d3;
+            color: white;
+            box-shadow: 0 2px 4px rgba(1, 118, 211, 0.2);
+        }
+        
+        /* Content Area */
+        .tab-content {
+            padding: 0;
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .form-section {
+            background: white;
+            padding: 25px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            color: #032d60;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #0176d3;
+            font-weight: 600;
+            font-size: 20px;
+        }
+        
+        .required-star {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        
+        .form-control additionalForm_notnull {
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        
+        .form-control additionalForm_notnull:focus {
+            border-color: #0176d3;
+            box-shadow: 0 0 0 0.25rem rgba(1, 118, 211, 0.25);
+        }
+        
+        /* Copied field styling */
+        .copied-field {
+            background-color: #f8f9fa;
+            border-color: #28a745;
+            color: #495057;
+            cursor: not-allowed;
+        }
+        
+        .copied-field:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+        }
+        
+        .form-check {
+            padding: 10px 0;
+            margin-bottom: 10px;
+        }
+        
+        .form-check-input {
+            width: 18px;
+            height: 18px;
+            margin-top: 0.3rem;
+            margin-right: 10px;
+        }
+        
+        .form-check-label {
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .form-text {
+            margin-left: 28px;
+            color: #6c757d !important;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+            gap: 15px;
+        }
+        
+        .navigation-buttons .btn {
+            min-width: 120px;
+            padding: 10px 20px;
+            font-weight: 500;
+        }
+        
+        .btn-primary {
+            background-color: #0176d3;
+            border-color: #0176d3;
+        }
+        
+        .btn-primary:hover {
+            background-color: #0056a3;
+            border-color: #0056a3;
+        }
+        
+        .btn-outline-secondary {
+            border-color: #6c757d;
+            color: #6c757d;
+        }
+        
+        .btn-outline-secondary:hover {
+            background-color: #6c757d;
+            border-color: #6c757d;
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+        }
+        
+        /* Form Validation */
+        .is-invalid {
+            border-color: #dc3545 !important;
+        }
+        
+        .invalid-feedback {
+            color: #dc3545;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #d1e7dd 0%, #c3e6cb 100%);
+            color: #0f5132;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #28a745;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .tab {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+            
+            .form-section {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .horizontal-tabs {
+                gap: 6px;
+            }
+            
+            .tab {
+                padding: 10px 16px;
+                font-size: 14px;
+                white-space: normal;
+                text-align: center;
+                min-width: 0;
+                flex: 1 0 calc(50% - 6px);
+                max-width: calc(50% - 6px);
+            }
+            
+            .form-section {
+                padding: 15px;
+                border: none;
+                box-shadow: none;
+                margin-bottom: 15px;
+            }
+            
+            .section-title {
+                font-size: 16px;
+                margin-bottom: 20px;
+                padding-bottom: 10px;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .navigation-buttons .btn {
+                width: 100%;
+                min-width: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .horizontal-tabs {
+                gap: 5px;
+            }
+            
+            .tab {
+                padding: 8px 10px;
+                font-size: 13px;
+                flex: 1 0 calc(50% - 5px);
+                max-width: calc(50% - 5px);
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .tab {
+                flex: 1 0 100%;
+                max-width: 100%;
+            }
+        }
+        
+        /* Address section styling */
+        h5 {
+            color: #032d60;
+            margin-top: 25px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: 600;
+        }
+        
+        /* Checkbox animation */
+        .form-check-input:checked {
+            background-color: #0176d3;
+            border-color: #0176d3;
+        }
+        
+        .form-check-input:focus {
+            border-color: #0176d3;
+            box-shadow: 0 0 0 0.25rem rgba(1, 118, 211, 0.25);
+        }
+
+        /* Review Section Styles */
+        .review-summary-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid #0176d3;
+        }
+
+        .review-icon {
+            width: 50px;
+            height: 50px;
+            background: #0176d3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .review-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .missing-information__container {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading {
+            color: #333;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 0;
+            text-transform: capitalize;
+            display: flex;
+            align-items: center;
+        }
+
+        .review-section-header {
+            font-size: 0.95rem;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        .missing-field-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .missing-field-item:last-child {
+            border-bottom: none;
+        }
+
+        .missing-field-link {
+            color: #dc3545 !important;
+            text-decoration: none;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .missing-field-link:hover {
+            color: #c82333 !important;
+            background-color: #f8d7da;
+            text-decoration: underline;
+        }
+
+        .missing-field-link svg {
+            color: #dc3545;
+            transition: transform 0.2s ease;
+        }
+
+        .missing-field-link:hover svg {
+            transform: translateX(3px);
+        }
+
+        .success-ready-card {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+        }
+
+        .ready-icon {
+            flex-shrink: 0;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .review-section-header {
+                margin-bottom: 10px;
+            }
+            
+            .missing-field-link {
+                font-size: 0.9rem;
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</apex:component>

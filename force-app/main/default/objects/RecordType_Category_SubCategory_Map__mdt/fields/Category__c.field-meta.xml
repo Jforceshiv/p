@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Category__c</fullName>
+    <description>Links to category</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Select the category for escalation config.</inlineHelpText>
+    <label>Category</label>
+    <referenceTo>Case_Category__mdt</referenceTo>
+    <relationshipLabel>RecordType Category SubCategory Maps</relationshipLabel>
+    <relationshipName>RecordType_Category_SubCategory_Maps</relationshipName>
+    <required>true</required>
+    <type>MetadataRelationship</type>
+    <unique>false</unique>
+</CustomField>

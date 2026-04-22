@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Net_SP_Share__c</fullName>
+    <description>Net amount payable to the service provider.</description>
+    <formula>Net_Payable__c  * Account__r.Program__r.SP_Share_Percentage__c</formula>
+    <inlineHelpText>Net amount payable to the service provider.</inlineHelpText>
+    <label>Net SP Share</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

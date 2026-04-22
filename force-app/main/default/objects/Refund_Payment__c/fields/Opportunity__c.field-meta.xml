@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Opportunity__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>This field associates the refund record with a specific Opportunity. It helps track refunds related to sales transactions and provides visibility into revenue adjustments.</description>
+    <inlineHelpText>Select the Opportunity linked to this refund. This ensures proper tracking of refunds related to specific sales transactions.</inlineHelpText>
+    <label>Opportunity</label>
+    <referenceTo>Opportunity</referenceTo>
+    <relationshipLabel>Refund Payments</relationshipLabel>
+    <relationshipName>Refund_Payments</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

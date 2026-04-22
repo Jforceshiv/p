@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SP_Payments_Pending_Approval</fullName>
+    <columns>NAME</columns>
+    <columns>Service_Provider_Onboarding__c</columns>
+    <columns>Amount__c</columns>
+    <columns>Transaction_ID__c</columns>
+    <columns>Transaction_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Payment_Status__c</field>
+        <operation>equals</operation>
+        <value>Payment Made</value>
+    </filters>
+    <label>SP Payments Pending Approval</label>
+</ListView>

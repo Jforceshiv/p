@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>OnPaymentMadeorApprovedcheckboxnotmodify</fullName>
+    <active>true</active>
+    <description>Once Payment Status is set to &apos;Payment Made&apos; or &apos;Approved&apos; the checkbox &apos;Only Deposit No License Fees cannot&apos; be modified.</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Only_Deposit_No_License_Fees__c),
+    OR(
+        ISPICKVAL(Payment_Status__c, &quot;Payment Made&quot;),
+        ISPICKVAL(Payment_Status__c, &quot;Approved&quot;)
+    )
+)</errorConditionFormula>
+    <errorMessage>The checkbox &apos;Only Deposit No License Fees&apos; cannot be modified once the Payment Status is set to &apos;Payment Made&apos; or &apos;Approved&apos;.</errorMessage>
+</ValidationRule>

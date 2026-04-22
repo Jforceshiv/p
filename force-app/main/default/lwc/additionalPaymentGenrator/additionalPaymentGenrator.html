@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="My Quick Action">
+        <div class="slds-p-around_medium">
+            <lightning-textarea label="Comments" value={comments} onchange={handleCommentsChange}></lightning-textarea>
+            
+            <lightning-button 
+                label="Save" 
+                variant="brand" 
+                onclick={handleSave}>
+            </lightning-button>
+
+            <template if:true={saveMessage}>
+                <div class="slds-text-color_success slds-m-top_small">{saveMessage}</div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

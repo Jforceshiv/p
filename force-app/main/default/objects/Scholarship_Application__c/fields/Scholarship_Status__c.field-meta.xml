@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Scholarship_Status__c</fullName>
+    <label>Scholarship Status</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Applied</fullName>
+                <default>false</default>
+                <label>Applied</label>
+            </value>
+            <value>
+                <fullName>Approved</fullName>
+                <default>false</default>
+                <label>Approved</label>
+            </value>
+            <value>
+                <fullName>Withdrawn</fullName>
+                <default>false</default>
+                <label>Withdrawn</label>
+            </value>
+            <value>
+                <fullName>Initial Approval Granted</fullName>
+                <default>false</default>
+                <label>Initial Approval Granted</label>
+            </value>
+            <value>
+                <fullName>Rejected by L1</fullName>
+                <default>false</default>
+                <label>Rejected by L1</label>
+            </value>
+            <value>
+                <fullName>Rejected by L2</fullName>
+                <default>false</default>
+                <label>Rejected by L2</label>
+            </value>
+            <value>
+                <fullName>Not Eligible</fullName>
+                <default>false</default>
+                <label>Not Eligible</label>
+            </value>
+            <value>
+                <fullName>Raise Query to L1</fullName>
+                <default>false</default>
+                <label>Raise Query to L1</label>
+            </value>
+            <value>
+                <fullName>Query Response to L2</fullName>
+                <default>false</default>
+                <label>Query Response to L2</label>
+            </value>
+            <value>
+                <fullName>Rejected</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Rejected</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

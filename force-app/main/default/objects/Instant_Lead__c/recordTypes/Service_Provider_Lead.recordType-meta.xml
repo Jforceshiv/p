@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Service_Provider_Lead</fullName>
+    <active>true</active>
+    <description>The &quot;Service Provider Lead&quot; record type is designed to handle leads that are identified as service providers lead of our organization</description>
+    <label>Service Provider Lead</label>
+    <picklistValues>
+        <picklist>Are_you_a_citizen_of_India__c</picklist>
+        <values>
+            <fullName>No</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Yes</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Lead_Source__c</picklist>
+        <values>
+            <fullName>Service Provider - Corporate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Provider - Database</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Provider - Event</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Provider - Others</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Provider - Referral</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Provider - Web</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Service Provider - Webinar</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Lead_Subsource__c</picklist>
+        <values>
+            <fullName>None</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web - Affiliate</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web - Organic</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web - Other Biddable</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Web - Search</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Work_Experience__c</picklist>
+        <values>
+            <fullName>%3E20 Years</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>10-15 Years</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>16-20 Years</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>5-10 Years</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Less than 5 Years</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Still a Student</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

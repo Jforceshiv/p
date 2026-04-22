@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Error_Category__c</fullName>
+    <description>Groups the error into a category such as &quot;Validation&quot;, &quot;Authentication&quot;, &quot;System&quot;, or &quot;Network&quot;. Helps in organizing and filtering errors for analysis or reporting.</description>
+    <inlineHelpText>Classification of the error type.</inlineHelpText>
+    <label>Error Category</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Business Logic Error</fullName>
+                <default>false</default>
+                <label>Business Logic Error</label>
+            </value>
+            <value>
+                <fullName>Configuration Error</fullName>
+                <default>false</default>
+                <label>Configuration Error</label>
+            </value>
+            <value>
+                <fullName>Data Access Error</fullName>
+                <default>false</default>
+                <label>Data Access Error</label>
+            </value>
+            <value>
+                <fullName>Integration Error</fullName>
+                <default>false</default>
+                <label>Integration Error</label>
+            </value>
+            <value>
+                <fullName>System Error</fullName>
+                <default>false</default>
+                <label>System Error</label>
+            </value>
+            <value>
+                <fullName>Validation Error</fullName>
+                <default>false</default>
+                <label>Validation Error</label>
+            </value>
+            <value>
+                <fullName>Business Process Warning</fullName>
+                <default>false</default>
+                <label>Business Process Warning</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payload_Data__c</fullName>
+    <description>Stores additional structured data in JSON format related to the service request. Used for dynamic or integration-specific values that don’t require separate fields.</description>
+    <inlineHelpText>Enter structured data in valid JSON format. This field is used to store flexible or integration-specific values that may vary based on request type or use case.</inlineHelpText>
+    <label>Payload Data</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

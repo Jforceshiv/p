@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Error_Timestamp__c</fullName>
+    <description>The date and time when the error occurred.</description>
+    <inlineHelpText>Captures the exact timestamp of the error to assist with tracking and debugging during specific operations or user sessions.</inlineHelpText>
+    <label>Error Timestamp</label>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

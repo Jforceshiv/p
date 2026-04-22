@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Address__c</fullName>
+    <description>Represents the physical location or mailing address of the service provider or counsellor</description>
+    <inlineHelpText>Enter the complete address, including street, city, state, and postal code, where the service provider or counsellor is located.</inlineHelpText>
+    <label>Address</label>
+    <trackTrending>false</trackTrending>
+    <type>Address</type>
+</CustomField>

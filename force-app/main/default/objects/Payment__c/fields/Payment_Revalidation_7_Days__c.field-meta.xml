@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Revalidation_7_Days__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Stores the date on which the payment status should be revalidated after 7 days from the initial transaction date.</description>
+    <inlineHelpText>This field indicates the date when the system will recheck the payment status, 7 days after the original transaction.</inlineHelpText>
+    <label>Payment Revalidation 7 Days</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

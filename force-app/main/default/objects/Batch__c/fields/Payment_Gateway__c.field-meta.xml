@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Gateway__c</fullName>
+    <label>Payment Gateway</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Razorpay</fullName>
+                <default>false</default>
+                <label>Razorpay</label>
+            </value>
+            <value>
+                <fullName>VTOP</fullName>
+                <default>false</default>
+                <label>VTOP</label>
+            </value>
+            <value>
+                <fullName>Paytm</fullName>
+                <default>false</default>
+                <label>Paytm</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>9</visibleLines>
+</CustomField>

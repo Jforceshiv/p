@@ -1,0 +1,43 @@
+<!--
+  @description       : 
+  @author            : Hrithik Gupta
+  @group             : 
+  @last modified on  : 02-03-2025
+  @last modified by  : Hrithik Gupta
+-->
+<template>
+    
+    <article class="slds-card" style="width:100%;">
+        <div class="slds-text-heading_medium slds-m-left_large slds-m-vertical_small">
+            <h2>SP Invoice Generation</h2>
+        </div>
+        <div class="slds-grid slds-gutters slds-m-around_x-small">
+            <div class="slds-col">
+                <lightning-input type="month" label="Select Month and Year" name="month-year" data-name="monthYear" value={searchFilter.monthYear} onchange={handleSearchChange} required ></lightning-input>
+            </div>
+            <div class="slds-col">
+                <lightning-combobox name="school" label="School " data-name="schoolId" value={searchFilter.value} placeholder="Select School" options={schoolOption} onchange={handleSearchChange} required ></lightning-combobox>
+            </div>
+            <div class="slds-col slds-m-top_large slds-align_absolute-center">
+                <lightning-button variant="brand" label="Search" title="Search" onclick={handleSearch}></lightning-button>
+            </div>
+        </div>
+        <template lwc:if={spShareData}>
+            <div>
+                <lightning-datatable key-field="id" data={spShareData} columns={spShareDataColumns} onrowselection={getSelectedIds}></lightning-datatable>
+            </div>
+            
+             <!-- <div class="slds-m-horizontal_large slds-m-vertical_medium">
+                <lightning-checkbox-group name="serviceProvider" label="Select Service Provider" options={serviceProviderOption} value={selectedServiceProvider} onchange={handleChange} required></lightning-checkbox-group>
+             </div> -->
+        </template>
+        <template if:true={createInvoiceButton}>
+            <div style="height: 300px;">
+                <div class="slds-align_absolute-center slds-m-vertical_large" >
+                    <lightning-button variant="brand" label="Create Invoice" title="Search" onclick={handleCreateInvoice}></lightning-button>
+                </div>
+            </div>
+        </template>
+        
+    </article>  
+</template>

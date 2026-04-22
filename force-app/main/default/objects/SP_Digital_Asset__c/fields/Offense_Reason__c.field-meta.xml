@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Offense_Reason__c</fullName>
+    <description>Reason or justification for flagging this asset as an offense.</description>
+    <inlineHelpText>Provide details explaining why this digital asset is considered an offense.</inlineHelpText>
+    <label>Offense Reason</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>TextArea</type>
+</CustomField>

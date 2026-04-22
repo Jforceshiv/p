@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Cancelled_by_User__c</fullName>
+    <description>This formula field identifies if the payment was canceled or dropped by the user, based on the Payment Status.</description>
+    <formula>IF( OR(Online_Response_Error__c =&quot;User has not completed transaction.&quot;, Online_Response_Error__c =&quot;ORDER IS CLOSE.&quot;) , true, false)</formula>
+    <inlineHelpText>Automatically checked if the payment status is marked as Dropped by the user.</inlineHelpText>
+    <label>Payment Cancelled by User</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

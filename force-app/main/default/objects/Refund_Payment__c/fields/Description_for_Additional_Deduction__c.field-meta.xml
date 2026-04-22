@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Description_for_Additional_Deduction__c</fullName>
+    <description>Provide a brief explanation of the reason for any extra deductions beyond the standard charges (e.g., &quot;Cancellation request after deadline&quot;, &quot;Penalty for late application&quot;, etc.).</description>
+    <inlineHelpText>This field captures any justification or notes related to non-standard deductions applied during a refund or cancellation process. Helps finance and admin teams understand the reasoning behind additional charges.</inlineHelpText>
+    <label>Description for Additional Deduction</label>
+    <length>1000</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

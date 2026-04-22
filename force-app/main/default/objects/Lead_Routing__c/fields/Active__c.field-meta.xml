@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Active__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Indicates whether this record is active. Only active records are evaluated during lead routing and assignment. Inactive records are ignored, including during percentage-based distribution and default fallback selection.</description>
+    <inlineHelpText>Indicates whether this record is active. Only active records are evaluated during lead routing and assignment. Inactive records are ignored, including during percentage-based distribution and default fallback selection.</inlineHelpText>
+    <label>Active</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

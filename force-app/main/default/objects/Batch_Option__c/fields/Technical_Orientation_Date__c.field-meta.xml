@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Technical_Orientation_Date__c</fullName>
+    <description>Date scheduled for the technical orientation session for this batch option (Weekday or Weekend).</description>
+    <inlineHelpText>Specify the date on which students in this Weekday or Weekend batch will attend their technical orientation. This session introduces them to necessary tools, platforms, and setup instructions.</inlineHelpText>
+    <label>Technical Orientation Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

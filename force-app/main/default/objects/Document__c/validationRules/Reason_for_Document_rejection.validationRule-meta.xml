@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_for_Document_rejection</fullName>
+    <active>true</active>
+    <errorConditionFormula>IF(  OR(ISPICKVAL( Status__c , &apos;Document Rejected by L1&apos;),ISPICKVAL( Status__c , &apos;Document Rejected by L2&apos;),ISPICKVAL( Status__c , &apos;Document Not Eligible&apos;),ISPICKVAL( Status__c , &apos;Document Rejected&apos;))  &amp;&amp; ISBLANK(Reason__c) &amp;&amp;  ISCHANGED(Status__c )   , true, false)</errorConditionFormula>
+    <errorMessage>Please provide a reason for rejection.</errorMessage>
+</ValidationRule>

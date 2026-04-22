@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Family_occupation__c</fullName>
+    <description>Occupations of family members.</description>
+    <inlineHelpText>Specify the types of jobs held by immediate family members.</inlineHelpText>
+    <label>Family occupation</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Self employed</fullName>
+                <default>false</default>
+                <label>Self employed</label>
+            </value>
+            <value>
+                <fullName>Employed</fullName>
+                <default>false</default>
+                <label>Employed</label>
+            </value>
+            <value>
+                <fullName>Not working currently</fullName>
+                <default>false</default>
+                <label>Not working currently</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>
